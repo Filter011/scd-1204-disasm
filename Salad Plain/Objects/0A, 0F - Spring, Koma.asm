@@ -419,7 +419,7 @@ sjumpchg1:
 	dc.b	$FC
 	even
 
-	include	"Leftovers/Patterns/Bane.asm"
+	include	"Leftovers/Patterns/Spring (Sonic 1).asm"
 
 springchg:
 	dc.w	springchg0-springchg
