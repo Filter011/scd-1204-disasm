@@ -262,7 +262,7 @@ loc_20C038:
 	rts
 
 sub_20C042:
-	btst	#0,byte_FFF7DC
+	btst	#0,hashi_flag
 	beq.w	locret_20C04C
 
 locret_20C04C:
@@ -296,7 +296,7 @@ unk_20C04E:
 loc_20C0FE:
 	move.b	off31(a0),off30(a0)
 	move.b	#0,off31(a0)
-	btst	#0,byte_FFF7DC
+	btst	#0,hashi_flag
 	beq.w	loc_20C11A
 	move.b	#$18,r_no0(a0)
 
@@ -479,7 +479,7 @@ loc_20C32E:
 	rts
 
 loc_20C346:
-	btst	#1,byte_FFF7DC
+	btst	#1,hashi_flag
 	beq.w	loc_20C35A
 	move.b	off3C(a0),d0
 	move.b	#$1A,r_no0(a0)

@@ -50,7 +50,7 @@ vdpinit:
 	move.w	#$8A00|224-1,hintposi
 	moveq	#$000,d0
 	dmawrt	0,$C
-	move.w	#$80/2-1,d7
+	move.w	#(64*2)/2-1,d7
 
 .loop1:
 	move.w	d0,(a1)

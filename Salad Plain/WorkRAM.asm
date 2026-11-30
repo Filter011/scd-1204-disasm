@@ -328,17 +328,17 @@ bonus_f:		ds.b	1	; unused
 edplayflag:		ds.b	1	; unused
 waterdirec:		ds.w	1	; unused
 int_sts:		ds.w	1
-byte_FFF7DC:		ds.b	1
+hashi_flag:		ds.b	1
 	ds.b	$23
 sprdat:			ds.b	$280
 sprdat_end:
-colorwk4:		equ	sprdat_end-$80
+colorwk4:		equ	sprdat_end-64*2
 colorwk4_end:
-colorwk3:		ds.b	$80
+colorwk3:		ds.w	64
 colorwk3_end:
-colorwk:		ds.b	$80
+colorwk:		ds.w	64
 colorwk_end:
-colorwk2:		ds.b	$80
+colorwk2:		ds.w	64
 colorwk2_end:
 	ds.b	$400
 	dephase

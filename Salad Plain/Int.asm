@@ -263,7 +263,7 @@ hint:
 	lea	vdp_dat,a1
 	lea	colorwk3,a0
 	move.l	#$C0000000,vdp_cmd-vdp_dat(a1)
-	rept	128/4
+	rept	(64*2)/4
 	move.l	(a0)+,(a1)
 	endr
 	move.w	#$8A00+223,vdp_cmd-vdp_dat(a1)

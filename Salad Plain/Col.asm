@@ -334,7 +334,7 @@ flashout2:
 	andi.w	#$0E0,d1
 	cmpi.w	#$0E0,d1
 	beq.s	.jump1
-	addi.w	#$20,(a0)+
+	addi.w	#$020,(a0)+
 	rts
 
 .jump1:
