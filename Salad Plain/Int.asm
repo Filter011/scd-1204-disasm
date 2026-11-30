@@ -70,11 +70,11 @@ loc_20170E:
 	jsr	z80bus_on.l
 	tst.b	waterflag
 	bne.s	loc_201746
-	dma68k	lpcolorwk,$C
+	dma68k	colorwk,$C
 	bra.s	loc_20176A
 
 loc_201746:
-	dma68k	lpcolorwk3,$C
+	dma68k	colorwk3,$C
 
 loc_20176A:
 	move.w	hintposi,(a5)
@@ -116,11 +116,11 @@ int08:
 	bsr.w	read_sw
 	tst.b	waterflag
 	bne.s	loc_2017EA
-	dma68k	lpcolorwk,$C
+	dma68k	colorwk,$C
 	bra.s	loc_20180E
 
 loc_2017EA:
-	dma68k	lpcolorwk3,$C
+	dma68k	colorwk3,$C
 
 loc_20180E:
 	move.w	hintposi,(a5)
@@ -177,11 +177,11 @@ int0C:
 	bsr.w	read_sw
 	tst.b	waterflag
 	bne.s	loc_201962
-	dma68k	lpcolorwk,$C
+	dma68k	colorwk,$C
 	bra.s	loc_201986
 
 loc_201962:
-	dma68k	lpcolorwk3,$C
+	dma68k	colorwk3,$C
 
 loc_201986:
 	move.w	hintposi,(a5)
@@ -219,7 +219,7 @@ int12:
 int16:
 	jsr	z80bus_on.l
 	bsr.w	read_sw
-	dma68k	lpcolorwk,$C
+	dma68k	colorwk,$C
 	dma68k	sprdat,4,sprdat_vram
 	dma68k	hscrollwork,4,hscroll_vram
 	jsr	z80bus_off.l
@@ -243,11 +243,11 @@ sub_201B1A:
 	bsr.w	read_sw
 	tst.b	waterflag
 	bne.s	.jump
-	dma68k	lpcolorwk,$C
+	dma68k	colorwk,$C
 	bra.s	.jump1
 
 .jump:
-	dma68k	lpcolorwk3,$C
+	dma68k	colorwk3,$C
 
 .jump1:
 	dma68k	sprdat,4,sprdat_vram
@@ -261,9 +261,9 @@ hint:
 	move.w	#0,hintflag
 	movem.l	a0-a1,-(sp)
 	lea	vdp_dat,a1
-	lea	lpcolorwk3,a0
+	lea	colorwk3,a0
 	move.l	#$C0000000,vdp_cmd-vdp_dat(a1)
-	rept	32
+	rept	128/4
 	move.l	(a0)+,(a1)
 	endr
 	move.w	#$8A00+223,vdp_cmd-vdp_dat(a1)

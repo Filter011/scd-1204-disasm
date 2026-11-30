@@ -332,14 +332,14 @@ byte_FFF7DC:		ds.b	1
 	ds.b	$23
 sprdat:			ds.b	$280
 sprdat_end:
-lpcolorwk4:		equ	sprdat_end-$80
-lpcolorwk4_end:
-lpcolorwk3:		ds.b	$80
-lpcolorwk3_end:
-lpcolorwk:		ds.b	$80
-lpcolorwk_end:
-lpcolorwk2:		ds.b	$80
-lpcolorwk2_end:
+colorwk4:		equ	sprdat_end-$80
+colorwk4_end:
+colorwk3:		ds.b	$80
+colorwk3_end:
+colorwk:		ds.b	$80
+colorwk_end:
+colorwk2:		ds.b	$80
+colorwk2_end:
 	ds.b	$400
 	dephase
 	!org 0

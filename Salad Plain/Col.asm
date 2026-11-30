@@ -16,7 +16,7 @@ clrchgctr:
 .jump1:
 	move.b	d0,clchgcnt.w
 	lsl.w	#3,d0
-	lea	lpcolorwk+$6A,a1
+	lea	colorwk+$6A,a1
 	move.l	(a0,d0.w),(a1)+
 	move.l	4(a0,d0.w),(a1)
 
@@ -39,7 +39,7 @@ clrchgctr:
 	move.b	d0,clchgcnt+1
 	andi.w	#3,d0
 	lsl.w	#3,d0
-	lea	lpcolorwk+$58,a1
+	lea	colorwk+$58,a1
 	move.l	(a0,d0.w),(a1)+
 	move.l	4(a0,d0.w),(a1)
 
@@ -56,7 +56,7 @@ clst1_1a1:
 
 fadein0:
 	moveq	#0,d0
-	lea	lpcolorwk,a0
+	lea	colorwk,a0
 	move.b	startcolor,d0
 	adda.w	d0,a0
 	moveq	#$000,d1
@@ -79,8 +79,8 @@ fadein0_new:
 
 fadein1:
 	moveq	#0,d0
-	lea	lpcolorwk,a0
-	lea	lpcolorwk2,a1
+	lea	colorwk,a0
+	lea	colorwk2,a1
 	move.b	startcolor,d0
 	adda.w	d0,a0
 	adda.w	d0,a1
@@ -93,8 +93,8 @@ fadein1:
 	cmpi.b	#stage_lz,stageno
 	bne.s	.jump
 	moveq	#0,d0
-	lea	lpcolorwk3,a0
-	lea	lpcolorwk4,a1
+	lea	colorwk3,a0
+	lea	colorwk4,a1
 	move.b	startcolor,d0
 	adda.w	d0,a0
 	adda.w	d0,a1
@@ -150,7 +150,7 @@ fadeout_new:
 
 fadeout1:
 	moveq	#0,d0
-	lea	lpcolorwk,a0
+	lea	colorwk,a0
 	move.b	startcolor,d0
 	adda.w	d0,a0
 	move.b	colorcnt,d0
@@ -160,7 +160,7 @@ fadeout1:
 	dbf	d0,.loop
 
 	moveq	#0,d0
-	lea	lpcolorwk3,a0
+	lea	colorwk3,a0
 	move.b	startcolor,d0
 	adda.w	d0,a0
 	move.b	colorcnt,d0
@@ -201,7 +201,7 @@ fadeout2:
 flashin:
 	move.w	#$003F,startcolor
 	moveq	#0,d0
-	lea	lpcolorwk,a0
+	lea	colorwk,a0
 	move.b	startcolor,d0
 	adda.w	d0,a0
 	move.w	#$EEE,d1
@@ -224,8 +224,8 @@ flashin_new:
 
 flashin1:
 	moveq	#0,d0
-	lea	lpcolorwk,a0
-	lea	lpcolorwk2,a1
+	lea	colorwk,a0
+	lea	colorwk2,a1
 	move.b	startcolor,d0
 	adda.w	d0,a0
 	adda.w	d0,a1
@@ -238,8 +238,8 @@ flashin1:
 	cmpi.b	#stage_lz,stageno
 	bne.s	.jump
 	moveq	#0,d0
-	lea	lpcolorwk3,a0
-	lea	lpcolorwk4,a1
+	lea	colorwk3,a0
+	lea	colorwk4,a1
 	move.b	startcolor,d0
 	adda.w	d0,a0
 	adda.w	d0,a1
@@ -297,7 +297,7 @@ flashout_new:
 
 flashout1:
 	moveq	#0,d0
-	lea	lpcolorwk,a0
+	lea	colorwk,a0
 	move.b	startcolor,d0
 	adda.w	d0,a0
 	move.b	colorcnt,d0
@@ -307,7 +307,7 @@ flashout1:
 	dbf	d0,.loop
 
 	moveq	#0,d0
-	lea	lpcolorwk3,a0
+	lea	colorwk3,a0
 	move.b	startcolor,d0
 	adda.w	d0,a0
 	move.b	colorcnt,d0
@@ -355,7 +355,7 @@ colorset:
 	adda.w	d0,a1
 	movea.l	(a1)+,a2
 	movea.w	(a1)+,a3
-	adda.w	#lpcolorwk2-lpcolorwk,a3
+	adda.w	#colorwk2-colorwk,a3
 	move.w	(a1)+,d7
 
 .loop:
@@ -383,7 +383,7 @@ colortbl:
 pal_ptr	macro	ptr,line,size,{INTLABEL}
 __LABEL__:	label	(*-colortbl)/8
 	dc.l	ptr
-	dc.w	lpcolorwk+line*16
+	dc.w	colorwk+line*16
 	dc.w	size/2-1
 	endm
 
