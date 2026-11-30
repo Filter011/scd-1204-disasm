@@ -1,6 +1,7 @@
 dai_r_no:	equ off2B
 dai_mcnt:	equ off2D
 dai_tim:	equ off2E
+dai_yposi2:	equ off36
 dai_xposi:	equ off38
 dai_yposi:	equ off3A
 
@@ -29,16 +30,16 @@ dodai_init:
 	move.b	#3,sprpri(a0)
 	move.w	xposi(a0),dai_xposi(a0)
 	move.w	yposi(a0),dai_yposi(a0)
-	move.w	yposi(a0),off36(a0)
+	move.w	yposi(a0),dai_yposi2(a0)
 	move.l	#dai11a_pattbl,d0
 	cmpi.w	#(stage_spz<<8)+act_1,stageno
-	beq.s	loc_20D6EE
+	beq.s	.jump
 	move.l	#dai12a_pattbl,d0
 	cmpi.w	#(stage_spz<<8)+act_2,stageno
-	beq.s	loc_20D6EE
+	beq.s	.jump
 	move.l	#dai12a_pattbl,d0
 
-loc_20D6EE:
+.jump:
 	move.l	d0,patbase(a0)
 	move.b	userflag(a0),d0
 	move.b	d0,d1
@@ -49,7 +50,7 @@ loc_20D6EE:
 	lsr.b	#2,d1
 	andi.w	#%00000011,d1
 	move.b	dai_mcnttbl(pc,d1.w),dai_mcnt(a0)
-	move.b	off29(a0),d0
+	move.b	userflag2(a0),d0
 	beq.s	loc_20D768
 	jsr	actwkchk.l
 	beq.s	loc_20D72C
@@ -62,7 +63,7 @@ loc_20D72C:
 	subi.w	#$10,yposi(a1)
 	move.b	#$F0,off39(a1)
 	move.w	a0,off34(a1)
-	move.b	off29(a0),d0
+	move.b	userflag2(a0),d0
 	move.b	d0,d1
 	andi.b	#%00000010,d1
 	move.b	d1,userflag(a1)

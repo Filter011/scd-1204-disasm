@@ -201,19 +201,19 @@ loc_206F44:
 	andi.w	#$FFF,d0
 	move.w	d0,yposi(a1)
 	rol.w	#2,d1
-	andi.b	#3,d1
+	andi.b	#%00000011,d1
 	move.b	d1,actflg(a1)
 	move.b	d1,cddat(a1)
 	move.b	(a0)+,d0
 	bpl.s	.jump
-	andi.b	#$7F,d0
+	andi.b	#%01111111,d0
 	move.b	d2,cdsts(a1)
 
 .jump:
 	_move.b	d0,actno(a1)
 	move.b	(a0)+,userflag(a1)
 	move.b	(a0)+,d0
-	move.b	(a0)+,off29(a1)
+	move.b	(a0)+,userflag2(a1)
 	moveq	#0,d0
 
 .worknai:

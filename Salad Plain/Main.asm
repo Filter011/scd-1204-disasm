@@ -1331,7 +1331,7 @@ pa_set:
 	move.w	pa_set_tbl(pc,d0.w),d4
 	lea	pa_set_tbl(pc,d4.w),a2
 	moveq	#0,d1
-	move.b	off29(a0),d1
+	move.b	userflag2(a0),d1
 	add.w	d1,d1
 	move.w	(a2,d1.w),d5
 	move.w	d5,sproffset(a0)

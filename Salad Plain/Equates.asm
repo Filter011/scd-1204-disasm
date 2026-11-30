@@ -91,7 +91,8 @@ r_no0:		ds.b	1
 r_no1:		ds.b	1
 direc:		ds.w	1
 userflag:	ds.b	1
-off29:		ds.b	1
+off29:
+userflag2:	ds.b	1
 off2A:		ds.b	1
 off2B:		ds.b	1
 off2C:		ds.b	1

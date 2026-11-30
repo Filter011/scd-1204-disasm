@@ -41,7 +41,7 @@ loc_20F3BE:
 	lsr.b	#2,d1
 	andi.w	#3,d1
 	move.b	byte_20F442(pc,d1.w),off2D(a0)
-	move.b	off29(a0),d0
+	move.b	userflag2(a0),d0
 	beq.s	loc_20F438
 	jsr	$208E64.l
 	beq.s	loc_20F3FC
@@ -54,7 +54,7 @@ loc_20F3FC:
 	subi.w	#$10,yposi(a1)
 	move.b	#$F0,off39(a1)
 	move.w	a0,off34(a1)
-	move.b	off29(a0),d0
+	move.b	userflag2(a0),d0
 	move.b	d0,d1
 	andi.b	#%00000010,d1
 	move.b	d1,userflag(a1)
