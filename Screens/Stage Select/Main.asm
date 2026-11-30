@@ -37,12 +37,12 @@ mmd_init:
 	lea	textcg(pc),a0
 	bsr.w	bitdevr
 
-	lea	word_FF21CE(pc),a0
+	lea	stgitem(pc),a0
 	move.w	#$8000,d0
 	bsr.w	sub_FF2416
 
 	lea	colorssel(pc),a0
-	lea	lpcolorwk,a1
+	lea	colorwk,a1
 	moveq	#(colorssel_end-colorssel)/4-1,d7
 
 .loop1:
@@ -50,12 +50,12 @@ mmd_init:
 	dbf	d7,.loop1
 
 	bset	#1,$FF0583
-	bsr.w	sub_FF2346
+	bsr.w	fadeinit
 	bsr.w	sub_FF2D1C
-	bsr.w	sub_FF2364
+	bsr.w	fadein
 
 .loop2:
-	lea	word_FF21CE(pc),a0
+	lea	stgitem(pc),a0
 	move.w	#$8000,d0
 	bsr.w	sub_FF2416
 	lea	word_FF20DE(pc),a1
@@ -81,7 +81,7 @@ mmd_init:
 	move.b	swdata1+1,d0
 	andi.w	#$F0,d0
 	beq.s	.loop2
-	bsr.w	sub_FF22E0
+	bsr.w	fadeout
 	move.w	word_FF20DE.l,d0
 	rts
 
@@ -100,9 +100,9 @@ vint:
 	move.w	vdp_cmd,d0
 	bclr	#1,$FF0583
 	beq.s	.jump
-	dma68k	lpcolorwk,$C
+	dma68k	colorwk,$C
 	dmawrt	0,$C,(a6)
-	move.w	lpcolorwk,vdp_dat
+	move.w	colorwk,vdp_dat
 
 .jump:
 	jsr	read_sw(pc)
@@ -167,65 +167,43 @@ colorssel:
 colorssel_end:
 	even
 
-word_FF21CE:
+stgitem:
 	dc.w	11-1
-	dc.l	stage11a
-	dc.l	$42040003
-	dc.l	stage11b
-	dc.l	$42840003
-	dc.l	stage11c
-	dc.l	$43040003
-	dc.l	stage11d
-	dc.l	$43840003
-	dc.l	stage12a
-	dc.l	$44040003
-	dc.l	stage12b
-	dc.l	$44840003
-	dc.l	stage12c
-	dc.l	$45040003
-	dc.l	stage12d
-	dc.l	$45840003
-	dc.l	warp
-	dc.l	$46040003
-	dc.l	opening
-	dc.l	$46840003
-	dc.l	come
-	dc.l	$47040003
+	dc.l	stage11a,$42040003
+	dc.l	stage11b,$42840003
+	dc.l	stage11c,$43040003
+	dc.l	stage11d,$43840003
+	dc.l	stage12a,$44040003
+	dc.l	stage12b,$44840003
+	dc.l	stage12c,$45040003
+	dc.l	stage12d,$45840003
+	dc.l	warp,$46040003
+	dc.l	opening,$46840003
+	dc.l	come,$47040003
 
 word_FF2228:
 	dc.w	0
-	dc.l	stage11a
-	dc.l	$42040003
+	dc.l	stage11a,$42040003
 	dc.w	0
-	dc.l	stage11b
-	dc.l	$42840003
+	dc.l	stage11b,$42840003
 	dc.w	0
-	dc.l	stage11c
-	dc.l	$43040003
+	dc.l	stage11c,$43040003
 	dc.w	0
-	dc.l	stage11d
-	dc.l	$43840003
+	dc.l	stage11d,$43840003
 	dc.w	0
-	dc.l	stage12a
-	dc.l	$44040003
+	dc.l	stage12a,$44040003
 	dc.w	0
-	dc.l	stage12b
-	dc.l	$44840003
+	dc.l	stage12b,$44840003
 	dc.w	0
-	dc.l	stage12c
-	dc.l	$45040003
+	dc.l	stage12c,$45040003
 	dc.w	0
-	dc.l	stage12d
-	dc.l	$45840003
+	dc.l	stage12d,$45840003
 	dc.w	0
-	dc.l	warp
-	dc.l	$46040003
+	dc.l	warp,$46040003
 	dc.w	0
-	dc.l	opening
-	dc.l	$46840003
+	dc.l	opening,$46840003
 	dc.w	0
-	dc.l	come
-	dc.l	$47040003
+	dc.l	come,$47040003
 
 	charset	' ',$00
 	charset	'0','9',$01
@@ -242,59 +220,48 @@ word_FF2228:
 	charset	'=',$2E
 
 stage11a:
-	dc.b	"1-1-A"
-	dc.b	-1
+	dc.b	"1-1-A",-1
 
 stage11b:
-	dc.b	"1-1-B"
-	dc.b	-1
+	dc.b	"1-1-B",-1
 
 stage11c:
-	dc.b	"1-1-C"
-	dc.b	-1
+	dc.b	"1-1-C",-1
 
 stage11d:
-	dc.b	"1-1-D"
-	dc.b	-1
+	dc.b	"1-1-D",-1
 
 stage12a:
-	dc.b	"1-2-A"
-	dc.b	-1
+	dc.b	"1-2-A",-1
 
 stage12b:
-	dc.b	"1-2-B"
-	dc.b	-1
+	dc.b	"1-2-B",-1
 
 stage12c:
-	dc.b	"1-2-C"
-	dc.b	-1
+	dc.b	"1-2-C",-1
 
 stage12d:
-	dc.b	"1-2-D"
-	dc.b	-1
+	dc.b	"1-2-D",-1
 
 warp:
-	dc.b	"WARP"
-	dc.b	-1
+	dc.b	"WARP",-1
 
 opening:
-	dc.b	"OPENING"
-	dc.b	-1
+	dc.b	"OPENING",-1
 
 come:
-	dc.b	"COMMING SOON"
-	dc.b	-1
+	dc.b	"COMMING SOON",-1
 
 	charset
 
-sub_FF22E0:
-	move.b	#1,$FFFFFA00
+fadeout:
+	move.b	#1,fade_flag
 	moveq	#8-1,d6
 	moveq	#0,d0
 	moveq	#1,d1
 
 .loop:
-	bsr.s	sub_FF2312
+	bsr.s	fadeout1
 	addq.w	#2,d0
 	dbf	d6,.loop
 
@@ -303,7 +270,7 @@ sub_FF22E0:
 	moveq	#5,d1
 
 .loop1:
-	bsr.s	sub_FF2312
+	bsr.s	fadeout1
 	addq.w	#2,d0
 	dbf	d6,.loop1
 
@@ -312,15 +279,15 @@ sub_FF22E0:
 	moveq	#9,d1
 
 .loop2:
-	bsr.s	sub_FF2312
+	bsr.s	fadeout1
 	addq.w	#2,d0
 	dbf	d6,.loop2
 
 	rts
 
-sub_FF2312:
-	lea	lpcolorwk,a1
-	moveq	#(lpcolorwk_end-lpcolorwk)/2-1,d7
+fadeout1:
+	lea	colorwk,a1
+	moveq	#(colorwk_end-colorwk)/2-1,d7
 
 .loop:
 	move.w	(a1),d2
@@ -343,11 +310,11 @@ sub_FF2312:
 	bset	#1,$FF0583
 	bra.w	sub_FF2D1C
 
-sub_FF2346:
-	lea	lpcolorwk,a1
-	lea	lpcolorwk2,a2
+fadeinit:
+	lea	colorwk,a1
+	lea	colorwk2,a2
 	moveq	#0,d1
-	moveq	#(lpcolorwk_end-lpcolorwk)/4-1,d7
+	moveq	#(colorwk_end-colorwk)/4-1,d7
 
 .loop:
 	move.l	(a1),(a2)+
@@ -357,13 +324,13 @@ sub_FF2346:
 	bset	#1,$FF0583
 	rts
 
-sub_FF2364:
+fadein:
 	move.w	#8-1,d6
 	moveq	#0,d0
 	moveq	#9,d1
 
 .loop:
-	bsr.w	sub_FF23A2
+	bsr.w	fadein1
 	addq.w	#2,d0
 	dbf	d6,.loop
 
@@ -372,7 +339,7 @@ sub_FF2364:
 	moveq	#5,d1
 
 .loop1:
-	bsr.w	sub_FF23A2
+	bsr.w	fadein1
 	addq.w	#2,d0
 	dbf	d6,.loop1
 
@@ -381,17 +348,17 @@ sub_FF2364:
 	moveq	#1,d1
 
 .loop2:
-	bsr.w	sub_FF23A2
+	bsr.w	fadein1
 	addq.w	#2,d0
 	dbf	d6,.loop2
 
-	move.b	#0,$FFFFFA00
+	move.b	#0,fade_flag
 	rts
 
-sub_FF23A2:
-	lea	lpcolorwk,a1
-	lea	lpcolorwk2,a2
-	moveq	#(lpcolorwk_end-lpcolorwk)/2-1,d7
+fadein1:
+	lea	colorwk,a1
+	lea	colorwk2,a2
+	moveq	#(colorwk_end-colorwk)/2-1,d7
 
 .loop:
 	move.w	(a2)+,d2
