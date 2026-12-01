@@ -53,7 +53,7 @@ t_item_move0:
 	addq.b	#word,r_no0(a0)
 	bsr.w	flagwkadr
 	bset	#0,2(a2,d0.w)
-	move.b	#-1,time_item.w
+	move.b	#-1,time_item
 	cmpi.b	#8,userflag(a0)
 	beq.s	locret_209152
 	move.b	#1,time_item
