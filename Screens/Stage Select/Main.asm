@@ -28,7 +28,7 @@ mmd_init:
 	dbf	d7,.loop
 
 	lea	vdptbl(pc),a0
-	bsr.w	sub_FF243C
+	bsr.w	ioinit
 
 	dmawrt	hscroll_vram,4
 	move.l	#0,vdp_dat
@@ -447,7 +447,7 @@ sub_FF2416:
 
 	rts
 
-sub_FF243C:
+ioinit:
 	move.w	#$8000,d0
 	moveq	#(vdptbl_end-vdptbl)-1,d7
 
