@@ -70,7 +70,7 @@ block_move2:
 
 block_move3:
 	bsr.w	block_ride
-	btst	#3,cddat(a0)
+	btst	#cd_ride,cddat(a0)
 	bne.s	loc_208FA8
 	move.b	#2,r_no0(a0)
 	rts
@@ -83,7 +83,7 @@ loc_208FA8:
 block_move4:
 	move.b	#0,mstno(a0)
 	bsr.w	block_ride
-	btst	#3,cddat(a0)
+	btst	#cd_ride,cddat(a0)
 	bne.s	loc_208FD6
 	addq.b	#word,r_no0(a0)
 	move.b	#2,mstno(a0)
