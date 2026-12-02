@@ -1,3 +1,5 @@
+ring_xposi:	equ off32
+
 ring:
 	moveq	#0,d0
 	move.b	r_no0(a0),d0
@@ -94,7 +96,7 @@ ringinit_:
 	_move.b	#ring_act,actno(a1)
 	addq.b	#word,r_no0(a1)
 	move.w	d2,xposi(a1)
-	move.w	xposi(a0),off32(a1)
+	move.w	xposi(a0),ring_xposi(a1)
 	move.w	d3,yposi(a1)
 	move.l	#ringpat,patbase(a1)
 	move.w	#ring_vram|tile_col2|tile_pri,sproffset(a1)
@@ -117,7 +119,7 @@ ringinit_:
 	bne.w	frameout
 
 ringmove:
-	move.w	off32(a0),d0
+	move.w	ring_xposi(a0),d0
 	andi.w	#$FF80,d0
 	move.w	scra_h_posit,d1
 	subi.w	#$80,d1
