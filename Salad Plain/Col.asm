@@ -14,7 +14,7 @@ clrchgctr:
 	addq.b	#1,d0
 
 .jump1:
-	move.b	d0,clchgcnt.w
+	move.b	d0,clchgcnt
 	lsl.w	#3,d0
 	lea	colorwk+$6A,a1
 	move.l	(a0,d0.w),(a1)+
