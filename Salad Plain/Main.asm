@@ -1447,13 +1447,6 @@ pa17:
 sub_20DFF4:
 	jmp	plsubchg.l
 
-mapinittbl:
-	dc.l	ddevid_03<<24|zone1cg
-	dc.l	ddevid_02<<24|zone1blk
-	dc.l	zone1map
-	dc.w	bgm_81
-	dc.b	colorzone1,colorzone1
-
 	if act_number=0
 	include	"Dev11A.asm"
 	else

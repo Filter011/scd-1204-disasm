@@ -1,3 +1,10 @@
+mapinittbl:
+	dc.l	ddevid_03<<24|zone1cg
+	dc.l	ddevid_02<<24|zone1blk
+	dc.l	zone1map
+	dc.w	bgm_81
+	dc.b	colorzone1,colorzone1
+
 ddev_header:	macro	{INTLABEL}
 __LABEL__:	label	*
 	dc.w	((__LABEL___end-__LABEL__-2)/6)-1
