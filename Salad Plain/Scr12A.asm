@@ -112,19 +112,11 @@ loc_2024FC:
 	rts
 
 playpositbl:
-	if act_number=0
-	incbin	"Player Positions/Act 1.bin"
-	else
 	incbin	"Player Positions/Act 2.bin"
-	endif
 	even
 
 playmapnotbl:
-	if act_number=0
-	dc.b	$8C,$7F,$1E,$1E
-	else
 	dc.b	$91,$B6,$7F,$7F
-	endif
 	even
 
 scrbinit:
@@ -139,26 +131,13 @@ scrbinit:
 	move.w	d0,scrz_v_posit
 	lsr.w	#1,d1
 	move.w	d1,scrb_h_posit
-
-	if act_number=0
-	lsr.w	#1,d1
-	move.w	d1,scrc_h_posit
-	else
 	lsr.w	#2,d1
 	move.w	d1,scrz_h_posit
-	endif
-
 	lsr.w	#1,d1
-
-	if act_number=0
-	move.w	d1,scrz_h_posit
-	else
 	move.w	d1,d2
 	add.w	d2,d2
 	add.w	d2,d1
 	move.w	d1,scrc_h_posit
-	endif
-
 	lea	linework,a2
 	clr.l	(a2)+
 	clr.l	(a2)+
@@ -189,14 +168,10 @@ loc_20255C:
 	bsr.w	scrollz_h
 	move.w	scra_hz,d4
 	ext.l	d4
-	if act_number=0
-	asl.l	#6,d4
-	else
 	asl.l	#4,d4
 	move.l	d4,d3
 	add.l	d3,d3
 	add.l	d3,d4
-	endif
 	moveq	#4,d6
 	bsr.w	scrollc_h
 	lea	linework+16,a1
@@ -256,21 +231,13 @@ loc_20255C:
 	move.w	linework+12,d0
 	add.w	scrz_h_posit,d0
 	neg.w	d0
-	if act_number=0
-	move.w	#1-1,d1
-	else
 	move.w	#3-1,d1
-	endif
 
 .cloudloop4:
 	move.w	d0,(a1)+
 	dbf	d1,.cloudloop4
 
-	if act_number=0
-	move.w	#6-1,d1
-	else
 	move.w	#8-1,d1
-	endif
 	move.w	scrz_h_posit,d0
 	neg.w	d0
 
@@ -294,21 +261,15 @@ loc_20255C:
 	lsr.w	#2,d0
 	move.w	d0,d3
 	lsr.w	#1,d3
-	if act_number=0
-	moveq	#26-1,d1
-	else
 	moveq	#30-1,d1
-	endif
 	moveq	#28,d5
 	sub.w	d3,d1
 	blo.s	.jump
-	if act_number=1
 	cmpi.w	#$1B,d1
 	blo.s	.jump0
 	moveq	#$1B,d1
 
 .jump0:
-	endif
 	sub.w	d1,d5
 	lea	(a2,d0.w),a2
 	bsr.w	sub_2026D4
@@ -1220,17 +1181,10 @@ mapwrt_z81a:
 	rts
 
 z81awrttbl:
-	if act_number=0
-	dc.b	0,0,0,0,0,0,0,6,6,6
-	dc.b	4,4,4,4,0,0,0,0,0,0
-	dc.b	0,0,0,0,0,0,0,0,0,0
-	dc.b	0,0,0,0
-	else
 	dc.b	0,0,0,0,0,0,0,0,6,6
 	dc.b	6,6,4,4,4,4,0,0,0,0
 	dc.b	0,0,0,0,0,0,0,0,0,0
 	dc.b	0,0,0,0
-	endif
 	even
 
 mapwrt_tbl:

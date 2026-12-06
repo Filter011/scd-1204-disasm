@@ -183,7 +183,11 @@ copy_map_vram:
 	include	"Decompression/BitDev.asm"
 	include	"Decompression/MapDev.asm"
 	include	"Decompression/UnLZE.asm"
-	include	"Scr.asm"
+	if act_number=0
+	include	"Scr11A.asm"
+	else
+	include	"Scr12A.asm"
+	endif
 	include	"ScrChk.asm"
 	include	"Action.asm"
 	include	"Objects/01, 02 - Player.asm"

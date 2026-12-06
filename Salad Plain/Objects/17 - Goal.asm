@@ -25,34 +25,34 @@ goal_move0:
 	jsr	main_chk.l
 	move.w	xposi(a0),d0
 	cmp.w	xposi(a6),d0
-	bhs.s	locret_20DF3E
+	bhs.s	.end
 	move.w	scralim_right,scralim_left
 	clr.b	pltime_f
 	move.b	#60,goaltim(a0)
 	move.b	#0,patno(a0)
 	addq.b	#word,r_no0(a0)
 
-locret_20DF3E:
+.end:
 	rts
 
 goal_move1:
 	subq.b	#1,goaltim(a0)
-	bne.s	locret_20DF50
+	bne.s	.end
 	addq.b	#word,r_no0(a0)
 	move.b	#1,goaltim(a0)
 
-locret_20DF50:
+.end:
 	rts
 
 goal_move2:
 	subq.b	#1,goaltim(a0)
-	bne.s	locret_20DF6E
+	bne.s	.end
 	bset	#0,plautoflag
 	move.w	#$808,swdata
 	move.b	#60,goaltim(a0)
 	addq.b	#word,r_no0(a0)
 
-locret_20DF6E:
+.end:
 	rts
 
 goal_move3:

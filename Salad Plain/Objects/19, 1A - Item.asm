@@ -48,17 +48,17 @@ loc_20911E:
 
 t_item_move0:
 	tst.b	colicnt(a0)
-	beq.s	locret_209152
+	beq.s	.end
 	move.b	#60,t_itemtim(a0)
 	addq.b	#word,r_no0(a0)
 	bsr.w	flagwkadr
 	bset	#0,2(a2,d0.w)
 	move.b	#-1,time_item
 	cmpi.b	#8,userflag(a0)
-	beq.s	locret_209152
+	beq.s	.end
 	move.b	#1,time_item
 
-locret_209152:
+.end:
 	rts
 
 t_item_move1:

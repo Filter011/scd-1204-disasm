@@ -57,7 +57,7 @@ speedset2:
 	move.l	xposi(a0),d2
 	move.l	yposi(a0),d3
 	move.w	xspeed(a0),d0
-	btst	#3,cddat(a0)
+	btst	#cd_ride,cddat(a0)
 	beq.s	loc_2031A2
 	moveq	#0,d1
 	move.b	off3D(a0),d1
@@ -67,7 +67,7 @@ speedset2:
 	_cmpi.b	#objid_1E,actno(a1)
 	bne.s	loc_2031A2
 	move.w	#-$100,d1
-	btst	#0,cddat(a1)
+	btst	#cd_right,cddat(a1)
 	beq.s	loc_2031A0
 	neg.w	d1
 
@@ -251,7 +251,7 @@ spat:	macro	xflip,yflip
 	ext.w	d0
 	neg.w	d0
 	lsl.b	#3,d4
-	andi.w	#$18,d4
+	andi.w	#%00011000,d4
 	addq.w	#8,d4
 	sub.w	d4,d0
 	else
@@ -280,7 +280,7 @@ spat:	macro	xflip,yflip
 	if xflip
 	neg.w	d0
 	add.b	d4,d4
-	andi.w	#$18,d4
+	andi.w	#%00011000,d4
 	addq.w	#8,d4
 	sub.w	d4,d0
 	endif
