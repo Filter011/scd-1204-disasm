@@ -866,9 +866,9 @@ playpowercnt:
 	beq.s	.end
 	subq.w	#1,speeduptimer(a0)
 	bne.s	.end
-	move.w	#$600,plmaxspdwk
-	move.w	#$C,pladdspdwk
-	move.w	#$80,plretspdwk
+	move.w	#plmaxspd,plmaxspdwk
+	move.w	#pladdspd,pladdspdwk
+	move.w	#plretspd,plretspdwk
 	move.b	#0,plpower_s
 	move.w	#utl_E3,d0
 	jmp	bgmset.l
@@ -1113,7 +1113,7 @@ levermove:
 	btst	#cd_rideon,cddat(a0)
 	beq.s	loc_204148
 	moveq	#0,d0
-	move.b	off3D(a0),d0
+	move.b	rideactwkno(a0),d0
 	lsl.w	#6,d0
 	lea	actwk,a1
 	lea	(a1,d0.w),a1
@@ -1868,10 +1868,10 @@ loc_2048A4:
 	bsr.w	dircol2
 	cmpi.w	#6,d1
 	blt.w	locret_204964
-	move.w	#$680,d2
+	move.w	#pljump,d2
 	btst	#cd_water,cddat(a0)
 	beq.s	loc_2048CA
-	move.w	#$380,d2
+	move.w	#pljump_w,d2
 
 loc_2048CA:
 	moveq	#0,d0
@@ -3209,7 +3209,7 @@ playwrt:
 
 frip_spd:
 	moveq	#0,d0
-	move.b	off3D(a0),d0
+	move.b	rideactwkno(a0),d0
 	lsl.w	#6,d0
 	addi.l	#actwk&$FFFFFF,d0
 	movea.l	d0,a1

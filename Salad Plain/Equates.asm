@@ -271,6 +271,13 @@ fcolflag	equ	off38
 dietimer	equ	off3A
 jumpflag	equ	off3C
 hlocktimer	equ	off3E
+pladdspd	equ	$C
+plretspd	equ	$80
+plstaspd	equ	$80
+pljump_w	equ	$380
+plmaxspd	equ	$600
+pljump		equ	$680
+jumpdotmax	equ	-8
 
 ; Player Bit Equates
 cd_walk		equ	1
@@ -287,6 +294,9 @@ cd_up		equ	1
 cd_rideon	equ	3
 cd_push		equ	5
 cd_die		equ	7
+
+; Object Equates
+rideactwkno	equ	off3D
 
 ; Action Flag Bit Equates
 af_lrrev	equ	0

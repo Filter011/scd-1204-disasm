@@ -297,9 +297,9 @@ item2_04:
 loc_209456:
 	move.b	#1,plpower_s
 	move.w	#20*60,speeduptimer(a6)
-	move.w	#$C00,plmaxspdwk
-	move.w	#$18,pladdspdwk
-	move.w	#$80,plretspdwk
+	move.w	#plmaxspd*2,plmaxspdwk
+	move.w	#pladdspd*2,pladdspdwk
+	move.w	#plretspd,plretspdwk
 	move.w	#utl_E2,d0
 	jmp	bgmset.l
 

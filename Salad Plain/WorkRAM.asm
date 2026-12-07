@@ -253,8 +253,9 @@ waterflag2		ds.b	1
 	ds.b	$C
 clchgtim		ds.w	1
 	ds.b	$22
-divdevwk		ds.b	6*16
+divdevwk		ds.b	6*15
 divdevwk_end
+	ds.b	6
 bitdev_a0	equ	divdevwk
 bitdevadr	equ	divdevwk+4
 bitdev_a3		ds.l	1

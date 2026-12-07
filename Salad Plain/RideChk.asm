@@ -4,7 +4,7 @@ ride_on_clr:
 	btst	#cd_rideon,cddat(a1)
 	beq.s	locret_207EDA
 	moveq	#0,d0
-	move.b	off3D(a1),d0
+	move.b	rideactwkno(a1),d0
 	lsl.w	#6,d0
 	addi.l	#actwk&$FFFFFF,d0
 	cmpa.w	d0,a0
@@ -33,7 +33,7 @@ loc_207F0A:
 	bset	#cd_rideon,cddat(a1)
 	beq.s	loc_207F2C
 	moveq	#0,d0
-	move.b	off3D(a1),d0
+	move.b	rideactwkno(a1),d0
 	lsl.w	#6,d0
 	addi.l	#actwk&$FFFFFF,d0
 	cmpa.w	d0,a0
@@ -46,7 +46,7 @@ loc_207F2C:
 	subi.w	#actwk&$FFFF,d0
 	lsr.w	#6,d0
 	andi.w	#$7F,d0
-	move.b	d0,off3D(a1)
+	move.b	d0,rideactwkno(a1)
 	move.b	#0,direc(a1)
 	move.w	#0,yspeed(a1)
 	move.w	xspeed(a1),mspeed(a1)
@@ -108,7 +108,7 @@ loc_207FEA:
 	move.w	yposi(a1),d0
 	moveq	#0,d1
 	move.b	sprvsize(a1),d1
-	btst	#1,actflg(a0)
+	btst	#af_udrev,actflg(a0)
 	beq.s	loc_208000
 	sub.w	d1,d0
 	bra.s	loc_208002
@@ -128,7 +128,7 @@ loc_208002:
 	lsr.w	#1,d2
 	add.w	d1,d2
 	subq.w	#2,d2
-	btst	#1,actflg(a0)
+	btst	#af_udrev,actflg(a0)
 	beq.s	loc_208028
 	add.w	d2,yposi(a1)
 	bra.s	loc_20802C

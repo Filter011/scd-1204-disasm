@@ -260,24 +260,27 @@ loc_2020BC:
 locret_2020EE:
 	rts
 
+bitdevsuu	equ 3
+bitdevsuu2	equ 9
+
 bitdevi2:
 	tst.w	bitdevcnt
-	beq.w	locret_202188
-	move.w	#9,bitdevcnt2
+	beq.w	bitdevie
+	move.w	#bitdevsuu2,bitdevcnt2
 	moveq	#0,d0
 	move.w	bitdevadr,d0
-	addi.w	#$120,bitdevadr
-	bra.s	loc_202124
+	addi.w	#$20*bitdevsuu2,bitdevadr
+	bra.s	bitdevi1
 
 bitdevi:
 	tst.w	bitdevcnt
-	beq.s	locret_202188
-	move.w	#3,bitdevcnt2
+	beq.s	bitdevie
+	move.w	#bitdevsuu,bitdevcnt2
 	moveq	#0,d0
 	move.w	bitdevadr,d0
-	addi.w	#$60,bitdevadr
+	addi.w	#$20*bitdevsuu,bitdevadr
 
-loc_202124:
+bitdevi1:
 	lea	vdp_cmd,a4
 	lsl.l	#2,d0
 	lsr.w	#2,d0
@@ -309,12 +312,12 @@ loc_202158:
 	move.l	d5,bitdev_d5
 	move.l	d6,bitdev_d6
 
-locret_202188:
+bitdevie:
 	rts
 
 loc_20218A:
 	lea	divdevwk,a0
-	moveq	#(divdevwk_end-divdevwk-6)/4-1,d0
+	moveq	#(divdevwk_end-divdevwk)/4-1,d0
 
 .loop:
 	move.l	6(a0),(a0)+

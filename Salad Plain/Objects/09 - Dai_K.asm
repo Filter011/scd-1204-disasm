@@ -70,7 +70,7 @@ loc_2081A4:
 
 sub_2081A6:
 	moveq	#0,d0
-	move.b	off3D(a1),d0
+	move.b	rideactwkno(a1),d0
 	lsl.w	#6,d0
 	addi.l	#actwk&$FFFFFF,d0
 	cmpa.w	d0,a0
