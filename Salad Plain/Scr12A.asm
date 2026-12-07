@@ -355,18 +355,18 @@ scrh_move:
 	move.w	xposi(a6),d0
 	sub.w	scra_h_posit,d0
 	subi.w	#144,d0
-	blt.s	loc_20278E
+	blt.s	left_check
 	subi.w	#16,d0
-	bge.s	loc_202764
+	bge.s	right_check
 	clr.w	scra_hz
 	rts
 
-loc_202764:
+right_check:
 	cmpi.w	#16,d0
-	blt.s	loc_20276E
+	blt.s	check_ok
 	move.w	#16,d0
 
-loc_20276E:
+check_ok:
 	add.w	scra_h_posit,d0
 	cmp.w	scralim_right,d0
 	blt.s	loc_20277C
@@ -380,7 +380,7 @@ loc_20277C:
 	move.w	d1,scra_hz
 	rts
 
-loc_20278E:
+left_check:
 	cmpi.w	#-16,d0
 	bge.s	loc_202798
 	move.w	#-16,d0
@@ -392,14 +392,15 @@ loc_202798:
 	move.w	scralim_left,d0
 	bra.s	loc_20277C
 
+hs_plus:
 	tst.w	d0
 	bpl.s	loc_2027B2
 	move.w	#-2,d0
-	bra.s	loc_20278E
+	bra.s	left_check
 
 loc_2027B2:
 	move.w	#2,d0
-	bra.s	loc_202764
+	bra.s	right_check
 
 scroll_v:
 	moveq	#0,d1
@@ -553,17 +554,17 @@ scrollb_hv:
 	andi.w	#%00010000,d1
 	move.b	scrb_h_count,d3
 	eor.b	d3,d1
-	bne.s	loc_20293E
+	bne.s	scrollb_hvv
 	eori.b	#%00010000,scrb_h_count
 	sub.l	d2,d0
 	bpl.s	loc_202938
 	bset	#2,scrflagb
-	bra.s	loc_20293E
+	bra.s	scrollb_hvv
 
 loc_202938:
 	bset	#3,scrflagb
 
-loc_20293E:
+scrollb_hvv:
 	move.l	scrb_v_posit,d3
 	move.l	d3,d0
 	add.l	d5,d0
@@ -586,6 +587,7 @@ loc_20296C:
 locret_202972:
 	rts
 
+scrollb_hv2:
 	move.l	scrb_v_posit,d3
 	move.l	d3,d0
 	add.l	d5,d0
@@ -702,7 +704,7 @@ locret_202A74:
 
 scrollwrtadva:
 	lea	vdp_cmd,a5
-	lea	vdp_dat,a6
+	lea	vdp_data,a6
 	lea	scrflagb,a2
 	lea	scrb_h_posit,a3
 	lea	mapwkb,a4
@@ -714,7 +716,7 @@ scrollwrtadva:
 
 scrollwrt:
 	lea	vdp_cmd,a5
-	lea	vdp_dat,a6
+	lea	vdp_data,a6
 	lea	scrflagbw,a2
 	lea	scrb_h_posiw,a3
 	lea	mapwkb,a4
@@ -1047,7 +1049,7 @@ block_wrt:
 	move.l	a0,-(sp)
 	lea	mapwka,a4
 	lea	vdp_cmd,a5
-	lea	vdp_dat,a6
+	lea	vdp_data,a6
 	move.w	#$4000,d2
 	move.l	#$800000,d7
 	movem.l	d3-d5,-(sp)
@@ -1133,7 +1135,7 @@ vramadrset0:
 
 mapwrt:
 	lea	vdp_cmd,a5
-	lea	vdp_dat,a6
+	lea	vdp_data,a6
 	lea	scra_h_posit,a3
 	lea	mapwka,a4
 	move.w	#$4000,d2
@@ -1226,7 +1228,7 @@ mapinit:
 	addq.l	#4,a2
 	movea.l	(a2)+,a0
 	lea	blockwk,a4
-	bsr.w	bitdevr_work
+	bsr.w	bitdevr
 	movea.l	(a2)+,a0
 	lea	mapwk.l,a1
 	bsr.w	unlze

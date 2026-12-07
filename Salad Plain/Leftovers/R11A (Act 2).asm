@@ -614,55 +614,55 @@ off_20FBE6:
 	dc.w	word_20FCBC-off_20FBE6
 
 word_20FBF6:	ddev_header
-	ddev_entry	$238018,0
+	dco	$238018,0
 word_20FBF6_end:
 
 word_20FBFE:	ddev_header
-	ddev_entry	$231B28,$4FE
-	ddev_entry	$231C36,$511
-	ddev_entry	$23051E,$520
-	ddev_entry	$231832,$568
-	ddev_entry	$230740,$5A8
-	ddev_entry	$230CD6,$680
-	ddev_entry	$23195E,$6D6
-	ddev_entry	$2311BE,$7AE
+	dco	$231B28,$4FE
+	dco	$231C36,$511
+	dco	$23051E,$520
+	dco	$231832,$568
+	dco	$230740,$5A8
+	dco	$230CD6,$680
+	dco	$23195E,$6D6
+	dco	$2311BE,$7AE
 word_20FBFE_end:
 
 word_20FC30:	ddev_header
-	ddev_entry	$233AAA,$339
-	ddev_entry	$2335AE,$345
-	ddev_entry	$23051E,$35A
-	ddev_entry	$230256,$386
-	ddev_entry	$231D1C,$3AC
-	ddev_entry	$2321AC,$3B4
-	ddev_entry	$231C36,$3C0
-	ddev_entry	$231DD2,$3D2
-	ddev_entry	$231B28,$3E1
-	ddev_entry	$232C1C,$3F5
-	ddev_entry	$23290E,$40B
-	ddev_entry	$2338E2,$43F
-	ddev_entry	$232E00,$447
-	ddev_entry	$2324F4,$475
-	ddev_entry	$233C5A,$4BF
+	dco	$233AAA,$339
+	dco	$2335AE,$345
+	dco	$23051E,$35A
+	dco	$230256,$386
+	dco	$231D1C,$3AC
+	dco	$2321AC,$3B4
+	dco	$231C36,$3C0
+	dco	$231DD2,$3D2
+	dco	$231B28,$3E1
+	dco	$232C1C,$3F5
+	dco	$23290E,$40B
+	dco	$2338E2,$43F
+	dco	$232E00,$447
+	dco	$2324F4,$475
+	dco	$233C5A,$4BF
 word_20FC30_end:
 
 word_20FC8C:	ddev_header
-	ddev_entry	$2324F4,$475
+	dco	$2324F4,$475
 word_20FC8C_end:
 
 word_20FC94:	ddev_header
-	ddev_entry	$2338E2,$43F
-	ddev_entry	$232E00,$447
-	ddev_entry	$233154,$475
-	ddev_entry	$233C5A,$4BF
+	dco	$2338E2,$43F
+	dco	$232E00,$447
+	dco	$233154,$475
+	dco	$233C5A,$4BF
 word_20FC94_end:
 
 word_20FCAE:	ddev_header
-	ddev_entry	$2336E6,$447
-	ddev_entry	$231EC0,$480
+	dco	$2336E6,$447
+	dco	$231EC0,$480
 word_20FCAE_end:
 
 word_20FCBC:	ddev_header
-	ddev_entry	$232E00,$447
-	ddev_entry	$2324F4,$475
+	dco	$232E00,$447
+	dco	$2324F4,$475
 word_20FCBC_end:

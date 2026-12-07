@@ -13,7 +13,7 @@ buranko_move_tbl:
 burankoinit:
 	addq.b	#word,r_no0(a0)
 	move.l	#burankopat,patbase(a0)
-	move.b	#%00000100,actflg(a0)
+	move.b	#af_scra,actflg(a0)
 	move.b	#1,sprpri(a0)
 	move.b	#32/2,sprhsize(a0)
 	moveq	#17,d0
@@ -315,7 +315,7 @@ loc_20CB98:
 	move.b	sprvsize(a0),d1
 	sub.w	d1,d0
 	move.w	d0,yposi(a1)
-	bset	#cd_ride,cddat(a1)
+	bset	#cd_rideon,cddat(a1)
 	bclr	#cd_jump,cddat(a1)
 	move.b	#6,r_no0(a0)
 
@@ -344,7 +344,7 @@ loc_20CC02:
 	bra.s	loc_20CBEE
 
 loc_20CC3E:
-	bclr	#cd_ride,cddat(a1)
+	bclr	#cd_rideon,cddat(a1)
 	move.b	#4,r_no0(a0)
 	bra.s	loc_20CBEE
 

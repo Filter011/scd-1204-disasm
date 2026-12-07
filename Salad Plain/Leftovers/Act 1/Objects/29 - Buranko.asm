@@ -312,7 +312,7 @@ loc_20E9E6:
 	move.b	sprvsize(a0),d1
 	sub.w	d1,d0
 	move.w	d0,yposi(a1)
-	bset	#cd_ride,cddat(a1)
+	bset	#cd_rideon,cddat(a1)
 	bclr	#cd_jump,cddat(a1)
 	move.b	#6,r_no0(a0)
 
@@ -341,7 +341,7 @@ loc_20EA50:
 	bra.s	loc_20EA3C
 
 loc_20EA8C:
-	bclr	#cd_ride,cddat(a1)
+	bclr	#cd_rideon,cddat(a1)
 	move.b	#4,r_no0(a0)
 	bra.s	loc_20EA3C
 

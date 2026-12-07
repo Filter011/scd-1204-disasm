@@ -25,7 +25,7 @@ ridechk:
 	jmp	ride_on_chk.l
 
 dodai_init:
-	ori.b	#%00000100,actflg(a0)
+	ori.b	#af_scra,actflg(a0)
 	move.w	#$000|tile_col3,sproffset(a0)
 	move.b	#3,sprpri(a0)
 	move.w	xposi(a0),dai_xposi(a0)
@@ -240,7 +240,7 @@ loc_20D8E8:
 	tst.w	d1
 	bpl.s	loc_20D8FC
 	lea	playerwk,a1
-	bclr	#cd_ride,cddat(a1)
+	bclr	#cd_rideon,cddat(a1)
 
 loc_20D8FC:
 	move.w	scra_v_posit,d0

@@ -13,7 +13,7 @@ kuzure_move_tbl:
 
 acta_init:
 	addq.b	#word,r_no0(a0)
-	ori.b	#%00000100,actflg(a0)
+	ori.b	#af_scra,actflg(a0)
 	move.b	#3,sprpri(a0)
 	move.w	#$000|tile_col3,sproffset(a0)
 	lea	patbase_kuzure_a(pc),a1
@@ -27,7 +27,7 @@ loc_20D066:
 	move.l	a1,patbase(a0)
 	btst	#4,d0
 	beq.w	loc_20D07E
-	bset	#0,actflg(a0)
+	bset	#af_lrrev,actflg(a0)
 	bset	#cd_left,cddat(a0)
 
 loc_20D07E:
@@ -95,7 +95,7 @@ sub_20D11E:
 	beq.w	locret_20D134
 	tst.w	(a3)
 	bne.w	locret_20D134
-	bclr	#cd_ride,cddat(a1)
+	bclr	#cd_rideon,cddat(a1)
 
 locret_20D134:
 	rts
@@ -166,7 +166,7 @@ loc_20D1D4:
 	move.b	(a6)+,d0
 	bmi.w	loc_20D24C
 	move.b	d0,patno(a1)
-	ori.b	#%00000100,actflg(a1)
+	ori.b	#af_scra,actflg(a1)
 	move.b	#3,sprpri(a1)
 	move.w	#$000|tile_col3,sproffset(a1)
 	move.l	#patc,patbase(a1)
@@ -175,7 +175,7 @@ loc_20D1D4:
 	move.b	r_no0(a0),r_no0(a1)
 	cmpa.w	#0,a4
 	beq.w	loc_20D22A
-	bset	#0,actflg(a1)
+	bset	#af_lrrev,actflg(a1)
 	bset	#cd_left,cddat(a1)
 
 loc_20D22A:
@@ -259,7 +259,7 @@ loc_20D2E4:
 	bne.w	locret_20D34A
 	move.b	#3,sprpri(a1)
 	move.w	#0|tile_col3,sproffset(a1)
-	ori.b	#%00000100,actflg(a1)
+	ori.b	#af_scra,actflg(a1)
 	move.l	#patd,patbase(a1)
 	move.l	#$20000,off2C(a1)
 	_move.b	off3F(a0),actno(a1)

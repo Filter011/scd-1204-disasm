@@ -19,33 +19,33 @@ vectors:
 	dc.b	0,0
 	dc.l	0
 	dc.w	0
-	dc.l	mmd_init
-	dc.l	mmd_hint
-	dc.l	mmd_vint
+	dc.l	mmd_start
+	dc.l	mmd_h_int
+	dc.l	mmd_v_int
 
 	align	$100
 
-mmd_init:
-	jmp	init.l
+mmd_start:
+	jmp	start.l
 
 mmd_error:
 	jmp	error.l
 
-mmd_hint:
-	jmp	hint.l
+mmd_h_int:
+	jmp	h_int.l
 
-mmd_vint:
-	jmp	vint.l
+mmd_v_int:
+	jmp	v_int.l
 
 error:
 	nop
 	nop
 	bra.s	error
 
-init:
-	btst	#6,cont_3
+start:
+	btst	#6,cont_c
 	beq.s	.jump
-	cmpi.l	#"init",init_flag
+	cmpi.l	#"init",resetflg
 	beq.w	.jump1
 
 .jump:
@@ -57,15 +57,15 @@ init:
 	move.l	d7,(a6)+
 	dbf	d6,.loop
 
-	move.b	version,d0
+	move.b	vdpstatus,d0
 	andi.b	#%11000000,d0
 	move.b	d0,mdstatus
 
-	move.l	#"init",init_flag
+	move.l	#"init",resetflg
 
 .jump1:
 	bsr.w	vdpinit
-	bsr.w	sw_init
+	bsr.w	ioinit
 	move.b	#gamemd,gmmode
 	move.b	gmmode,d0
 	andi.w	#%00011100,d0
@@ -89,7 +89,7 @@ gamemd:	gmmode_ptr	game
 
 z80bus_on:
 	move.w	sr,int_sts
-	move.w	#%00100111<<8,sr
+	di
 	move.w	#$100,z80busreq
 
 .wait:
@@ -106,8 +106,8 @@ soundinit:
 	move.w	#$100,z80reset
 	jsr	z80bus_on(pc)
 	lea	z80ram,a1
-	lea	soundcnt.l,a2
-	move.w	#(soundcnt_end-soundcnt)-1,d0
+	lea	soundint.l,a2
+	move.w	#(soundint_end-soundint)-1,d0
 
 .loop:
 	move.b	(a2)+,(a1)+
@@ -142,7 +142,7 @@ soundset:
 	move.b	d0,sound_ram+buf2
 	rts
 
-backsoundset:
+soundset2:
 	move.b	d0,sound_ram+buf3
 	rts
 
@@ -163,12 +163,12 @@ sound:
 .jump1:
 	jmp	z80bus_off.l
 
-copy_map_vram:
-	lea	vdp_dat,a6
+boxwrt:
+	lea	vdp_data,a6
 	move.l	#$800000,d4
 
 .loop:
-	move.l	d0,vdp_cmd-vdp_dat(a6)
+	move.l	d0,vdp_cmd-vdp_data(a6)
 	move.w	d1,d3
 
 .loop1:
@@ -213,9 +213,9 @@ patchg:
 	bpl.s	locret_205486
 	moveq	#0,d0
 	move.b	mstno(a0),d0
-	cmp.b	mstrestart(a0),d0
+	cmp.b	mstno+1(a0),d0
 	beq.s	loc_205446
-	move.b	d0,mstrestart(a0)
+	move.b	d0,mstno+1(a0)
 	move.b	#0,patcnt(a0)
 	move.b	#0,pattim(a0)
 
@@ -563,7 +563,7 @@ byte_205E20:
 	include	"Score.asm"
 	include	"Enemy.asm"
 
-frameout2:
+frameout3:
 	movea.l	a0,a1
 	moveq	#actfree-1,d0
 	moveq	#0,d1
@@ -607,7 +607,7 @@ off_20B60E:
 loc_20B612:
 	addq.b	#word,r_no0(a0)
 	move.l	#off_20CF16,patbase(a0)
-	move.b	#%00000100,actflg(a0)
+	move.b	#af_scra,actflg(a0)
 	move.b	#1,sprpri(a0)
 	move.b	#32/2,sprhsize(a0)
 	move.w	#$47A,sproffset(a0)
@@ -639,7 +639,7 @@ sub_20B684:
 
 loc_20B694:
 	moveq	#0,d1
-	bclr	#cd_ride,cddat(a0)
+	bclr	#cd_rideon,cddat(a0)
 	rts
 
 	lea	playerwk,a1
@@ -649,7 +649,7 @@ loc_20B694:
 
 loc_20B6AE:
 	moveq	#0,d1
-	bclr	#cd_ride,cddat(a0)
+	bclr	#cd_rideon,cddat(a0)
 	rts
 
 	lea	playerwk,a1
@@ -659,7 +659,7 @@ loc_20B6AE:
 
 loc_20B6C8:
 	moveq	#0,d1
-	bclr	#cd_ride,cddat(a0)
+	bclr	#cd_rideon,cddat(a0)
 	rts
 
 	lea	playerwk,a1
@@ -669,7 +669,7 @@ loc_20B6C8:
 
 loc_20B6E2:
 	moveq	#0,d1
-	bclr	#cd_ride,cddat(a0)
+	bclr	#cd_rideon,cddat(a0)
 	rts
 
 loc_20B6EC:
@@ -739,12 +739,12 @@ loc_20B722:
 	cmp.w	d5,d4
 	bpl.w	loc_20B7AC
 	moveq	#-1,d1
-	bset	#cd_ride,cddat(a0)
+	bset	#cd_rideon,cddat(a0)
 	rts
 
 loc_20B7AC:
 	moveq	#0,d1
-	bclr	#cd_ride,cddat(a0)
+	bclr	#cd_rideon,cddat(a0)
 	rts
 
 byte_20B7B6:
@@ -1493,7 +1493,7 @@ soundsetb:
 	dephase
 soundsetb_end:
 
-soundcnt:
+soundint:
 	phase	0
 	include	"Sound/m5int11.src"
 	include	"Sound/m5cnt11.src"
@@ -1502,7 +1502,7 @@ soundcnt:
 	restore
 	padding	off
 	dephase
-soundcnt_end:
+soundint_end:
 
 bariacg:
 	incbin	"Art/Uncompressed/Shield.unc"

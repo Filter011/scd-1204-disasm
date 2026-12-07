@@ -1,17 +1,17 @@
 ;*******< port initial  >******;
-sw_init:				;port initial
+ioinit:				;port initial
 	bsr.w	z80bus_on
 	moveq	#$40,d0			;set TH out
-	move.b	d0,cont_1
-	move.b	d0,cont_2
-	move.b	d0,cont_3
+	move.b	d0,cont_a
+	move.b	d0,cont_b
+	move.b	d0,cont_c
 	bra.w	z80bus_off
 
-read_sw:
+swread:
 	lea	swdata1,a0		;switch data store address
-	lea	port_1,a1		;port for p1
+	lea	port_a,a1		;port for p1
 	bsr.s	.rs_0
-	addq.w	#2,a1			;a1 = port_2
+	addq.w	#2,a1			;a1 = port_b
 
 ;
 .rs_0:
@@ -37,7 +37,7 @@ read_sw:
 
 vdpinit:
 	lea	vdp_cmd,a0
-	lea	vdp_dat,a1
+	lea	vdp_data,a1
 	lea	vdptbl.l,a2
 	moveq	#(vdptbl_end-vdptbl)/2-1,d7
 
@@ -46,7 +46,7 @@ vdpinit:
 	dbf	d7,.loop
 
 	move.w	vdptbl+2.l,d0
-	move.w	d0,word_FFF60C
+	move.w	d0,reg1
 	move.w	#$8A00|224-1,hintposi
 	moveq	#$000,d0
 	dmawrt	0,$C
@@ -67,10 +67,10 @@ vdpinit:
 vdptbl:
 	dc.w	$8000|%00000100
 	dc.w	$8100|%00110100
-	dc.w	$8200|scroll_a_vram>>10
-	dc.w	$8300|scroll_w_vram>>10
-	dc.w	$8400|scroll_b_vram>>13
-	dc.w	$8500|sprdat_vram>>9
+	dc.w	$8200|scrabase>>10
+	dc.w	$8300|windbase>>10
+	dc.w	$8400|scrbbase>>13
+	dc.w	$8500|sprbbase>>9
 	dc.w	$8600|%00000000
 	dc.w	$8700|%00000000
 	dc.w	$8800|%00000000
@@ -78,7 +78,7 @@ vdptbl:
 	dc.w	$8A00|%00000000
 	dc.w	$8B00|%00000000
 	dc.w	$8C00|%10000001
-	dc.w	$8D00|hscroll_vram>>10
+	dc.w	$8D00|hscrbase>>10
 	dc.w	$8E00|%00000000
 	dc.w	$8F00|%00000010
 	dc.w	$9000|%00000001
@@ -87,8 +87,8 @@ vdptbl:
 vdptbl_end:
 
 scrinit:
-	dmaclr	$1000,scroll_a_vram,4
-	dmaclr	$1000,scroll_b_vram,4
+	dmaclr	$1000,scrabase,4
+	dmaclr	$1000,scrbbase,4
 
 	clr.l	vscroll
 	clr.l	hscroll

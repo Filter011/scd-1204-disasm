@@ -27,7 +27,7 @@ tsubame_move_tbl:
 
 t_init:
 	addq.b	#word,r_no0(a0)
-	move.b	#%00000100,actflg(a0)
+	move.b	#af_scra,actflg(a0)
 	move.b	#1,sprpri(a0)
 	move.b	#16/2,sprhs(a0)
 	move.b	#16/2,sprvsize(a0)
@@ -109,7 +109,7 @@ off_20DDD8:
 
 p_init:
 	addq.b	#word,r_no0(a0)
-	move.b	#%00000100,actflg(a0)
+	move.b	#af_scra,actflg(a0)
 	move.b	#1,sprpri(a0)
 	move.b	#16/2,sprhs(a0)
 	move.b	#16/2,sprvsize(a0)

@@ -12,8 +12,8 @@ score_init:
 	addq.b	#word,r_no0(a0)
 	move.l	#scorepat,patbase(a0)
 	move.w	#score_vram|tile_pri,sproffset(a0)
-	move.w	#$90,xposi(a0)
-	move.w	#$88,yposi-2(a0)
+	move.w	#$90,hposi(a0)
+	move.w	#$88,vposi(a0)
 	tst.w	debugflag
 	beq.s	.jump
 	move.b	#2,patno(a0)
@@ -21,8 +21,8 @@ score_init:
 .jump:
 	tst.b	userflag(a0)
 	beq.s	score_move
-	move.w	#$90,xposi(a0)
-	move.w	#$148,yposi-2(a0)
+	move.w	#$90,hposi(a0)
+	move.w	#$148,vposi(a0)
 	move.b	#1,patno(a0)
 
 score_move:

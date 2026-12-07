@@ -11,7 +11,7 @@ toge_move_tbl:
 togeinit:
 	addq.b	#word,r_no0(a0)
 	move.l	#togepat,patbase(a0)
-	move.b	#%00000100,actflg(a0)
+	move.b	#af_scra,actflg(a0)
 	move.b	#1,sprpri(a0)
 	moveq	#10,d0
 	jsr	pa_set(pc)

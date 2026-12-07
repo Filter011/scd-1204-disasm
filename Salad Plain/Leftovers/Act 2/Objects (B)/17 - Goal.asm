@@ -60,7 +60,7 @@ loc_20E178:
 	clr.w	enecgpnt
 	clr.l	flowercnt
 	move.b	#1,time_flag
-	move.b	stageact,d0
+	move.b	stageno+1,d0
 	addq.b	#1,d0
 	cmpi.b	#2,d0
 	bne.s	loc_20E1C2
@@ -69,7 +69,7 @@ loc_20E178:
 	bclr	#0,play_start
 
 loc_20E1C2:
-	move.b	d0,stageact
+	move.b	d0,stageno+1
 	jmp	$20544A.l
 
 locret_20E1CE:

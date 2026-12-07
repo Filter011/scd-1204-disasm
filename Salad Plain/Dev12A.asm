@@ -10,7 +10,7 @@ __LABEL__:	label	*
 	dc.w	((__LABEL___end-__LABEL__-2)/6)-1
 	endm
 
-ddev_entry:	macro	cg,vram
+dco:	macro	cg,vram
 	dc.l	cg
 	dc.w	vram*tile_size
 	endm
@@ -38,141 +38,141 @@ ddevid_0C:	ddev_ptr	ddev_0C
 ddevid_0D:	ddev_ptr	ddev_0D
 
 ddev_00:	ddev_header
-	ddev_entry	zone1cg,0
+	dco	zone1cg,0
 ddev_00_end:
 
 ddev_01:	ddev_header
-	ddev_entry	togecg,toge_vram
-	ddev_entry	polecg,$361
-	ddev_entry	spring45cg,spring45_vram
-	ddev_entry	komacg,koma_vram
-	ddev_entry	futacg,futa_vram
-	ddev_entry	blockcg,block_vram
-	ddev_entry	goalcg,goal_vram
-	ddev_entry	springcg,spring_vram
-	ddev_entry	scorecg,score_vram
-	ddev_entry	itemcg,item_vram
-	ddev_entry	bakuhacg,bakuha_vram
-	ddev_entry	flowcg,flow_vram
-	ddev_entry	ringcg,ring_vram
+	dco	togecg,toge_vram
+	dco	polecg,$361
+	dco	spring45cg,spring45_vram
+	dco	komacg,koma_vram
+	dco	futacg,futa_vram
+	dco	blockcg,block_vram
+	dco	goalcg,goal_vram
+	dco	springcg,spring_vram
+	dco	scorecg,score_vram
+	dco	itemcg,item_vram
+	dco	bakuhacg,bakuha_vram
+	dco	flowcg,flow_vram
+	dco	ringcg,ring_vram
 ddev_01_end:
 
 ddev_02:	ddev_header
-	ddev_entry	kamemusicg,$3D8
-	ddev_entry	choucg,$413
-	ddev_entry	friendcg,$45D
-	ddev_entry	daikcg,dai_k_vram
-	ddev_entry	iwacg,iwa_vram
-	ddev_entry	aricg,$4EB
+	dco	kamemusicg,$3D8
+	dco	choucg,$413
+	dco	friendcg,$45D
+	dco	daikcg,dai_k_vram
+	dco	iwacg,iwa_vram
+	dco	aricg,$4EB
 ddev_02_end:
 
 ddev_04:	ddev_header
-	ddev_entry	choucg,$413
+	dco	choucg,$413
 ddev_04_end:
 
 ddev_05:	ddev_header
-	ddev_entry	kacg,$413
-	ddev_entry	friendcg,$45D
-	ddev_entry	iwacg,iwa_vram
-	ddev_entry	aricg,$4EB
+	dco	kacg,$413
+	dco	friendcg,$45D
+	dco	iwacg,iwa_vram
+	dco	aricg,$4EB
 ddev_05_end:
 
 ddev_06:	ddev_header
-	ddev_entry	exit2cg,$48A
+	dco	exit2cg,$48A
 ddev_06_end:
 
 ddev_07:	ddev_header
-	ddev_entry	kamemusicg,$3D8
-	ddev_entry	kacg,$413
-	ddev_entry	iwacg,iwa_vram
-	ddev_entry	burankocg,buranko_vram
-	ddev_entry	cardcg,$4B2
+	dco	kamemusicg,$3D8
+	dco	kacg,$413
+	dco	iwacg,iwa_vram
+	dco	burankocg,buranko_vram
+	dco	cardcg,$4B2
 ddev_07_end:
 
 ddev_08:	ddev_header
-	ddev_entry	tagamecg,$3D8
-	ddev_entry	hashicg,hashi_vram
-	ddev_entry	choucg,$413
-	ddev_entry	friendcg,$45D
-	ddev_entry	goalcg,goal_vram
+	dco	tagamecg,$3D8
+	dco	hashicg,hashi_vram
+	dco	choucg,$413
+	dco	friendcg,$45D
+	dco	goalcg,goal_vram
 ddev_08_end:
 
 ddev_09:	ddev_header
-	ddev_entry	togecg,toge_vram
-	ddev_entry	polecg,$361
-	ddev_entry	spring45cg,spring45_vram
-	ddev_entry	komacg,$3A4
-	ddev_entry	futacg,futa_vram
-	ddev_entry	blockcg,block_vram
-	ddev_entry	kamemusicg,$3D8
-	ddev_entry	choucg,$413
-	ddev_entry	friendcg,$45D
-	ddev_entry	daikcg,dai_k_vram
-	ddev_entry	iwacg,iwa_vram
-	ddev_entry	aricg,$4EB
+	dco	togecg,toge_vram
+	dco	polecg,$361
+	dco	spring45cg,spring45_vram
+	dco	komacg,$3A4
+	dco	futacg,futa_vram
+	dco	blockcg,block_vram
+	dco	kamemusicg,$3D8
+	dco	choucg,$413
+	dco	friendcg,$45D
+	dco	daikcg,dai_k_vram
+	dco	iwacg,iwa_vram
+	dco	aricg,$4EB
 ddev_09_end:
 
 ddev_0A:	ddev_header
-	ddev_entry	togecg,toge_vram
-	ddev_entry	polecg,$361
-	ddev_entry	spring45cg,spring45_vram
-	ddev_entry	komacg,$3A4
-	ddev_entry	futacg,futa_vram
-	ddev_entry	blockcg,block_vram
-	ddev_entry	kamemusicg,$3D8
-	ddev_entry	kacg,$413
-	ddev_entry	friendcg,$45D
-	ddev_entry	daikcg,dai_k_vram
-	ddev_entry	iwacg,iwa_vram
-	ddev_entry	aricg,$4EB
+	dco	togecg,toge_vram
+	dco	polecg,$361
+	dco	spring45cg,spring45_vram
+	dco	komacg,$3A4
+	dco	futacg,futa_vram
+	dco	blockcg,block_vram
+	dco	kamemusicg,$3D8
+	dco	kacg,$413
+	dco	friendcg,$45D
+	dco	daikcg,dai_k_vram
+	dco	iwacg,iwa_vram
+	dco	aricg,$4EB
 ddev_0A_end:
 
 ddev_0B:	ddev_header
-	ddev_entry	togecg,toge_vram
-	ddev_entry	polecg,$361
-	ddev_entry	spring45cg,spring45_vram
-	ddev_entry	komacg,$3A4
-	ddev_entry	futacg,futa_vram
-	ddev_entry	blockcg,block_vram
-	ddev_entry	kamemusicg,$3D8
-	ddev_entry	kacg,$413
-	ddev_entry	daikcg,dai_k_vram
-	ddev_entry	exit2cg,$48A
-	ddev_entry	aricg,$4EB
+	dco	togecg,toge_vram
+	dco	polecg,$361
+	dco	spring45cg,spring45_vram
+	dco	komacg,$3A4
+	dco	futacg,futa_vram
+	dco	blockcg,block_vram
+	dco	kamemusicg,$3D8
+	dco	kacg,$413
+	dco	daikcg,dai_k_vram
+	dco	exit2cg,$48A
+	dco	aricg,$4EB
 ddev_0B_end:
 
 ddev_0C:	ddev_header
-	ddev_entry	togecg,toge_vram
-	ddev_entry	polecg,$361
-	ddev_entry	spring45cg,spring45_vram
-	ddev_entry	komacg,$3A4
-	ddev_entry	futacg,futa_vram
-	ddev_entry	blockcg,block_vram
-	ddev_entry	kamemusicg,$3D8
-	ddev_entry	kacg,$413
-	ddev_entry	daikcg,dai_k_vram
-	ddev_entry	iwacg,iwa_vram
-	ddev_entry	burankocg,buranko_vram
-	ddev_entry	cardcg,$4B2
-	ddev_entry	aricg,$4EB
+	dco	togecg,toge_vram
+	dco	polecg,$361
+	dco	spring45cg,spring45_vram
+	dco	komacg,$3A4
+	dco	futacg,futa_vram
+	dco	blockcg,block_vram
+	dco	kamemusicg,$3D8
+	dco	kacg,$413
+	dco	daikcg,dai_k_vram
+	dco	iwacg,iwa_vram
+	dco	burankocg,buranko_vram
+	dco	cardcg,$4B2
+	dco	aricg,$4EB
 ddev_0C_end:
 
 ddev_0D:	ddev_header
-	ddev_entry	togecg,toge_vram
-	ddev_entry	polecg,$361
-	ddev_entry	spring45cg,spring45_vram
-	ddev_entry	komacg,$3A4
-	ddev_entry	futacg,futa_vram
-	ddev_entry	blockcg,block_vram
-	ddev_entry	tagamecg,$3D8
-	ddev_entry	hashicg,hashi_vram
-	ddev_entry	choucg,$413
-	ddev_entry	friendcg,$45D
-	ddev_entry	daikcg,dai_k_vram
-	ddev_entry	iwacg,iwa_vram
-	ddev_entry	burankocg,buranko_vram
-	ddev_entry	cardcg,$4B2
-	ddev_entry	aricg,$4EB
+	dco	togecg,toge_vram
+	dco	polecg,$361
+	dco	spring45cg,spring45_vram
+	dco	komacg,$3A4
+	dco	futacg,futa_vram
+	dco	blockcg,block_vram
+	dco	tagamecg,$3D8
+	dco	hashicg,hashi_vram
+	dco	choucg,$413
+	dco	friendcg,$45D
+	dco	daikcg,dai_k_vram
+	dco	iwacg,iwa_vram
+	dco	burankocg,buranko_vram
+	dco	cardcg,$4B2
+	dco	aricg,$4EB
 ddev_0D_end:
 
 	include	"Leftovers/R12A (A).asm"

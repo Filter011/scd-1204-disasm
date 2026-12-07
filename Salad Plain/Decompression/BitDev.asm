@@ -1,14 +1,14 @@
-bitdevr:
+bitdev:
 	movem.l	d0-a1/a3-a5,-(sp)
 	lea	write_pixels.l,a3
-	lea	vdp_dat,a4
-	bra.s	bitdevr_sub
+	lea	vdp_data,a4
+	bra.s	bitdev_sub
 
-bitdevr_work:
+bitdevr:
 	movem.l	d0-a1/a3-a5,-(sp)
 	lea	loc_201FC6.l,a3
 
-bitdevr_sub:
+bitdev_sub:
 	lea	bitdevwk,a1
 	move.w	(a0)+,d2
 	lsl.w	#1,d2
@@ -37,7 +37,7 @@ sub_201F38:
 	lsr.w	d7,d1
 	cmpi.b	#%11111100,d1
 	bhs.s	process_inline_data
-	andi.w	#$FF,d1
+	andi.w	#%11111111,d1
 	add.w	d1,d1
 	move.b	(a1,d1.w),d0
 	ext.w	d0
@@ -204,7 +204,7 @@ divdevset2:
 	add.w	d0,d0
 	move.w	(a1,d0.w),d0
 	lea	(a1,d0.w),a1
-	bsr.s	sub_20208C
+	bsr.s	divdevwkclr
 	lea	divdevwk,a2
 	move.w	(a1)+,d0
 	bmi.s	.end
@@ -218,7 +218,7 @@ divdevset2:
 	movem.l	(sp)+,a1-a2
 	rts
 
-sub_20208C:
+divdevwkclr:
 	lea	divdevwk,a2
 	moveq	#$80/4-1,d0
 
@@ -228,7 +228,7 @@ sub_20208C:
 
 	rts
 
-sub_20209A:
+divdevcnt:
 	tst.l	divdevwk
 	beq.s	locret_2020EE
 	tst.w	bitdevcnt
@@ -249,8 +249,8 @@ loc_2020BC:
 	move.b	(a0)+,d5
 	moveq	#16,d6
 	moveq	#0,d0
-	move.l	a0,divdevwk
-	move.l	a3,bitdevadr
+	move.l	a0,bitdev_a0
+	move.l	a3,bitdev_a3
 	move.l	d0,bitdev_d0
 	move.l	d0,bitdev_d1
 	move.l	d0,bitdev_d2
@@ -260,22 +260,22 @@ loc_2020BC:
 locret_2020EE:
 	rts
 
-sub_2020F0:
+bitdevi2:
 	tst.w	bitdevcnt
 	beq.w	locret_202188
 	move.w	#9,bitdevcnt2
 	moveq	#0,d0
-	move.w	divdevwk+4,d0
-	addi.w	#$120,divdevwk+4
+	move.w	bitdevadr,d0
+	addi.w	#$120,bitdevadr
 	bra.s	loc_202124
 
-sub_20210C:
+bitdevi:
 	tst.w	bitdevcnt
 	beq.s	locret_202188
 	move.w	#3,bitdevcnt2
 	moveq	#0,d0
-	move.w	divdevwk+4,d0
-	addi.w	#$60,divdevwk+4
+	move.w	bitdevadr,d0
+	addi.w	#$60,bitdevadr
 
 loc_202124:
 	lea	vdp_cmd,a4
@@ -285,8 +285,8 @@ loc_202124:
 	swap	d0
 	move.l	d0,(a4)
 	subq.w	#4,a4
-	movea.l	divdevwk,a0
-	movea.l	bitdevadr,a3
+	movea.l	bitdev_a0,a0
+	movea.l	bitdev_a3,a3
 	move.l	bitdev_d0,d0
 	move.l	bitdev_d1,d1
 	move.l	bitdev_d2,d2
@@ -301,8 +301,8 @@ loc_202158:
 	beq.s	loc_20218A
 	subq.w	#1,bitdevcnt2
 	bne.s	loc_202158
-	move.l	a0,divdevwk
-	move.l	a3,bitdevadr
+	move.l	a0,bitdev_a0
+	move.l	a3,bitdev_a3
 	move.l	d0,bitdev_d0
 	move.l	d1,bitdev_d1
 	move.l	d2,bitdev_d2
@@ -322,7 +322,7 @@ loc_20218A:
 
 	rts
 
-loc_20219A:
+alldevset:
 	lea	divdevtbl.l,a1
 	add.w	d0,d0
 	move.w	(a1,d0.w),d0
@@ -338,7 +338,7 @@ loc_20219A:
 	ori.w	#$4000,d0
 	swap	d0
 	move.l	d0,vdp_cmd
-	bsr.w	bitdevr
+	bsr.w	bitdev
 	dbf	d1,.loop
 
 	rts

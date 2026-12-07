@@ -1,9 +1,6 @@
 patbase_kuzure_b_tbl:
 	dc.w	patb00-patbase_kuzure_b_tbl
 	dc.w	patb01-patbase_kuzure_b_tbl
-	dc.w	patb02-patbase_kuzure_b_tbl
-	dc.w	patb03-patbase_kuzure_b_tbl
-	dc.w	patb04-patbase_kuzure_b_tbl
 patb00:
 	dc.b	32
 	dc.b	$D8,5,0,1,$C0

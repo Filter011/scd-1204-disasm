@@ -23,7 +23,7 @@ dai_k_move_tbl:
 
 dai_k_init:
 	addq.b	#word,r_no0(a0)
-	move.b	#%00000100,actflg(a0)
+	move.b	#af_scra,actflg(a0)
 	move.b	#4,sprpri(a0)
 	move.l	#k_daipat,patbase(a0)
 	moveq	#6,d0
@@ -168,7 +168,7 @@ jumpchk_d:
 	andi.b	#$70,d0
 	beq.w	locret_208332
 	move.w	#$680,d2
-	btst	#cd_underwater,cddat(a0)
+	btst	#cd_water,cddat(a0)
 	beq.s	loc_20829A
 	move.w	#$380,d2
 

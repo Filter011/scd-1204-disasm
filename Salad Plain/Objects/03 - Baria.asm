@@ -13,7 +13,7 @@ baria_move_tbl:
 bariainit:
 	addq.b	#word,r_no0(a0)
 	move.l	#bariapat,patbase(a0)
-	move.b	#%00000100,actflg(a0)
+	move.b	#af_scra,actflg(a0)
 	move.b	#1,sprpri(a0)
 	move.b	#32/2,sprhsize(a0)
 	move.w	#baria_vram,sproffset(a0)
@@ -116,7 +116,7 @@ plsubchg:
 	add.w	d0,d0
 	movea.l	plsubchg_tbl(pc,d0.w),a1
 	lea	bariawrtwk,a2
-	move.w	#((bariawrtwk_end-bariawrtwk)-tile_size*$C)/4-1,d0
+	move.w	#((bariawrtwk_end-bariawrtwk)-tile_size*12)/4-1,d0
 
 .loop:
 	move.l	(a1)+,(a2)+

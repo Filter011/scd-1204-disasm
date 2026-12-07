@@ -76,7 +76,7 @@ edit:
 	move.b	13(a2,d1.w),patno(a0)
 	move.b	12(a2,d1.w),byte_FF188A
 	move.b	11(a2,d1.w),d0
-	ori.b	#%00000100,d0
+	ori.b	#af_scra,d0
 	move.b	d0,actflg(a0)
 	move.b	#0,mstno(a0)
 	btst	#5,swdata1+1		; c button check
@@ -106,7 +106,7 @@ edit:
 	move.w	#play00_vram,sproffset(a0)
 	move.b	#2,sprpri(a0)
 	move.b	#0,patno(a0)
-	move.b	#%00000100,actflg(a0)
+	move.b	#af_scra,actflg(a0)
 
 .jump9:
 	jmp	actionsub.l

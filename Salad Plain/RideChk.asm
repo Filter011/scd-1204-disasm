@@ -1,7 +1,7 @@
 ride_on_clr:
-	btst	#3,cddat(a0)
+	btst	#cd_rideon,cddat(a0)
 	beq.s	locret_207EDA
-	btst	#cd_ride,cddat(a1)
+	btst	#cd_rideon,cddat(a1)
 	beq.s	locret_207EDA
 	moveq	#0,d0
 	move.b	off3D(a1),d0
@@ -11,8 +11,8 @@ ride_on_clr:
 	bne.s	locret_207EDA
 	clr.b	convexflag(a1)
 	bset	#cd_walk,cddat(a1)
-	bclr	#cd_ride,cddat(a1)
-	bclr	#cd_ride,cddat(a0)
+	bclr	#cd_rideon,cddat(a1)
+	bclr	#cd_rideon,cddat(a0)
 
 locret_207EDA:
 	rts
@@ -20,7 +20,7 @@ locret_207EDA:
 ride_on_set:
 	clr.b	r_no1(a0)
 	clr.b	jumpflag(a1)
-	bset	#cd_ride,cddat(a0)
+	bset	#cd_rideon,cddat(a0)
 	bne.s	loc_207F0A
 	bclr	#cd_ball,cddat(a1)
 	beq.s	loc_207F0A
@@ -30,7 +30,7 @@ ride_on_set:
 	move.b	#0,mstno(a1)
 
 loc_207F0A:
-	bset	#cd_ride,cddat(a1)
+	bset	#cd_rideon,cddat(a1)
 	beq.s	loc_207F2C
 	moveq	#0,d0
 	move.b	off3D(a1),d0
@@ -39,7 +39,7 @@ loc_207F0A:
 	cmpa.w	d0,a0
 	beq.s	locret_207F54
 	movea.l	d0,a2
-	bclr	#cd_ride,cddat(a2)
+	bclr	#cd_rideon,cddat(a2)
 
 loc_207F2C:
 	move.w	a0,d0

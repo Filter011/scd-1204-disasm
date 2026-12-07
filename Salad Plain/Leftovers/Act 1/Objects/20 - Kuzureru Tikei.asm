@@ -94,7 +94,7 @@ sub_20EF6C:
 	beq.w	locret_20EF82
 	tst.w	(a3)
 	bne.w	locret_20EF82
-	bclr	#cd_ride,cddat(a1)
+	bclr	#cd_rideon,cddat(a1)
 
 locret_20EF82:
 	rts

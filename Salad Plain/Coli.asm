@@ -15,8 +15,8 @@ pcol:
 .jump0:
 	move.w	#16,d4
 	add.w	d5,d5
-	lea	byte_FFD800,a1
-	move.w	#(byte_FFD800_end-byte_FFD800)/actfree-1,d6
+	lea	actwk20,a1
+	move.w	#(actwk_end-actwk20)/actfree-1,d6
 
 .loop:
 	tst.b	actflg(a1)
@@ -120,7 +120,7 @@ pcolitem:
 	beq.s	.item
 
 .ring:
-	cmpi.w	#90,invulnerabilitytimer(a0)
+	cmpi.w	#90,nocolitimer(a0)
 	bhs.w	.ringe
 	addq.b	#word,r_no0(a1)
 
@@ -166,13 +166,13 @@ pcolnomal:
 	move.b	#0,colino(a1)
 	subq.b	#1,colicnt(a1)
 	bne.s	.jump4
-	bset	#7,cddat(a1)
+	bset	#cd_die,cddat(a1)
 
 .jump4:
 	rts
 
 .jump0:
-	bset	#7,cddat(a1)
+	bset	#cd_die,cddat(a1)
 	moveq	#0,d0
 	move.w	emyscorecnt,d0
 	addq.w	#2,emyscorecnt
@@ -216,7 +216,7 @@ escoretbl:
 	dc.w	10,20,50,100
 
 pcolplay2:
-	bset	#7,cddat(a1)
+	bset	#cd_die,cddat(a1)
 
 pcolplay:
 	tst.b	plpower_m
@@ -228,7 +228,7 @@ pcolend:
 
 pcole:
 	nop
-	tst.w	invulnerabilitytimer(a0)
+	tst.w	nocolitimer(a0)
 	bne.s	pcolend
 	movea.l	a1,a2
 
@@ -251,7 +251,7 @@ playdamageset:
 	bset	#cd_jump,cddat(a0)
 	move.w	#-$400,yspeed(a0)
 	move.w	#-$200,xspeed(a0)
-	btst	#cd_underwater,cddat(a0)
+	btst	#cd_water,cddat(a0)
 	beq.s	.jump0
 	move.w	#-$200,yspeed(a0)
 	move.w	#-$100,xspeed(a0)
@@ -265,7 +265,7 @@ playdamageset:
 .jump:
 	move.w	#0,mspeed(a0)
 	move.b	#26,mstno(a0)
-	move.w	#120,invulnerabilitytimer(a0)
+	move.w	#120,nocolitimer(a0)
 	moveq	#-1,d0
 	rts
 

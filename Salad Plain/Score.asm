@@ -107,7 +107,7 @@ ringinit:
 	bra.s	scoreinitsub
 
 scoreinit:
-	lea	vdp_dat,a6
+	lea	vdp_data,a6
 	bsr.w	playsuuwrt
 	dmawrt	$6E2,4
 	lea	scoreinittbl(pc),a2
@@ -190,7 +190,7 @@ scorewrt2:
 	tst.w	d4
 	beq.s	.jump5
 	lsl.w	#6,d2
-	move.l	d0,vdp_cmd-vdp_dat(a6)
+	move.l	d0,vdp_cmd-vdp_data(a6)
 	lea	(a1,d2.w),a3
 	rept	16
 	move.l	(a3)+,(a6)
@@ -204,7 +204,7 @@ scorewrt2:
 
 contwrt:
 	dmawrt	$6FC,4
-	lea	vdp_dat,a6
+	lea	vdp_data,a6
 	lea	subtbl2.l,a2
 	moveq	#2-1,d6
 	moveq	#0,d4
@@ -299,7 +299,7 @@ timewrt0:
 
 .jump4:
 	lsl.w	#6,d2
-	move.l	d0,vdp_cmd-vdp_dat(a6)
+	move.l	d0,vdp_cmd-vdp_data(a6)
 	lea	(a1,d2.w),a3
 	rept	16
 	move.l	(a3)+,(a6)

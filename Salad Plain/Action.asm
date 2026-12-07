@@ -19,9 +19,9 @@ action0:
 
 	rts
 
-	moveq	#(byte_FFD800-actwk)/actfree-1,d7
+	moveq	#(actwk20-actwk)/actfree-1,d7
 	bsr.s	action0
-	moveq	#(byte_FFD800_end-byte_FFD800)/actfree-1,d7
+	moveq	#(actwk_end-actwk20)/actfree-1,d7
 
 loc_203120:
 	moveq	#0,d0
@@ -57,7 +57,7 @@ speedset2:
 	move.l	xposi(a0),d2
 	move.l	yposi(a0),d3
 	move.w	xspeed(a0),d0
-	btst	#cd_ride,cddat(a0)
+	btst	#cd_rideon,cddat(a0)
 	beq.s	loc_2031A2
 	moveq	#0,d1
 	move.b	off3D(a0),d1
@@ -87,9 +87,9 @@ loc_2031A2:
 	rts
 
 actionsub:
-	bclr	#7,actflg(a0)
+	bclr	#af_screen,actflg(a0)
 	move.b	actflg(a0),d0
-	andi.w	#%00001100,d0
+	andi.w	#af_scra|af_scrb,d0
 	beq.s	loc_203204
 	move.b	sprhsize(a0),d0
 	move.w	xposi(a0),d3
@@ -127,6 +127,7 @@ loc_203204:
 locret_203220:
 	rts
 
+actionsub2:
 	lea	pbuffer,a2
 	move.w	sprpri(a1),d0
 	lsr.w	#1,d0
@@ -143,6 +144,8 @@ locret_20323E:
 
 frameout:
 	movea.l	a0,a1
+
+frameout2:
 	moveq	#0,d1
 	moveq	#actfree/4-1,d0
 
@@ -175,7 +178,7 @@ loc_203272:
 	beq.w	loc_2032FA
 	move.b	actflg(a0),d0
 	move.b	d0,d4
-	andi.w	#%00001100,d0
+	andi.w	#af_scra|af_scrb,d0
 	beq.s	loc_2032B0
 	movea.l	patsettbl(pc,d0.w),a1
 	moveq	#0,d0
@@ -191,8 +194,8 @@ loc_203272:
 	bra.s	loc_2032D2
 
 loc_2032B0:
-	move.w	yposi-2(a0),d2
-	move.w	xposi(a0),d3
+	move.w	vposi(a0),d2
+	move.w	hposi(a0),d3
 	bra.s	loc_2032D2
 
 	move.w	yposi(a0),d2
@@ -206,7 +209,7 @@ loc_2032B0:
 loc_2032D2:
 	movea.l	patbase(a0),a1
 	moveq	#0,d1
-	btst	#5,d4
+	btst	#af_onespr,d4
 	bne.s	loc_2032F0
 	move.b	patno(a0),d1
 	add.w	d1,d1
@@ -220,7 +223,7 @@ loc_2032F0:
 	bsr.w	spatset
 
 loc_2032F4:
-	bset	#7,actflg(a0)
+	bset	#af_screen,actflg(a0)
 
 loc_2032FA:
 	addq.w	#2,d6
@@ -299,15 +302,15 @@ spat:	macro	xflip,yflip
 
 spatset:
 	movea.w	sproffset(a0),a3
-	btst	#0,d4
+	btst	#af_lrrev,d4
 	bne.s	.xflip
-	btst	#1,d4
+	btst	#af_udrev,d4
 	bne.w	.yflip
 
 	spat	0,0
 
 .xflip:
-	btst	#1,d4
+	btst	#af_udrev,d4
 	bne.w	.xyflip
 
 	spat	1,0
@@ -366,13 +369,13 @@ __LABEL__:	label	(*-act_tbl+4)/4
 	dc.l	ptr
 	endm
 
-objid_00:	equ	0
+act00_act:	equ	0
 play00_act:	act_ptr	play00
 play01_act:	act_ptr	play00
 baria_act:	act_ptr	baria
 taki_act:	act_ptr	taki
 jisin_act:	act_ptr	jisin
-objid_06:	act_ptr	test_act
+act06_act:	act_ptr	test_act
 shooter_act:	act_ptr	shooter
 jisin_set_act:	act_ptr	jisin_set
 dai_k_act:	act_ptr	dai_k
@@ -410,5 +413,5 @@ pole_act:	act_ptr	pole
 buranko_act:	act_ptr	buranko
 
 noact:
-	move.b	#objid_00,actno(a0)
+	move.b	#act00_act,actno(a0)
 	rts

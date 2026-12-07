@@ -42,7 +42,7 @@ futa_init:
 	addq.b	#word,r_no0(a0)
 	move.l	#futapat,patbase(a0)
 	move.b	#1,sprpri(a0)
-	ori.b	#%00000100,actflg(a0)
+	ori.b	#af_scra,actflg(a0)
 	move.b	#88/2,sprhsize(a0)
 	move.b	#16/2,sprvsize(a0)
 	moveq	#12,d0
@@ -59,7 +59,7 @@ futa_move2:
 	bra.w	patchg
 
 futa_move3:
-	move.b	#1,mstrestart(a0)
+	move.b	#1,mstno+1(a0)
 	move.b	#0,patno(a0)
 	subq.b	#4,r_no0(a0)
 	rts

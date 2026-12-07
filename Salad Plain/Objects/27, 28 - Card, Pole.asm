@@ -16,7 +16,7 @@ pole_move_tbl:
 
 poleinit:
 	move.l	#polepat,patbase(a0)
-	move.b	#%00000100,actflg(a0)
+	move.b	#af_scra,actflg(a0)
 	move.b	#1,sprpri(a0)
 	move.b	#32/2,sprhsize(a0)
 	moveq	#7,d0
@@ -86,7 +86,7 @@ loc_20B908:
 
 loc_20B926:
 	lea	playerwk,a1
-	bclr	#cd_ride,cddat(a1)
+	bclr	#cd_rideon,cddat(a1)
 	move.b	#4,r_no0(a0)
 	btst	#cd_walk,cddat(a1)
 	bne.w	loc_20B942
@@ -140,7 +140,7 @@ loc_20B9B4:
 
 loc_20B9D2:
 	lea	playerwk,a1
-	bclr	#cd_ride,cddat(a1)
+	bclr	#cd_rideon,cddat(a1)
 	move.b	#2,r_no0(a0)
 	btst	#cd_walk,cddat(a1)
 	bne.w	loc_20B9EE
@@ -199,7 +199,7 @@ off_20BA74:
 loc_20BA7C:
 	addq.b	#word,r_no0(a0)
 	move.l	#cardpat,patbase(a0)
-	move.b	#%00000100,actflg(a0)
+	move.b	#af_scra,actflg(a0)
 	move.b	#1,sprpri(a0)
 	move.b	#32/2,sprhsize(a0)
 	moveq	#8,d0
@@ -215,7 +215,7 @@ loc_20BAA2:
 	beq.w	loc_20BAD2
 	lea	playerwk,a1
 	bclr	#cd_walk,cddat(a1)
-	bset	#cd_ride,cddat(a1)
+	bset	#cd_rideon,cddat(a1)
 	move.b	#4,r_no0(a0)
 	move.w	#0,off2A(a0)
 
@@ -234,7 +234,7 @@ loc_20BAE4:
 	tst.b	d1
 	bne.w	loc_20BB0C
 	lea	playerwk,a1
-	bclr	#cd_ride,cddat(a1)
+	bclr	#cd_rideon,cddat(a1)
 	move.b	#6,r_no0(a0)
 	move.w	#0,off2A(a0)
 
@@ -282,7 +282,7 @@ loc_20BB7C:
 	move.b	d1,mstno(a0)
 	cmpi.b	#6,d1
 	bne.w	loc_20BB96
-	bclr	#cd_ride,cddat(a1)
+	bclr	#cd_rideon,cddat(a1)
 
 loc_20BB96:
 	lea	cardchg.l,a1
@@ -298,7 +298,7 @@ loc_20BBA8:
 	beq.w	loc_20BBD8
 	lea	playerwk,a1
 	bclr	#cd_walk,cddat(a1)
-	bset	#cd_ride,cddat(a1)
+	bset	#cd_rideon,cddat(a1)
 	move.b	#4,r_no0(a0)
 	move.w	#0,off2A(a0)
 

@@ -146,7 +146,7 @@ play00init:
 .jump1:
 	move.b	#2,sprpri(a0)
 	move.b	#48/2,sprhsize(a0)
-	move.b	#%00000100,actflg(a0)
+	move.b	#af_scra,actflg(a0)
 	move.w	#$600,plmaxspdwk
 	move.w	#$C,pladdspdwk
 	move.w	#$80,plretspdwk
@@ -788,7 +788,7 @@ play00move:
 	beq.s	.jump4
 	tst.b	mstno(a0)
 	bne.s	.jump4
-	move.b	mstrestart(a0),mstno(a0)
+	move.b	mstno+1(a0),mstno(a0)
 
 .jump4:
 	bsr.w	patchgmain
@@ -807,7 +807,7 @@ play00move_tbl:
 	dc.w	ball00walk-play00move_tbl
 	dc.w	ball00jump-play00move_tbl
 
-playbgm_tbl:
+soundtbl:
 	dc.b	bgm_81
 	dc.b	bgm_82
 	dc.b	bgm_83
@@ -819,9 +819,9 @@ playbgm_tbl:
 playpowercnt:
 	cmpi.w	#210,backto_cnt
 	bhs.s	.jump2
-	move.w	invulnerabilitytimer(a0),d0
+	move.w	nocolitimer(a0),d0
 	beq.s	.jump
-	subq.w	#1,invulnerabilitytimer(a0)
+	subq.w	#1,nocolitimer(a0)
 	lsr.w	#3,d0
 	bhs.s	.jump2
 
@@ -852,7 +852,7 @@ playpowercnt:
 	moveq	#5,d0
 
 .jump3:
-	lea	playbgm_tbl.l,a1
+	lea	soundtbl.l,a1
 	move.b	(a1,d0.w),d0
 	jsr	bgmset.l
 
@@ -1045,7 +1045,7 @@ play00jump:
 	bsr.w	jumpmove
 	bsr.w	limitchk
 	jsr	speedset.l
-	btst	#cd_underwater,cddat(a0)
+	btst	#cd_water,cddat(a0)
 	beq.s	.jump
 	subi.w	#$28,yspeed(a0)
 
@@ -1071,7 +1071,7 @@ ball00jump:
 	bsr.w	jumpmove
 	bsr.w	limitchk
 	jsr	speedset.l
-	btst	#cd_underwater,cddat(a0)
+	btst	#cd_water,cddat(a0)
 	beq.s	.jump
 	subi.w	#$28,yspeed(a0)
 
@@ -1110,7 +1110,7 @@ levermove:
 .jump2:
 	bclr	#cd_push,cddat(a0)
 	move.b	#5,mstno(a0)
-	btst	#cd_ride,cddat(a0)
+	btst	#cd_rideon,cddat(a0)
 	beq.s	loc_204148
 	moveq	#0,d0
 	move.b	off3D(a0),d0
@@ -1412,7 +1412,7 @@ loc_204434:
 	bset	#cd_left,cddat(a0)
 	bne.s	loc_204448
 	bclr	#cd_push,cddat(a0)
-	move.b	#1,mstrestart(a0)
+	move.b	#1,mstno+1(a0)
 
 loc_204448:
 	sub.w	d5,d0
@@ -1463,7 +1463,7 @@ loc_2044BA:
 	bclr	#cd_right,cddat(a0)
 	beq.s	loc_2044CE
 	bclr	#cd_push,cddat(a0)
-	move.b	#1,mstrestart(a0)
+	move.b	#1,mstno+1(a0)
 
 loc_2044CE:
 	add.w	d5,d0
@@ -1856,7 +1856,7 @@ loc_204888:
 	move.b	swdata+1,d0
 	andi.b	#$70,d0
 	beq.w	locret_204964
-	btst	#cd_ride,cddat(a0)
+	btst	#cd_rideon,cddat(a0)
 	beq.s	loc_2048A4
 	jsr	frip_spd.l
 	beq.s	loc_2048D4
@@ -1869,7 +1869,7 @@ loc_2048A4:
 	cmpi.w	#6,d1
 	blt.w	locret_204964
 	move.w	#$680,d2
-	btst	#cd_underwater,cddat(a0)
+	btst	#cd_water,cddat(a0)
 	beq.s	loc_2048CA
 	move.w	#$380,d2
 
@@ -1932,7 +1932,7 @@ jumpchk2:
 	tst.b	jumpflag(a0)
 	beq.s	loc_2049A0
 	move.w	#-$400,d1
-	btst	#cd_underwater,cddat(a0)
+	btst	#cd_water,cddat(a0)
 	beq.s	loc_204984
 	move.w	#-$200,d1
 
@@ -2071,9 +2071,9 @@ jumpcolchk:
 	jsr	atan.l
 	move.b	d0,debugwork
 	subi.b	#$20,d0
-	move.b	d0,debugwork2
+	move.b	d0,debugwork+1
 	andi.b	#$C0,d0
-	move.b	d0,debugwork3
+	move.b	d0,debugwork+2
 	cmpi.b	#$40,d0
 	beq.w	loc_204B70
 	cmpi.b	#$80,d0
@@ -2095,7 +2095,7 @@ loc_204ADE:
 
 loc_204AF0:
 	bsr.w	dircol_d
-	move.b	d1,debugwork4
+	move.b	d1,debugwork+3
 	tst.w	d1
 	bpl.s	locret_204B6E
 	move.b	yspeed(a0),d2
@@ -2287,7 +2287,7 @@ loc_204CE4:
 play00damage:
 	jsr	speedset2.l
 	addi.w	#$30,yspeed(a0)
-	btst	#cd_underwater,cddat(a0)
+	btst	#cd_water,cddat(a0)
 	beq.s	.jump
 	subi.w	#$20,yspeed(a0)
 
@@ -2312,7 +2312,7 @@ play00damage_sub:
 	move.w	d0,mspeed(a0)
 	move.b	#0,mstno(a0)
 	subq.b	#word,r_no0(a0)
-	move.w	#2*60,invulnerabilitytimer(a0)
+	move.w	#2*60,nocolitimer(a0)
 
 locret_204D5C:
 	rts
@@ -2410,43 +2410,43 @@ loc_204E72:
 	beq.s	loc_204E96
 	cmp.b	loopmapno2,d1
 	beq.s	loc_204E86
-	bclr	#6,actflg(a0)
+	bclr	#af_loop,actflg(a0)
 	rts
 
 loc_204E86:
 	btst	#cd_jump,cddat(a0)
 	beq.s	loc_204E96
-	bclr	#6,actflg(a0)
+	bclr	#af_loop,actflg(a0)
 	rts
 
 loc_204E96:
 	move.w	xposi(a0),d2
 	cmpi.b	#$2C,d2
 	bhs.s	loc_204EA8
-	bclr	#6,actflg(a0)
+	bclr	#af_loop,actflg(a0)
 	rts
 
 loc_204EA8:
 	cmpi.b	#$E0,d2
 	blo.s	loc_204EB6
-	bset	#6,actflg(a0)
+	bset	#af_loop,actflg(a0)
 	rts
 
 loc_204EB6:
-	btst	#6,actflg(a0)
+	btst	#af_loop,actflg(a0)
 	bne.s	loc_204ED2
 	move.b	direc(a0),d1
 	beq.s	locret_204EE2
 	cmpi.b	#$80,d1
 	bhi.s	locret_204EE2
-	bset	#6,actflg(a0)
+	bset	#af_loop,actflg(a0)
 	rts
 
 loc_204ED2:
 	move.b	direc(a0),d1
 	cmpi.b	#$80,d1
 	bls.s	locret_204EE2
-	bclr	#6,actflg(a0)
+	bclr	#af_loop,actflg(a0)
 
 locret_204EE2:
 	rts
@@ -2460,9 +2460,9 @@ patchgmain:
 	lea	playchg.l,a1
 	moveq	#0,d0
 	move.b	mstno(a0),d0
-	cmp.b	mstrestart(a0),d0
+	cmp.b	mstno+1(a0),d0
 	beq.s	loc_204F16
-	move.b	d0,mstrestart(a0)
+	move.b	d0,mstno+1(a0)
 	move.b	#0,patcnt(a0)
 	move.b	#0,pattim(a0)
 

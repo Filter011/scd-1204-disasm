@@ -19,7 +19,7 @@ actsetinit:
 	move.l	a1,asetadrz
 	move.l	a1,asetadrz2
 	lea	flagwork,a2
-	move.w	#$101,(a2)+
+	move.w	#$0101,(a2)+
 	move.w	#(flagwork_end-flagwork-2)/4-1,d0
 
 .loop:
@@ -220,8 +220,8 @@ loc_206F44:
 	rts
 
 actwkchk:
-	lea	byte_FFD800,a1
-	move.w	#(byte_FFD800_end-byte_FFD800)/actfree-1,d0
+	lea	actwk20,a1
+	move.w	#(actwk_end-actwk20)/actfree-1,d0
 
 .loop:
 	tst.b	actno(a1)
@@ -234,7 +234,7 @@ actwkchk:
 
 actwkchk2:
 	movea.l	a0,a1
-	move.w	#byte_FFD800_end&$FFFF,d0
+	move.w	#actwk_end&$FFFF,d0
 	sub.w	a0,d0
 	lsr.w	#6,d0
 	subq.w	#1,d0

@@ -1,4 +1,4 @@
-bgm_tbl:
+soundtblg:
 	dc.b	bgm_81
 	dc.b	bgm_82
 	dc.b	bgm_83
@@ -18,7 +18,7 @@ game:
 
 loc_2011FE:
 	bset	#7,gmmode
-	bsr.w	sub_20208C
+	bsr.w	divdevwkclr
 	btst	#7,time_flag
 	beq.s	loc_20122C
 	bsr.w	flashout
@@ -85,9 +85,9 @@ loc_2012A8:
 	bsr.w	scrinit
 	lea	vdp_cmd,a6
 	move.w	#$8B00|%00000011,(a6)
-	move.w	#$8200|scroll_a_vram>>10,(a6)
-	move.w	#$8400|scroll_b_vram>>13,(a6)
-	move.w	#$8500|sprdat_vram>>9,(a6)
+	move.w	#$8200|scrabase>>10,(a6)
+	move.w	#$8400|scrbbase>>13,(a6)
+	move.w	#$8500|sprbbase>>9,(a6)
 	move.w	#$9000|%00000001,(a6)
 	move.w	#$8000|%00000100,(a6)
 	move.w	#$8700|%00100000,(a6)
@@ -99,14 +99,12 @@ loc_2012A8:
 	bsr.w	colorset2
 	moveq	#colorgame,d0
 	bsr.w	colorset
-	move.w	word_FFF60C,d0
-	ori.b	#%01000000,d0
-	move.w	d0,vdp_cmd
+	tv_on
 
 loc_201308:
-	move.b	#int_0C,int_flg
+	move.b	#gameint3_fl,int_flg
 	bsr.w	sync
-	bsr.w	sub_20209A
+	bsr.w	divdevcnt
 	bne.s	loc_201308
 	tst.l	divdevwk
 	bne.s	loc_201308
@@ -119,9 +117,9 @@ loc_201308:
 	bsr.w	scdset
 
 loc_20133E:
-	move.b	#int_0C,int_flg
+	move.b	#gameint3_fl,int_flg
 	bsr.w	sync
-	bsr.w	sub_20209A
+	bsr.w	divdevcnt
 	bne.s	loc_20133E
 	tst.l	divdevwk
 	bne.s	loc_20133E
@@ -168,8 +166,8 @@ loc_201414:
 loc_201418:
 	bclr	#7,gmmode
 
-game_loop:
-	move.b	#int_08,int_flg
+gameloop:
+	move.b	#gameint1_fl,int_flg
 	bsr.w	sync
 	addq.w	#1,gametimer
 	jsr	actsetchk.l
@@ -192,9 +190,9 @@ game_loop:
 
 .jump2:
 	jsr	sub_20DBFA.l
-	bsr.w	sub_20209A
+	bsr.w	divdevcnt
 	bsr.w	syspatchg
-	bra.w	game_loop
+	bra.w	gameloop
 
 play_act_set:
 	lea	playerwk,a1
@@ -216,7 +214,7 @@ flow_act_set:
 	move.b	(a1,d0.w),d0
 	beq.s	.end
 	subq.b	#1,d0
-	lea	byte_FFD800,a2
+	lea	actwk20,a2
 	moveq	#0,d1
 
 .loop:
@@ -323,7 +321,7 @@ sub_2015E8:
 	move.b	time_flag,d2
 	bclr	#7,d2
 	lsl.w	#7,d2
-	move.l	d0,vdp_cmd-vdp_dat(a6)
+	move.l	d0,vdp_cmd-vdp_data(a6)
 	lea	playsuucg.l,a1
 	lea	(a1,d2.w),a3
 	rept	32

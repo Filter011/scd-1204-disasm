@@ -1,11 +1,11 @@
-vint:
+v_int:
 	bset	#0,mcpu_int2
 	movem.l	d0-a6,-(sp)
 	tst.b	int_flg
 	beq.s	int00
 	move.w	vdp_cmd,d0
 	move.l	#$40000010,vdp_cmd
-	move.l	vscroll,vdp_dat
+	move.l	vscroll,vdp_data
 	btst	#6,mdstatus
 	beq.s	.jump
 	move.w	#$700,d0
@@ -22,7 +22,7 @@ vint:
 loc_2016A4:
 	jsr	sound.l
 
-loc_2016AA:
+inte:
 	bsr.w	bye_cnt
 	bsr.w	back_to_cnt
 	addq.l	#1,systemtimer
@@ -36,19 +36,19 @@ __LABEL__:	label	*-int_tbl
 	dc.w	ptr-int_tbl
 	endm
 
-int_00:	int_ptr	int00
-int_02:	int_ptr	int02
-int_04:	int_ptr	int04
-int_06:	int_ptr	int06
-int_08:	int_ptr	int08
-int_0A:	int_ptr	int0A
-int_0C:	int_ptr	int0C
-int_0E:	int_ptr	int0E
-int_10:	int_ptr	int10
-int_12:	int_ptr	int12
-int_14:	int_ptr	int14
-int_16:	int_ptr	int16
-int_18:	int_ptr	int0C
+int_00:		int_ptr	int00
+logoint_fl:	int_ptr	logoint
+advaint_fl:	int_ptr	advaint
+demoint_fl:	int_ptr	demoint
+gameint1_fl:	int_ptr	gameint1
+gameint2_fl:	int_ptr	gameint2
+gameint3_fl:	int_ptr	gameint3
+gameint4_fl:	int_ptr	gameint4
+pauseint_fl:	int_ptr	pauseint
+fadeint_fl:	int_ptr	fadeint
+stopint_fl:	int_ptr	stopint
+contint_fl:	int_ptr	contint
+endingint_fl:	int_ptr	gameint3
 
 int00:
 	cmpi.b	#gamemd_s1+$80,gmmode
@@ -81,10 +81,10 @@ loc_20176A:
 	jsr	z80bus_off.l
 	bra.w	loc_2016A4
 
-int02:
+logoint:
 	bsr.w	sub_201B1A
 
-int14:
+stopint:
 	tst.w	waittimer
 	beq.w	.end
 	subq.w	#1,waittimer
@@ -92,10 +92,10 @@ int14:
 .end:
 	rts
 
-int04:
+advaint:
 	bsr.w	sub_201B1A
 	bsr.w	scrollwrtadva
-	bsr.w	sub_2020F0
+	bsr.w	bitdevi2
 	tst.w	waittimer
 	beq.w	.end
 	subq.w	#1,waittimer
@@ -103,17 +103,17 @@ int04:
 .end:
 	rts
 
-int06:
+demoint:
 	bsr.w	sub_201B1A
 	rts
 
-int10:
+pauseint:
 	cmpi.b	#spgamemd,gmmode
-	beq.w	int0A
+	beq.w	gameint2
 
-int08:
+gameint1:
 	jsr	z80bus_on.l
-	bsr.w	read_sw
+	bsr.w	swread
 	tst.b	waterflag
 	bne.s	loc_2017EA
 	dma68k	colorwk,$C
@@ -124,8 +124,8 @@ loc_2017EA:
 
 loc_20180E:
 	move.w	hintposi,(a5)
-	dma68k	hscrollwork,4,hscroll_vram
-	dma68k	sprdat,4,sprdat_vram
+	dma68k	hscrollwork,4,hscrbase
+	dma68k	sprdat,4,sprbbase
 	lea	playerwk,a0
 	bsr.w	playwrt
 	tst.b	playwrtflag
@@ -156,11 +156,11 @@ loc_2018D8:
 	bhs.s	doupdates
 	move.b	#1,waterflag2
 	addq.l	#4,sp
-	bra.w	loc_2016AA
+	bra.w	inte
 
 doupdates:
 	bsr.w	scrollwrt
-	bsr.w	sub_20210C
+	bsr.w	bitdevi
 	jsr	scoreset.l
 	tst.w	waittimer
 	beq.w	.end
@@ -169,12 +169,12 @@ doupdates:
 .end:
 	rts
 
-int0A:
+gameint2:
 	rts
 
-int0C:
+gameint3:
 	jsr	z80bus_on.l
-	bsr.w	read_sw
+	bsr.w	swread
 	tst.b	waterflag
 	bne.s	loc_201962
 	dma68k	colorwk,$C
@@ -185,8 +185,8 @@ loc_201962:
 
 loc_201986:
 	move.w	hintposi,(a5)
-	dma68k	hscrollwork,4,hscroll_vram
-	dma68k	sprdat,4,sprdat_vram
+	dma68k	hscrollwork,4,hscrbase
+	dma68k	sprdat,4,sprbbase
 	lea	playerwk,a0
 	bsr.w	playwrt
 	tst.b	playwrtflag
@@ -201,27 +201,27 @@ loc_201A0A:
 	movem.l	scrflaga,d0-d1
 	movem.l	d0-d1,scrflagaw
 	bsr.w	scrollwrt
-	bsr.w	sub_2020F0
+	bsr.w	bitdevi2
 	jsr	scoreset.l
 	rts
 
-int0E:
+gameint4:
 	bsr.w	sub_201B1A
 	addq.b	#1,intcnt
-	move.b	#int_0E,int_flg
+	move.b	#gameint4_fl,int_flg
 	rts
 
-int12:
+fadeint:
 	bsr.w	sub_201B1A
 	move.w	hintposi,(a5)
-	bra.w	sub_2020F0
+	bra.w	bitdevi2
 
-int16:
+contint:
 	jsr	z80bus_on.l
-	bsr.w	read_sw
+	bsr.w	swread
 	dma68k	colorwk,$C
-	dma68k	sprdat,4,sprdat_vram
-	dma68k	hscrollwork,4,hscroll_vram
+	dma68k	sprdat,4,sprbbase
+	dma68k	hscrollwork,4,hscrbase
 	jsr	z80bus_off.l
 	lea	playerwk,a0
 	bsr.w	playwrt
@@ -240,7 +240,7 @@ loc_201B0C:
 
 sub_201B1A:
 	jsr	z80bus_on.l
-	bsr.w	read_sw
+	bsr.w	swread
 	tst.b	waterflag
 	bne.s	.jump
 	dma68k	colorwk,$C
@@ -250,23 +250,23 @@ sub_201B1A:
 	dma68k	colorwk3,$C
 
 .jump1:
-	dma68k	sprdat,4,sprdat_vram
-	dma68k	hscrollwork,4,hscroll_vram
+	dma68k	sprdat,4,sprbbase
+	dma68k	hscrollwork,4,hscrbase
 	jmp	z80bus_off.l
 
-hint:
+h_int:
 	move.w	#$2700,sr
 	tst.w	hintflag
 	beq.s	locret_201C38
 	move.w	#0,hintflag
 	movem.l	a0-a1,-(sp)
-	lea	vdp_dat,a1
+	lea	vdp_data,a1
 	lea	colorwk3,a0
-	move.l	#$C0000000,vdp_cmd-vdp_dat(a1)
+	move.l	#$C0000000,vdp_cmd-vdp_data(a1)
 	rept	(64*2)/4
 	move.l	(a0)+,(a1)
 	endr
-	move.w	#$8A00+223,vdp_cmd-vdp_dat(a1)
+	move.w	#$8A00+223,vdp_cmd-vdp_data(a1)
 	movem.l	(sp)+,a0-a1
 	tst.b	waterflag2
 	bne.s	loc_201C3A

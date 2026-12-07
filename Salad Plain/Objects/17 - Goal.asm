@@ -16,7 +16,7 @@ goal_tbl:
 
 goal_init:
 	addq.b	#word,r_no0(a0)
-	ori.b	#%00000100,actflg(a0)
+	ori.b	#af_scra,actflg(a0)
 	move.b	#4,sprpri(a0)
 	move.w	#goal_vram,sproffset(a0)
 	move.l	#goalpat,patbase(a0)
@@ -63,7 +63,7 @@ goal_move3:
 	clr.w	enecgpnt
 	clr.l	flowercnt
 	move.b	#1,time_flag
-	move.b	stageact,d0
+	move.b	stageno+1,d0
 	addq.b	#1,d0
 	cmpi.b	#act_3,d0
 	bne.s	loc_20DFBA
@@ -72,7 +72,7 @@ goal_move3:
 	bclr	#0,play_start
 
 loc_20DFBA:
-	move.b	d0,stageact
+	move.b	d0,stageno+1
 	jmp	fadeout_s.l
 
 locret_20DFC6:

@@ -25,7 +25,7 @@ t_item_init:
 	move.b	#28/2,sprhs(a0)
 	move.l	#itempat,patbase(a0)
 	move.w	#item_vram,sproffset(a0)
-	move.b	#%00000100,actflg(a0)
+	move.b	#af_scra,actflg(a0)
 	move.b	#3,sprpri(a0)
 	move.b	#30/2,sprhsize(a0)
 	move.b	userflag(a0),mstno(a0)
@@ -116,7 +116,7 @@ iteminit:
 	move.b	#28/2,sprhs(a0)
 	move.l	#itempat,patbase(a0)
 	move.w	#item_vram,sproffset(a0)
-	move.b	#%00000100,actflg(a0)
+	move.b	#af_scra,actflg(a0)
 	move.b	#3,sprpri(a0)
 	move.b	#30/2,sprhsize(a0)
 	bsr.w	flagwkadr
@@ -204,7 +204,7 @@ item2_move_tbl:
 item2init:
 	addq.b	#word,r_no0(a0)
 	move.w	#item_vram,sproffset(a0)
-	move.b	#%00100100,actflg(a0)
+	move.b	#af_scra|af_onespr_d,actflg(a0)
 	move.b	#3,sprpri(a0)
 	move.b	#16/2,sprhsize(a0)
 	move.w	#-$300,yspeed(a0)

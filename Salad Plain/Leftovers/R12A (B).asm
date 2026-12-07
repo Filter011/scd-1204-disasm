@@ -39,18 +39,18 @@ off_20FFB0:
 	dc.w	$210074-off_20FFB0
 
 word_20FFC0:	ddev_header
-	ddev_entry	$237DBA,0
+	dco	$237DBA,0
 word_20FFC0_end:
 
 word_20FFC8:	ddev_header
-	ddev_entry	$231B28,$4FE
-	ddev_entry	$231C36,$511
-	ddev_entry	$23051E,$520
-	ddev_entry	$231832,$568
-	ddev_entry	$230740,$5A8
-	ddev_entry	$230CD6,$680
-	ddev_entry	$23195E,$6D6
-	ddev_entry	$2311BE,$7AE
+	dco	$231B28,$4FE
+	dco	$231C36,$511
+	dco	$23051E,$520
+	dco	$231832,$568
+	dco	$230740,$5A8
+	dco	$230CD6,$680
+	dco	$23195E,$6D6
+	dco	$2311BE,$7AE
 word_20FFC8_end:
 
 word_20FFFA:

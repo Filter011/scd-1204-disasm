@@ -24,7 +24,7 @@ koma_move_tbl:
 
 koma_init:
 	addq.b	#word,r_no0(a0)
-	ori.b	#%00000100,actflg(a0)
+	ori.b	#af_scra,actflg(a0)
 	move.b	#4,sprpri(a0)
 	move.l	#komapat,patbase(a0)
 	move.b	#16/2,sprhsize(a0)
@@ -134,7 +134,7 @@ sjumpinit:
 	addq.b	#word,r_no0(a0)
 	move.l	#springpat,patbase(a0)
 	move.w	#spring_vram,sproffset(a0)
-	ori.b	#%00000100,actflg(a0)
+	ori.b	#af_scra,actflg(a0)
 	move.b	#32/2,sprhsize(a0)
 	move.b	#16/2,sprvsize(a0)
 	move.w	xposi(a0),sjump_xposi(a0)
@@ -161,7 +161,7 @@ loc_2085BE:
 	bra.s	loc_2085FA
 
 loc_2085E6:
-	btst	#1,actflg(a0)
+	btst	#af_udrev,actflg(a0)
 	beq.s	loc_2085FA
 	move.b	#$E,r_no0(a0)
 	bset	#1,cddat(a0)
@@ -206,9 +206,9 @@ sub_20863E:
 	addq.w	#8,yposi(a1)
 	move.w	sjump_speed(a0),yspeed(a1)
 	bset	#cd_walk,cddat(a1)
-	bclr	#cd_ride,cddat(a1)
+	bclr	#cd_rideon,cddat(a1)
 	move.b	#16,mstno(a1)
-	bclr	#cd_ride,cddat(a0)
+	bclr	#cd_rideon,cddat(a0)
 	move.w	#se_98,d0
 	jmp	soundset.l
 
@@ -221,8 +221,8 @@ sjumpmove2:
 	bra.w	patchg
 
 sjumpmove3:
-	bclr	#cd_ride,cddat(a0)
-	move.b	#1,mstrestart(a0)
+	bclr	#cd_rideon,cddat(a0)
+	move.b	#1,mstno+1(a0)
 	subq.b	#4,r_no0(a0)
 	move.b	#0,patno(a0)
 	rts
@@ -284,7 +284,7 @@ sdushmove2:
 	bra.w	patchg
 
 sdushmove3:
-	move.b	#1,mstrestart(a0)
+	move.b	#1,mstno+1(a0)
 	subq.b	#4,r_no0(a0)
 	move.b	#0,patno(a0)
 	rts
@@ -316,8 +316,8 @@ sub_208788:
 	move.w	sjump_speed(a0),yspeed(a1)
 	neg.w	yspeed(a1)
 	bset	#cd_walk,cddat(a1)
-	bclr	#cd_ride,cddat(a1)
-	bclr	#cd_ride,cddat(a0)
+	bclr	#cd_rideon,cddat(a1)
+	bclr	#cd_rideon,cddat(a0)
 	move.w	#se_98,d0
 	jsr	soundset.l
 
@@ -330,7 +330,7 @@ sjump2move2:
 	bra.w	patchg
 
 sjump2move3:
-	move.b	#1,mstrestart(a0)
+	move.b	#1,mstno+1(a0)
 	subq.b	#4,r_no0(a0)
 	move.b	#0,patno(a0)
 	rts
@@ -371,7 +371,7 @@ sub_20880E:
 	move.w	d0,yspeed(a1)
 	move.w	d1,xspeed(a1)
 	addq.w	#8,yposi(a1)
-	btst	#1,actflg(a0)
+	btst	#af_udrev,actflg(a0)
 	beq.s	loc_20884C
 	subi.w	#$10,yposi(a1)
 	neg.w	yspeed(a1)
@@ -387,9 +387,9 @@ loc_20884C:
 
 loc_20886E:
 	bset	#cd_walk,cddat(a1)
-	bclr	#cd_ride,cddat(a1)
+	bclr	#cd_rideon,cddat(a1)
 	bclr	#cd_push,cddat(a1)
-	bclr	#cd_ride,cddat(a0)
+	bclr	#cd_rideon,cddat(a0)
 	bclr	#cd_push,cddat(a0)
 	move.w	#se_98,d0
 	jsr	soundset.l
@@ -399,7 +399,7 @@ sjump3move2:
 	bra.w	patchg
 
 sjump3move3:
-	move.b	#1,mstrestart(a0)
+	move.b	#1,mstno+1(a0)
 	subq.b	#4,r_no0(a0)
 	move.b	#0,patno(a0)
 	rts

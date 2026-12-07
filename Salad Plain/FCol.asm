@@ -1,5 +1,5 @@
 fcol:
-	btst	#cd_ride,cddat(a0)
+	btst	#cd_rideon,cddat(a0)
 	beq.s	loc_200AB2
 	moveq	#0,d0
 	move.b	d0,dirstk
@@ -94,7 +94,7 @@ loc_200B7C:
 	bne.s	loc_200B76
 	bset	#cd_walk,cddat(a0)
 	bclr	#cd_push,cddat(a0)
-	move.b	#1,mstrestart(a0)
+	move.b	#1,mstno+1(a0)
 	rts
 
 locret_200B96:
@@ -218,7 +218,7 @@ loc_200CAE:
 	bne.s	loc_200CA8
 	bset	#cd_walk,cddat(a0)
 	bclr	#cd_push,cddat(a0)
-	move.b	#1,mstrestart(a0)
+	move.b	#1,mstno+1(a0)
 	rts
 
 fcol_u:
@@ -278,7 +278,7 @@ loc_200D50:
 	bne.s	loc_200D4A
 	bset	#cd_walk,cddat(a0)
 	bclr	#cd_push,cddat(a0)
-	move.b	#1,mstrestart(a0)
+	move.b	#1,mstno+1(a0)
 	rts
 
 fcol_l:
@@ -338,7 +338,7 @@ loc_200DF2:
 	bne.s	loc_200DEC
 	bset	#cd_walk,cddat(a0)
 	bclr	#cd_push,cddat(a0)
-	move.b	#1,mstrestart(a0)
+	move.b	#1,mstno+1(a0)
 	rts
 
 scramapad:

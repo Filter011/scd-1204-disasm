@@ -221,7 +221,7 @@ loc_20F592:
 
 loc_20F5B2:
 	lea	playerwk,a1
-	bclr	#cd_ride,cddat(a1)
+	bclr	#cd_rideon,cddat(a1)
 	rts
 
 loc_20F5BE:

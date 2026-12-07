@@ -26,7 +26,7 @@ hashi_move_tbl:
 hashi_init:
 	move.b	#$C,r_no0(a0)
 	move.l	#hashipat,patbase(a0)
-	move.b	#%00000100,actflg(a0)
+	move.b	#af_scra,actflg(a0)
 	move.b	#1,sprpri(a0)
 	move.b	#32/2,sprhsize(a0)
 	moveq	#9,d0
@@ -84,7 +84,7 @@ locret_20BDC4:
 sub_20BDC6:
 	move.b	#6,r_no0(a0)
 	move.l	#hashipat,patbase(a0)
-	move.b	#%00000100,actflg(a0)
+	move.b	#af_scra,actflg(a0)
 	move.b	#1,sprpri(a0)
 	move.b	#32/2,sprhsize(a0)
 	moveq	#9,d0
@@ -132,7 +132,7 @@ loc_20BE04:
 loc_20BE6A:
 	move.b	#8,r_no0(a0)
 	move.l	#hashipat,patbase(a0)
-	move.b	#%00000100,actflg(a0)
+	move.b	#af_scra,actflg(a0)
 	move.b	#1,sprpri(a0)
 	move.b	#32/2,sprhsize(a0)
 	moveq	#9,d0
@@ -179,8 +179,8 @@ loc_20BEEE:
 	addq.w	#1,d0
 	move.b	d0,off31(a2)
 	lea	playerwk,a1
-	bset	#cd_ride,cddat(a1)
-	bset	#cd_ride,cddat(a0)
+	bset	#cd_rideon,cddat(a1)
+	bset	#cd_rideon,cddat(a0)
 	bclr	#cd_walk,cddat(a1)
 	move.l	yposi(a0),d0
 	subi.l	#$80000,d0
@@ -332,7 +332,7 @@ loc_20C162:
 	tst.b	d1
 	beq.w	loc_20C178
 	lea	playerwk,a1
-	bclr	#cd_ride,cddat(a1)
+	bclr	#cd_rideon,cddat(a1)
 
 loc_20C178:
 	lea	hashichg.l,a1
@@ -368,16 +368,16 @@ loc_20C1B8:
 	bmi.w	loc_20C1FA
 	cmp.w	d2,d1
 	bpl.w	loc_20C1FA
-	bset	#cd_ride,cddat(a1)
-	bset	#cd_ride,cddat(a0)
+	bset	#cd_rideon,cddat(a1)
+	bset	#cd_rideon,cddat(a0)
 	move.b	#0,direc(a1)
 	bra.w	locret_20C210
 
 loc_20C1FA:
-	btst	#cd_ride,cddat(a0)
+	btst	#cd_rideon,cddat(a0)
 	beq.w	locret_20C14A
-	bclr	#cd_ride,cddat(a1)
-	bclr	#cd_ride,cddat(a0)
+	bclr	#cd_rideon,cddat(a1)
+	bclr	#cd_rideon,cddat(a0)
 
 locret_20C210:
 	rts
@@ -408,7 +408,7 @@ loc_20C24E:
 	tst.b	d1
 	beq.w	loc_20C264
 	lea	playerwk,a1
-	bclr	#cd_ride,cddat(a1)
+	bclr	#cd_rideon,cddat(a1)
 
 loc_20C264:
 	lea	hashichg.l,a1
@@ -422,7 +422,7 @@ loc_20C278:
 	tst.b	d1
 	beq.w	loc_20C28E
 	lea	playerwk,a1
-	bclr	#cd_ride,cddat(a1)
+	bclr	#cd_rideon,cddat(a1)
 
 loc_20C28E:
 	lea	hashichg.l,a1
@@ -460,8 +460,8 @@ loc_20C2C2:
 	tst.b	d1
 	beq.w	loc_20C32E
 	lea	playerwk,a1
-	bset	#cd_ride,cddat(a1)
-	bset	#cd_ride,cddat(a0)
+	bset	#cd_rideon,cddat(a1)
+	bset	#cd_rideon,cddat(a0)
 	bclr	#cd_walk,cddat(a1)
 	move.l	yposi(a0),d0
 	subi.l	#$80000,d0
@@ -490,8 +490,8 @@ loc_20C35A:
 	tst.b	d1
 	beq.w	loc_20C394
 	lea	playerwk,a1
-	bset	#cd_ride,cddat(a1)
-	bset	#cd_ride,cddat(a0)
+	bset	#cd_rideon,cddat(a1)
+	bset	#cd_rideon,cddat(a0)
 	bclr	#cd_jump,cddat(a1)
 	move.l	yposi(a0),d0
 	subi.l	#$80000,d0
@@ -523,16 +523,16 @@ loc_20C3B0:
 	bmi.w	locret_20C14A
 	cmp.w	d2,d1
 	bpl.w	loc_20C3F2
-	bset	#cd_ride,cddat(a1)
-	bset	#cd_ride,cddat(a0)
+	bset	#cd_rideon,cddat(a1)
+	bset	#cd_rideon,cddat(a0)
 	move.b	#0,direc(a1)
 	bra.w	locret_20C408
 
 loc_20C3F2:
-	btst	#cd_ride,cddat(a0)
+	btst	#cd_rideon,cddat(a0)
 	beq.w	locret_20C14A
-	bclr	#cd_ride,cddat(a1)
-	bclr	#cd_ride,cddat(a0)
+	bclr	#cd_rideon,cddat(a1)
+	bclr	#cd_rideon,cddat(a0)
 
 locret_20C408:
 	rts
@@ -544,8 +544,8 @@ loc_20C40A:
 	tst.b	d1
 	beq.w	loc_20C448
 	lea	playerwk,a1
-	bset	#cd_ride,cddat(a1)
-	bset	#cd_ride,cddat(a0)
+	bset	#cd_rideon,cddat(a1)
+	bset	#cd_rideon,cddat(a0)
 	bclr	#cd_jump,cddat(a1)
 	move.l	yposi(a0),d0
 	subi.l	#$80000,d0

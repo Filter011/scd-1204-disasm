@@ -37,7 +37,7 @@ exit2_move_tbl:
 
 exit2_init:
 	addq.b	#word,r_no0(a0)
-	move.b	#%00000100,actflg(a0)
+	move.b	#af_scra,actflg(a0)
 	move.b	#1,sprpri(a0)
 	move.l	#exit2pat,patbase(a0)
 	move.b	userflag(a0),mstno(a0)

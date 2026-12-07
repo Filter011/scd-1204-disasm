@@ -20,7 +20,7 @@ frameoutchk:
 	bra.w	frameout
 
 sync:
-	move.w	#%00100011<<8,sr
+	ei
 
 .loop:
 	tst.b	int_flg

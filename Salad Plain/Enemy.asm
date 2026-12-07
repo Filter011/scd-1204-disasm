@@ -35,7 +35,7 @@ off_209BA4:
 loc_209BA8:
 	addq.b	#word,r_no0(a0)
 	move.l	#off_20B4C8,patbase(a0)
-	move.b	#%00000100,actflg(a0)
+	move.b	#af_scra,actflg(a0)
 	move.b	#1,sprpri(a0)
 	move.b	#32/2,sprhsize(a0)
 	move.w	#$400,sproffset(a0)
@@ -89,7 +89,7 @@ e_ka_init:
 	move.b	#6,colino(a0)
 	addq.b	#word,r_no0(a0)
 	move.l	#e_ka_pat,patbase(a0)
-	move.b	#%00000100,actflg(a0)
+	move.b	#af_scra,actflg(a0)
 	move.b	#1,sprpri(a0)
 	move.b	#32/2,sprhsize(a0)
 	moveq	#0,d0
@@ -218,7 +218,7 @@ b_ka_init:
 	move.b	#6,colino(a0)
 	addq.b	#word,r_no0(a0)
 	move.l	#b_ka_pat,patbase(a0)
-	move.b	#%00000100,actflg(a0)
+	move.b	#af_scra,actflg(a0)
 	move.b	#1,sprpri(a0)
 	move.b	#32/2,sprhsize(a0)
 	move.w	#$400,sproffset(a0)
@@ -340,7 +340,7 @@ b_chou_init:
 	move.b	#6,colino(a0)
 	addq.b	#word,r_no0(a0)
 	move.l	#e_chou_pat,patbase(a0)
-	move.b	#%00000100,actflg(a0)
+	move.b	#af_scra,actflg(a0)
 	move.b	#1,sprpri(a0)
 	move.b	#32/2,sprhsize(a0)
 	moveq	#1,d0
@@ -495,7 +495,7 @@ e_chou_init:
 	move.b	#6,colino(a0)
 	addq.b	#word,r_no0(a0)
 	move.l	#e_chou_pat,patbase(a0)
-	move.b	#%00000100,actflg(a0)
+	move.b	#af_scra,actflg(a0)
 	move.b	#1,sprpri(a0)
 	move.b	#32/2,sprhsize(a0)
 	moveq	#1,d0
@@ -655,7 +655,7 @@ e_ari_init:
 	move.b	#6,colino(a0)
 	addq.b	#word,r_no0(a0)
 	move.l	#ari_pat,patbase(a0)
-	move.b	#%00000100,actflg(a0)
+	move.b	#af_scra,actflg(a0)
 	move.b	#1,sprpri(a0)
 	move.b	#32/2,sprhsize(a0)
 	moveq	#2,d0
@@ -773,7 +773,7 @@ b_ari_init:
 	move.b	#6,colino(a0)
 	addq.b	#word,r_no0(a0)
 	move.l	#ari_pat,patbase(a0)
-	move.b	#%00000100,actflg(a0)
+	move.b	#af_scra,actflg(a0)
 	move.b	#1,sprpri(a0)
 	move.b	#32/2,sprhsize(a0)
 	moveq	#2,d0
@@ -913,7 +913,7 @@ e_tagame_init:
 	move.b	#6,colino(a0)
 	addq.b	#word,r_no0(a0)
 	move.l	#e_tagame_pat,patbase(a0)
-	move.b	#%00000100,actflg(a0)
+	move.b	#af_scra,actflg(a0)
 	move.b	#1,sprpri(a0)
 	move.b	#32/2,sprhsize(a0)
 	moveq	#3,d0
@@ -1002,7 +1002,7 @@ loc_20A830:
 	move.b	#6,colino(a0)
 	addq.b	#word,r_no0(a0)
 	move.l	#e_tagame_pat,patbase(a0)
-	move.b	#%00000100,actflg(a0)
+	move.b	#af_scra,actflg(a0)
 	move.b	#1,sprpri(a0)
 	move.b	#32/2,sprhsize(a0)
 	moveq	#3,d0
@@ -1093,7 +1093,7 @@ e_kamem_init:
 	move.b	#6,colino(a0)
 	addq.b	#word,r_no0(a0)
 	move.l	#e_kamem_pat,patbase(a0)
-	move.b	#%00000100,actflg(a0)
+	move.b	#af_scra,actflg(a0)
 	move.b	#1,sprpri(a0)
 	move.b	#32/2,sprhsize(a0)
 	move.w	#$400,sproffset(a0)
@@ -1329,7 +1329,7 @@ b_kamem_init:
 	move.b	#6,colino(a0)
 	addq.b	#word,r_no0(a0)
 	move.l	#e_kamem_pat,patbase(a0)
-	move.b	#%00000100,actflg(a0)
+	move.b	#af_scra,actflg(a0)
 	move.b	#1,sprpri(a0)
 	move.b	#32/2,sprhsize(a0)
 	move.w	#$400,sproffset(a0)
@@ -1809,7 +1809,7 @@ byte_20B4D2:
 	even
 
 sub_20B4D8:
-	lea	unk_FFD400,a2
+	lea	actwk10,a2
 	moveq	#0,d0
 
 loc_20B4DE:
@@ -1862,7 +1862,7 @@ off_20B534:
 
 loc_20B538:
 	addq.b	#word,r_no0(a0)
-	move.b	#%00000100,actflg(a0)
+	move.b	#af_scra,actflg(a0)
 	move.b	#1,sprpri(a0)
 	move.b	#8/2,sprhs(a0)
 	move.b	#8/2,sprvsize(a0)

@@ -51,7 +51,7 @@ zonechktbl:
 
 zone1chk:
 	moveq	#0,d0
-	move.b	stageact,d0
+	move.b	stageno+1,d0
 	add.w	d0,d0
 	move.w	zone1chktbl(pc,d0.w),d0
 	jmp	zone1chktbl(pc,d0.w)
@@ -67,7 +67,7 @@ zone11chk:
 
 zone3chk:
 	moveq	#0,d0
-	move.b	stageact,d0
+	move.b	stageno+1,d0
 	add.w	d0,d0
 	move.w	zone3chktbl(pc,d0.w),d0
 	jmp	zone3chktbl(pc,d0.w)
