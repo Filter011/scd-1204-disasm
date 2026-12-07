@@ -124,7 +124,7 @@ plsubchg:
 	move.l	(a1)+,(a2)+
 	dbf	d0,.loop
 
-	dma68k	bariawrtwk,4,baria_vram*tile_size
+	ravdma	bariawrtwk,bariawrtwk_end-bariawrtwk,baria_vram*tile_size
 
 .end:
 	rts

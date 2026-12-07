@@ -49,7 +49,7 @@ vdpinit:
 	move.w	d0,reg1
 	move.w	#$8A00|224-1,hintposi
 	moveq	#$000,d0
-	dmawrt	0,$C
+	scram	0
 	move.w	#(64*2)/2-1,d7
 
 .loop1:
@@ -60,7 +60,7 @@ vdpinit:
 	clr.l	hscroll
 
 	move.l	d1,-(sp)
-	dmaclr	$10000,0,4
+	filldma	$10000,0
 	move.l	(sp)+,d1
 	rts
 
@@ -87,8 +87,8 @@ vdptbl:
 vdptbl_end:
 
 scrinit:
-	dmaclr	$1000,scrabase,4
-	dmaclr	$1000,scrbbase,4
+	filldma	$1000,scrabase
+	filldma	$1000,scrbbase
 
 	clr.l	vscroll
 	clr.l	hscroll

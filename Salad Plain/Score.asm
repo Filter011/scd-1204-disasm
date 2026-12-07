@@ -15,7 +15,7 @@ scoreset:
 	tst.w	debugflag
 	beq.s	.jump0
 	bsr.w	posiwrt
-	dmawrt	$599,4,d0
+	svreg	$599,d0
 	moveq	#0,d1
 	move.b	byte_FF188A,d1
 	bsr.w	sub_209AEA
@@ -25,7 +25,7 @@ scoreset:
 	tst.b	plscore_f
 	beq.s	.jump
 	clr.b	plscore_f
-	dmawrt	$583,4,d0
+	svreg	$583,d0
 	move.l	plscore,d1
 	bsr.w	scorewrt
 
@@ -37,7 +37,7 @@ scoreset:
 
 .jump1:
 	clr.b	plring_f
-	dmawrt	$599,4,d0
+	svreg	$599,d0
 	moveq	#0,d1
 	move.w	plring,d1
 	bsr.w	ringwrt
@@ -65,15 +65,15 @@ scoreset:
 	move.b	#9,(a1)
 
 .jump3:
-	dmawrt	$58F,4,d0
+	svreg	$58F,d0
 	moveq	#0,d1
 	move.b	pltime+1,d1
 	bsr.w	timewrt1
-	dmawrt	$591,4,d0
+	svreg	$591,d0
 	moveq	#0,d1
 	move.b	pltime+2,d1
 	bsr.w	timewrt
-	dmawrt	$595,4,d0
+	svreg	$595,d0
 	moveq	#0,d1
 	move.b	pltime+3,d1
 	mulu.w	#100,d1
@@ -101,7 +101,7 @@ scoreset:
 	rts
 
 ringinit:
-	dmawrt	$599,4
+	svram	$599
 	lea	ringinittbl(pc),a2
 	move.w	#3-1,d2
 	bra.s	scoreinitsub
@@ -109,7 +109,7 @@ ringinit:
 scoreinit:
 	lea	vdp_data,a6
 	bsr.w	playsuuwrt
-	dmawrt	$6E2,4
+	svram	$6E2
 	lea	scoreinittbl(pc),a2
 	move.w	#15-1,d2
 
@@ -149,11 +149,11 @@ ringinittbl:
 	even
 
 posiwrt:
-	dmawrt	$587,4,d0
+	svreg	$587,d0
 	moveq	#0,d1
 	move.w	playerwk+xposi,d1
 	bsr.w	posiwrt0
-	dmawrt	$591,4,d0
+	svreg	$591,d0
 	move.w	playerwk+yposi,d1
 	bra.w	posiwrt0
 
@@ -203,7 +203,7 @@ scorewrt2:
 	rts
 
 contwrt:
-	dmawrt	$6FC,4
+	svram	$6FC
 	lea	vdp_data,a6
 	lea	subtbl2.l,a2
 	moveq	#2-1,d6
@@ -256,7 +256,7 @@ posiwrt0:
 	bra.s	timewrt0
 
 playsuuwrt:
-	dmawrt	$5A3,4,d0
+	svreg	$5A3,d0
 	moveq	#0,d1
 	move.b	pl_suu,d1
 	cmpi.b	#9,d1

@@ -19,7 +19,7 @@ loc_203580:
 	cmpi.w	#3*60*60,(a1)
 	blo.s	locret_2035AE
 	move.w	#0,(a1)
-	move.b	#$2B,mstno(a0)
+	move.b	#43,mstno(a0)
 	move.w	#-$500,yspeed(a0)
 	move.w	#$100,xspeed(a0)
 	btst	#cd_right,cddat(a0)
@@ -147,9 +147,9 @@ play00init:
 	move.b	#2,sprpri(a0)
 	move.b	#48/2,sprhsize(a0)
 	move.b	#af_scra,actflg(a0)
-	move.w	#$600,plmaxspdwk
-	move.w	#$C,pladdspdwk
-	move.w	#$80,plretspdwk
+	move.w	#plmaxspd,plmaxspdwk
+	move.w	#pladdspd,pladdspdwk
+	move.w	#plretspd,plretspdwk
 
 mizuki_set:
 	tst.b	stageno
@@ -818,48 +818,48 @@ soundtbl:
 
 playpowercnt:
 	cmpi.w	#210,backto_cnt
-	bhs.s	.jump2
+	bhs.s	plcnt_muteki
 	move.w	nocolitimer(a0),d0
 	beq.s	.jump
 	subq.w	#1,nocolitimer(a0)
 	lsr.w	#3,d0
-	bhs.s	.jump2
+	bhs.s	plcnt_muteki
 
 .jump:
 	tst.b	mainplayflag(a0)
 	bne.s	.jump1
 	btst	#0,systemtimer+3
-	beq.s	.jump2
+	beq.s	plcnt_muteki
 
 .jump1:
 	jsr	actionsub.l
 
-.jump2:
+plcnt_muteki:
 	tst.b	plpower_m
-	beq.s	.jump5
+	beq.s	plcnt_speedup
 	tst.w	mutekitimer(a0)
-	beq.s	.jump5
+	beq.s	plcnt_speedup
 	subq.w	#1,mutekitimer(a0)
-	bne.s	.jump5
+	bne.s	plcnt_speedup
 	tst.b	bossstart
-	bne.s	.jump4
+	bne.s	.jump
 	cmpi.w	#12,pl_air
-	blo.s	.jump4
+	blo.s	.jump
 	moveq	#0,d0
 	move.b	stageno,d0
 	cmpi.w	#(stage_lz<<8)+act_4,stageno
-	bne.s	.jump3
+	bne.s	.jump0
 	moveq	#5,d0
 
-.jump3:
+.jump0:
 	lea	soundtbl.l,a1
 	move.b	(a1,d0.w),d0
 	jsr	bgmset.l
 
-.jump4:
+.jump:
 	move.b	#0,plpower_m
 
-.jump5:
+plcnt_speedup:
 	tst.b	plpower_s
 	beq.s	.end
 	tst.w	speeduptimer(a0)
@@ -1350,21 +1350,21 @@ loc_204380:
 lmovecol:
 	move.b	direc(a0),d0
 	addi.b	#$40,d0
-	bmi.s	locret_20440E
+	bmi.s	lmovecole
 	move.b	#$40,d1
 	tst.w	mspeed(a0)
-	beq.s	locret_20440E
-	bmi.s	loc_2043B6
+	beq.s	lmovecole
+	bmi.s	lmovecol1
 	neg.w	d1
 
-loc_2043B6:
+lmovecol1:
 	move.b	direc(a0),d0
 	add.b	d1,d0
 	move.w	d0,-(sp)
 	bsr.w	dircol
 	move.w	(sp)+,d0
 	tst.w	d1
-	bpl.s	locret_20440E
+	bpl.s	lmovecole
 	asl.w	#8,d1
 	addi.b	#$20,d0
 	andi.b	#$C0,d0
@@ -1391,7 +1391,7 @@ loc_2043F8:
 loc_20440A:
 	add.w	d1,yspeed(a0)
 
-locret_20440E:
+lmovecole:
 	rts
 
 plwalk_l:
@@ -1671,7 +1671,7 @@ jumpmove:
 	move.w	pladdspdwk,d5
 	asl.w	#1,d5
 	btst	#cd_ballj,cddat(a0)
-	bne.s	loc_204706
+	bne.s	jumpmove2
 	move.w	xspeed(a0),d0
 	btst	#2,swdata
 	beq.s	loc_2046EC
@@ -1695,7 +1695,7 @@ loc_2046EC:
 loc_204702:
 	move.w	d0,xspeed(a0)
 
-loc_204706:
+jumpmove2:
 	tst.b	mainplayflag(a0)
 	beq.s	loc_20471E
 	cmpi.w	#96,scra_vline
@@ -2075,11 +2075,13 @@ jumpcolchk:
 	andi.b	#$C0,d0
 	move.b	d0,debugwork+2
 	cmpi.b	#$40,d0
-	beq.w	loc_204B70
+	beq.w	jumpcol_l
 	cmpi.b	#$80,d0
-	beq.w	loc_204BD2
+	beq.w	jumpcol_u
 	cmpi.b	#$C0,d0
-	beq.w	loc_204C2E
+	beq.w	jumpcol_r
+
+jumpcol_d:
 	bsr.w	dircol_l2
 	tst.w	d1
 	bpl.s	loc_204ADE
@@ -2142,7 +2144,7 @@ loc_204B60:
 locret_204B6E:
 	rts
 
-loc_204B70:
+jumpcol_l:
 	bsr.w	dircol_l2
 	tst.w	d1
 	bpl.s	loc_204B8A
@@ -2179,7 +2181,7 @@ loc_204BA4:
 locret_204BD0:
 	rts
 
-loc_204BD2:
+jumpcol_u:
 	bsr.w	dircol_l2
 	tst.w	d1
 	bpl.s	loc_204BE4
@@ -2216,7 +2218,7 @@ loc_204C16:
 locret_204C2C:
 	rts
 
-loc_204C2E:
+jumpcol_r:
 	bsr.w	dircol_r2
 	tst.w	d1
 	bpl.s	loc_204C48
@@ -2312,7 +2314,7 @@ play00damage_sub:
 	move.w	d0,mspeed(a0)
 	move.b	#0,mstno(a0)
 	subq.b	#word,r_no0(a0)
-	move.w	#2*60,nocolitimer(a0)
+	move.w	#60*2,nocolitimer(a0)
 
 locret_204D5C:
 	rts
@@ -2477,31 +2479,31 @@ loc_204F16:
 	andi.b	#%11111100,actflg(a0)
 	or.b	d1,actflg(a0)
 	subq.b	#1,pattim(a0)
-	bpl.s	locret_204F5C
+	bpl.s	patchgend
 	move.b	d0,pattim(a0)
 
 patchgmain2:
 	moveq	#0,d1
 	move.b	patcnt(a0),d1
 	move.b	1(a1,d1.w),d0
-	beq.s	loc_204F54
-	bpl.s	loc_204F54
+	beq.s	patchgsubend
+	bpl.s	patchgsubend
 	cmpi.b	#$FD,d0
-	bge.s	loc_204F5E
+	bge.s	patchgsub
 
-loc_204F54:
+patchgsubend:
 	move.b	d0,patno(a0)
 	addq.b	#1,patcnt(a0)
 
-locret_204F5C:
+patchgend:
 	rts
 
-loc_204F5E:
+patchgsub:
 	addq.b	#1,d0
 	bne.s	loc_204F6E
 	move.b	#0,patcnt(a0)
 	move.b	1(a1),d0
-	bra.s	loc_204F54
+	bra.s	patchgsubend
 
 loc_204F6E:
 	addq.b	#1,d0
@@ -2510,7 +2512,7 @@ loc_204F6E:
 	sub.b	d0,patcnt(a0)
 	sub.b	d0,d1
 	move.b	1(a1,d1.w),d0
-	bra.s	loc_204F54
+	bra.s	patchgsubend
 
 loc_204F82:
 	addq.b	#1,d0
@@ -2522,7 +2524,7 @@ locret_204F8C:
 
 playrunchg:
 	subq.b	#1,pattim(a0)
-	bpl.s	locret_204F5C
+	bpl.s	patchgend
 	addq.b	#1,d0
 	bne.w	playrunchg2
 	tst.b	chibi_flag
@@ -3173,7 +3175,7 @@ playwrt:
 	moveq	#0,d0
 	move.b	patno(a0),d0
 	cmp.b	(a2),d0
-	beq.s	.end
+	beq.s	playwrtend
 	move.b	d0,(a2)
 	lea	playwrtpat.l,a2
 	add.w	d0,d0
@@ -3181,7 +3183,7 @@ playwrt:
 	moveq	#0,d1
 	move.b	(a2)+,d1
 	subq.b	#1,d1
-	bmi.s	.end
+	bmi.s	playwrtend
 	lea	playwrtwk,a3
 	move.b	#1,playwrtflag
 
@@ -3204,7 +3206,7 @@ playwrt:
 
 	dbf	d1,.loop
 
-.end:
+playwrtend:
 	rts
 
 frip_spd:

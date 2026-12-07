@@ -70,11 +70,11 @@ loc_20170E:
 	jsr	z80bus_on.l
 	tst.b	waterflag
 	bne.s	loc_201746
-	dma68k	colorwk,$C
+	racdma	colorwk
 	bra.s	loc_20176A
 
 loc_201746:
-	dma68k	colorwk3,$C
+	racdma	colorwk3
 
 loc_20176A:
 	move.w	hintposi,(a5)
@@ -116,21 +116,21 @@ gameint1:
 	bsr.w	swread
 	tst.b	waterflag
 	bne.s	loc_2017EA
-	dma68k	colorwk,$C
+	racdma	colorwk
 	bra.s	loc_20180E
 
 loc_2017EA:
-	dma68k	colorwk3,$C
+	racdma	colorwk3
 
 loc_20180E:
 	move.w	hintposi,(a5)
-	dma68k	hscrollwork,4,hscrbase
-	dma68k	sprdat,4,sprbbase
+	ravdma	hscrollwork,hscrollwork_end-hscrollwork,hscrbase
+	ravdma	sprdat,sprdat_end-sprdat,sprbbase
 	lea	playerwk,a0
 	bsr.w	playwrt
 	tst.b	playwrtflag
 	beq.s	loc_201892
-	dma68k	playwrtwk,4,play00_vram*tile_size
+	ravdma	playwrtwk,playwrtwk_end-playwrtwk,play00_vram*tile_size
 	move.b	#0,playwrtflag
 
 loc_201892:
@@ -138,7 +138,7 @@ loc_201892:
 	bsr.w	playwrt
 	tst.b	playwrtflag
 	beq.s	loc_2018CA
-	dma68k	playwrtwk,4,play01_vram*tile_size
+	ravdma	playwrtwk,playwrtwk_end-playwrtwk,play01_vram*tile_size
 	move.b	#0,playwrtflag
 
 loc_2018CA:
@@ -177,21 +177,21 @@ gameint3:
 	bsr.w	swread
 	tst.b	waterflag
 	bne.s	loc_201962
-	dma68k	colorwk,$C
+	racdma	colorwk
 	bra.s	loc_201986
 
 loc_201962:
-	dma68k	colorwk3,$C
+	racdma	colorwk3
 
 loc_201986:
 	move.w	hintposi,(a5)
-	dma68k	hscrollwork,4,hscrbase
-	dma68k	sprdat,4,sprbbase
+	ravdma	hscrollwork,hscrollwork_end-hscrollwork,hscrbase
+	ravdma	sprdat,sprdat_end-sprdat,sprbbase
 	lea	playerwk,a0
 	bsr.w	playwrt
 	tst.b	playwrtflag
 	beq.s	loc_201A0A
-	dma68k	playwrtwk,4,play00_vram*tile_size
+	ravdma	playwrtwk,playwrtwk_end-playwrtwk,play00_vram*tile_size
 	move.b	#0,playwrtflag
 
 loc_201A0A:
@@ -219,15 +219,15 @@ fadeint:
 contint:
 	jsr	z80bus_on.l
 	bsr.w	swread
-	dma68k	colorwk,$C
-	dma68k	sprdat,4,sprbbase
-	dma68k	hscrollwork,4,hscrbase
+	racdma	colorwk
+	ravdma	sprdat,sprdat_end-sprdat,sprbbase
+	ravdma	hscrollwork,hscrollwork_end-hscrollwork,hscrbase
 	jsr	z80bus_off.l
 	lea	playerwk,a0
 	bsr.w	playwrt
 	tst.b	playwrtflag
 	beq.s	loc_201B0C
-	dma68k	playwrtwk,4,play00_vram*tile_size
+	ravdma	playwrtwk,playwrtwk_end-playwrtwk,play00_vram*tile_size
 	move.b	#0,playwrtflag
 
 loc_201B0C:
@@ -243,15 +243,15 @@ sub_201B1A:
 	bsr.w	swread
 	tst.b	waterflag
 	bne.s	.jump
-	dma68k	colorwk,$C
+	racdma	colorwk
 	bra.s	.jump1
 
 .jump:
-	dma68k	colorwk3,$C
+	racdma	colorwk3
 
 .jump1:
-	dma68k	sprdat,4,sprbbase
-	dma68k	hscrollwork,4,hscrbase
+	ravdma	sprdat,sprdat_end-sprdat,sprbbase
+	ravdma	hscrollwork,hscrollwork_end-hscrollwork,hscrbase
 	jmp	z80bus_off.l
 
 h_int:

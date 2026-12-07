@@ -57,29 +57,9 @@ loc_20126C:
 	clr.b	plsubchg_flag
 	clr.l	flowercnt
 
-	lea	actwk,a1
-	moveq	#0,d0
-	move.w	#(actwk_end-actwk)/4-1,d1
-
-loc_201288:
-	move.l	d0,(a1)+
-	dbf	d1,loc_201288
-
-	lea	intcnt,a1
-	moveq	#0,d0
-	move.w	#(divdevwk-intcnt)/4-1,d1
-
-loc_201298:
-	move.l	d0,(a1)+
-	dbf	d1,loc_201298
-
-	lea	scra_h_posit,a1
-	moveq	#0,d0
-	move.w	#(sprdat-scra_h_posit)/4-1,d1
-
-loc_2012A8:
-	move.l	d0,(a1)+
-	dbf	d1,loc_2012A8
+	memclr	actwk,(actwk_end-actwk)/4
+	memclr	intcnt,(divdevwk-intcnt)/4
+	memclr	scra_h_posit,(sprdat-scra_h_posit)/4
 
 	move.w	#$2700,sr
 	bsr.w	scrinit
@@ -241,10 +221,10 @@ scdset:
 	moveq	#0,d0
 	move.b	stageno,d0
 	lsl.w	#2,d0
-	move.l	zonescdtbl(pc,d0.w),scdadr
+	move.l	scdsettbl(pc,d0.w),scdadr
 	rts
 
-zonescdtbl:
+scdsettbl:
 	dc.l	zone1scd
 	dc.l	zone1scd
 	dc.l	zone1scd
@@ -316,7 +296,7 @@ da_tbl:
 	jsr	sub_sync.l
 
 sub_2015E8:
-	dmawrt	$59F,4,d0
+	svreg	$59F,d0
 	moveq	#0,d2
 	move.b	time_flag,d2
 	bclr	#7,d2
