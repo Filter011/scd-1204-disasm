@@ -267,7 +267,7 @@ nocolitimer	equ	off30
 mutekitimer	equ	off32
 speeduptimer	equ	off34
 footdir		equ	off36
-convexflag	equ	off38
+fcolflag	equ	off38
 dietimer	equ	off3A
 jumpflag	equ	off3C
 hlocktimer	equ	off3E

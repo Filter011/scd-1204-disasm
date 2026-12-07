@@ -1,4 +1,5 @@
 ring_xposi:	equ off32
+ringflag:	equ off34
 
 ring:
 	moveq	#0,d0
@@ -105,7 +106,7 @@ ringinit_:
 	move.b	#$47,colino(a1)
 	move.b	#16/2,sprhsize(a1)
 	move.b	cdsts(a0),cdsts(a1)
-	move.b	d1,off34(a1)
+	move.b	d1,ringflag(a1)
 
 .jump2:
 	addq.w	#1,d1
@@ -148,7 +149,7 @@ ringget:
 	moveq	#0,d1
 	move.b	time_flag,d1
 	add.w	d1,d0
-	move.b	off34(a0),d1
+	move.b	ringflag(a0),d1
 	subq.b	#1,d1
 	bset	d1,2(a2,d0.w)
 

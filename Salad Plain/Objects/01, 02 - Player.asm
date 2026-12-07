@@ -1890,7 +1890,7 @@ loc_2048D4:
 	bclr	#cd_push,cddat(a0)
 	addq.l	#4,sp
 	move.b	#1,jumpflag(a0)
-	clr.b	convexflag(a0)
+	clr.b	fcolflag(a0)
 	move.w	#se_92,d0
 	jsr	soundset.l
 	tst.b	chibi_flag
@@ -2017,7 +2017,7 @@ locret_204A2C:
 
 fallchk:
 	nop
-	tst.b	convexflag(a0)
+	tst.b	fcolflag(a0)
 	bne.s	locret_204A68
 	tst.w	hlocktimer(a0)
 	bne.s	loc_204A6A

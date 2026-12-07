@@ -186,7 +186,7 @@ loc_20829A:
 	bset	#cd_jump,cddat(a1)
 	bclr	#cd_push,cddat(a1)
 	move.b	#1,jumpflag(a1)
-	clr.b	convexflag(a1)
+	clr.b	fcolflag(a1)
 	move.w	#se_A0,d0
 	jsr	soundset.l
 	tst.b	chibi_flag

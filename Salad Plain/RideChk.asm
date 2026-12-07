@@ -9,7 +9,7 @@ ride_on_clr:
 	addi.l	#actwk&$FFFFFF,d0
 	cmpa.w	d0,a0
 	bne.s	locret_207EDA
-	clr.b	convexflag(a1)
+	clr.b	fcolflag(a1)
 	bset	#cd_walk,cddat(a1)
 	bclr	#cd_rideon,cddat(a1)
 	bclr	#cd_rideon,cddat(a0)

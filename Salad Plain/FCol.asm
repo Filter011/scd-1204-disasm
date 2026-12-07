@@ -90,7 +90,7 @@ loc_200B76:
 	rts
 
 loc_200B7C:
-	tst.b	convexflag(a0)
+	tst.b	fcolflag(a0)
 	bne.s	loc_200B76
 	bset	#cd_walk,cddat(a0)
 	bclr	#cd_push,cddat(a0)
@@ -214,7 +214,7 @@ loc_200CA8:
 	rts
 
 loc_200CAE:
-	tst.b	convexflag(a0)
+	tst.b	fcolflag(a0)
 	bne.s	loc_200CA8
 	bset	#cd_walk,cddat(a0)
 	bclr	#cd_push,cddat(a0)
@@ -274,7 +274,7 @@ loc_200D4A:
 	rts
 
 loc_200D50:
-	tst.b	convexflag(a0)
+	tst.b	fcolflag(a0)
 	bne.s	loc_200D4A
 	bset	#cd_walk,cddat(a0)
 	bclr	#cd_push,cddat(a0)
@@ -334,7 +334,7 @@ loc_200DEC:
 	rts
 
 loc_200DF2:
-	tst.b	convexflag(a0)
+	tst.b	fcolflag(a0)
 	bne.s	loc_200DEC
 	bset	#cd_walk,cddat(a0)
 	bclr	#cd_push,cddat(a0)
