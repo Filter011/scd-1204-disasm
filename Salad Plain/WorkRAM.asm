@@ -136,7 +136,7 @@ tv_flag			ds.b	1
 editblkno		ds.w	1
 byte_FF1886		ds.b	1
 	ds.b	3
-byte_FF188A		ds.b	1
+edituserflag2		ds.b	1
 	ds.b	$75
 bariawrtwk		ds.b	tile_size*$24
 bariawrtwk_end

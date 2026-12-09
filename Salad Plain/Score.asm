@@ -17,7 +17,7 @@ scoreset:
 	bsr.w	posiwrt
 	svreg	$599,d0
 	moveq	#0,d1
-	move.b	byte_FF188A,d1
+	move.b	edituserflag2,d1
 	bsr.w	sub_209AEA
 	bra.w	.jump2
 

@@ -74,7 +74,7 @@ edit:
 	move.w	8(a2,d1.w),sproffset(a0)
 	move.b	3(a2,d1.w),sprpri(a0)
 	move.b	13(a2,d1.w),patno(a0)
-	move.b	12(a2,d1.w),byte_FF188A
+	move.b	12(a2,d1.w),edituserflag2
 	move.b	11(a2,d1.w),d0
 	ori.b	#af_scra,d0
 	move.b	d0,actflg(a0)
