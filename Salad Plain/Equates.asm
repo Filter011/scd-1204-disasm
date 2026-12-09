@@ -254,12 +254,12 @@ chibiroll2	ds.b	1
 	endstruct
 
 ; Player Equates
-walkheight	equ	38/2
-walkwidth	equ	18/2
-rollheight	equ	28/2
-rollwidth	equ	14/2
-chibiheight	equ	20/2
-chibiwidth	equ	10/2
+walk_v		equ	38/2
+walk_h		equ	18/2
+roll_v		equ	28/2
+roll_h		equ	14/2
+chibi_v		equ	20/2
+chibi_h		equ	10/2
 mainplayflag	equ	off29
 chargetimer	equ	off2A
 lockcd		equ	off2C
@@ -316,6 +316,12 @@ af_onespr_d	equ	32
 ; Foot Collision Equates
 updotmax	equ	-14
 downdotmax	equ	14
+
+; Foot Collision Bit Equates
+lrrevers	equ	11
+udrevers	equ	12
+rideonflag	equ	13
+hitcolflag	equ	14
 
 ; Tile Flag Equates
 tile_pri	equ	1<<15

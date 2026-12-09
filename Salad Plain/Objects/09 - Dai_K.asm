@@ -167,10 +167,10 @@ jumpchk_d:
 	move.b	swdata+1,d0
 	andi.b	#$70,d0
 	beq.w	locret_208332
-	move.w	#$680,d2
+	move.w	#pljump,d2
 	btst	#cd_water,cddat(a0)
 	beq.s	loc_20829A
-	move.w	#$380,d2
+	move.w	#pljump_w,d2
 
 loc_20829A:
 	moveq	#0,d0
@@ -191,27 +191,27 @@ loc_20829A:
 	jsr	soundset.l
 	tst.b	chibi_flag
 	beq.s	loc_2082EE
-	move.b	#chibiheight,sprvsize(a1)
-	move.b	#chibiwidth,sprhs(a1)
+	move.b	#chibi_v,sprvsize(a1)
+	move.b	#chibi_h,sprhs(a1)
 	bra.s	loc_2082FA
 
 loc_2082EE:
-	move.b	#walkheight,sprvsize(a1)
-	move.b	#walkwidth,sprhs(a1)
+	move.b	#walk_v,sprvsize(a1)
+	move.b	#walk_h,sprhs(a1)
 
 loc_2082FA:
 	btst	#cd_ball,cddat(a1)
 	bne.s	loc_208334
 	tst.b	chibi_flag
 	beq.s	loc_208316
-	move.b	#chibiheight,sprvsize(a1)
-	move.b	#chibiwidth,sprhs(a1)
+	move.b	#chibi_v,sprvsize(a1)
+	move.b	#chibi_h,sprhs(a1)
 	bra.s	loc_208326
 
 loc_208316:
-	move.b	#rollheight,sprvsize(a1)
-	move.b	#rollwidth,sprhs(a1)
-	addq.w	#walkheight-rollheight,yposi(a1)
+	move.b	#roll_v,sprvsize(a1)
+	move.b	#roll_h,sprhs(a1)
+	addq.w	#walk_v-roll_v,yposi(a1)
 
 loc_208326:
 	bset	#cd_ball,cddat(a1)

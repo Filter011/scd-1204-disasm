@@ -16,7 +16,7 @@ loc_203576:
 	move.b	#1,1(a1)
 
 loc_203580:
-	cmpi.w	#3*60*60,(a1)
+	cmpi.w	#60*60*3,(a1)
 	blo.s	locret_2035AE
 	move.w	#0,(a1)
 	move.b	#43,mstno(a0)
@@ -129,12 +129,12 @@ test_mapwrt:
 
 play00init:
 	addq.b	#word,r_no0(a0)
-	move.b	#walkheight,sprvsize(a0)
-	move.b	#walkwidth,sprhs(a0)
+	move.b	#walk_v,sprvsize(a0)
+	move.b	#walk_h,sprhs(a0)
 	tst.b	chibi_flag
 	beq.s	.jump
-	move.b	#chibiheight,sprvsize(a0)
-	move.b	#chibiwidth,sprhs(a0)
+	move.b	#chibi_v,sprvsize(a0)
+	move.b	#chibi_h,sprhs(a0)
 
 .jump:
 	move.l	#playpat,patbase(a0)
@@ -495,7 +495,7 @@ loc_203A4C:
 
 loc_203A58:
 	andi.w	#$FFF0,d3
-	btst	#11,d4
+	btst	#lrrevers,d4
 	bne.s	loc_203A66
 	addi.w	#$10,d3
 
@@ -597,12 +597,12 @@ sub_203B88:
 	andi.w	#%00001111,d1
 	cmpi.b	#8,d1
 	bhs.s	loc_203B9C
-	btst	#11,d4
+	btst	#lrrevers,d4
 	bne.s	sub_203B3E
 	bra.s	sub_203B2C
 
 loc_203B9C:
-	btst	#11,d4
+	btst	#lrrevers,d4
 	bne.s	sub_203B2C
 	bra.s	sub_203B3E
 
@@ -613,7 +613,7 @@ sub_203BA4:
 	lea	off_203C16(pc,d0.w),a1
 	andi.w	#%00001111,d2
 	andi.w	#%00001111,d3
-	btst	#11,d4
+	btst	#lrrevers,d4
 	bne.s	loc_203BC6
 	neg.b	d3
 	addi.b	#$F,d3
@@ -631,7 +631,7 @@ loc_203BD6:
 	addi.b	#$80,d0
 	neg.b	d0
 	subi.b	#$20,d0
-	btst	#11,d4
+	btst	#lrrevers,d4
 	beq.s	loc_203BF8
 	addi.b	#$40,d0
 
@@ -712,12 +712,12 @@ loc_203C4C:
 	andi.w	#%00001111,d1
 	cmpi.b	#8,d1
 	bhs.s	loc_203C64
-	btst	#11,d4
+	btst	#lrrevers,d4
 	bne.w	sub_203B3E
 	bra.w	sub_203BA4
 
 loc_203C64:
-	btst	#11,d4
+	btst	#lrrevers,d4
 	bne.w	sub_203B2C
 	bra.w	sub_203BA4
 
@@ -726,12 +726,12 @@ loc_203C70:
 	andi.w	#%00001111,d1
 	cmpi.b	#8,d1
 	bhs.s	loc_203C88
-	btst	#11,d4
+	btst	#lrrevers,d4
 	bne.w	sub_203B2C
 	bra.w	sub_203B50
 
 loc_203C88:
-	btst	#11,d4
+	btst	#lrrevers,d4
 	bne.w	sub_203B50
 	bra.w	sub_203B2C
 
@@ -739,12 +739,12 @@ loc_203C88:
 	andi.w	#%00001111,d1
 	cmpi.b	#8,d1
 	bhs.s	loc_203CAC
-	btst	#12,d4
+	btst	#udrevers,d4
 	bne.w	sub_203B3E
 	bra.w	sub_203B50
 
 loc_203CAC:
-	btst	#12,d4
+	btst	#udrevers,d4
 	bne.w	sub_203B50
 	bra.w	sub_203B3E
 
@@ -1440,7 +1440,7 @@ loc_204468:
 	bne.s	locret_204496
 	cmpi.w	#$400,d0
 	blt.s	locret_204496
-	move.b	#$D,mstno(a0)
+	move.b	#13,mstno(a0)
 	bclr	#cd_right,cddat(a0)
 	move.w	#se_90,d0
 	jsr	soundset.l
@@ -1489,7 +1489,7 @@ loc_2044EA:
 	bne.s	locret_204518
 	cmpi.w	#-$400,d0
 	bgt.s	locret_204518
-	move.b	#$D,mstno(a0)
+	move.b	#13,mstno(a0)
 	bset	#cd_left,cddat(a0)
 	move.w	#se_90,d0
 	jsr	soundset.l
@@ -1598,14 +1598,14 @@ loc_204610:
 	bclr	#cd_ball,cddat(a0)
 	tst.b	chibi_flag
 	beq.s	loc_20462A
-	move.b	#chibiheight,sprvsize(a0)
-	move.b	#chibiwidth,sprhs(a0)
+	move.b	#chibi_v,sprvsize(a0)
+	move.b	#chibi_h,sprhs(a0)
 	bra.s	loc_20463A
 
 loc_20462A:
-	move.b	#walkheight,sprvsize(a0)
-	move.b	#walkwidth,sprhs(a0)
-	subq.w	#walkheight-rollheight,yposi(a0)
+	move.b	#walk_v,sprvsize(a0)
+	move.b	#walk_h,sprhs(a0)
+	subq.w	#walk_v-roll_v,yposi(a0)
 
 loc_20463A:
 	move.b	#5,mstno(a0)
@@ -1815,14 +1815,14 @@ loc_20480E:
 	bset	#cd_ball,cddat(a0)
 	tst.b	chibi_flag
 	beq.s	loc_204828
-	move.b	#chibiheight,sprvsize(a0)
-	move.b	#chibiwidth,sprhs(a0)
+	move.b	#chibi_v,sprvsize(a0)
+	move.b	#chibi_h,sprhs(a0)
 	bra.s	loc_204838
 
 loc_204828:
-	move.b	#rollheight,sprvsize(a0)
-	move.b	#rollwidth,sprhs(a0)
-	addq.w	#walkheight-rollheight,yposi(a0)
+	move.b	#roll_v,sprvsize(a0)
+	move.b	#roll_h,sprhs(a0)
+	addq.w	#walk_v-roll_v,yposi(a0)
 
 loc_204838:
 	move.b	#2,mstno(a0)
@@ -1895,27 +1895,27 @@ loc_2048D4:
 	jsr	soundset.l
 	tst.b	chibi_flag
 	beq.s	loc_204920
-	move.b	#chibiheight,sprvsize(a0)
-	move.b	#chibiwidth,sprhs(a0)
+	move.b	#chibi_v,sprvsize(a0)
+	move.b	#chibi_h,sprhs(a0)
 	bra.s	loc_20492C
 
 loc_204920:
-	move.b	#walkheight,sprvsize(a0)
-	move.b	#walkwidth,sprhs(a0)
+	move.b	#walk_v,sprvsize(a0)
+	move.b	#walk_h,sprhs(a0)
 
 loc_20492C:
 	btst	#cd_ball,cddat(a0)
 	bne.s	loc_204966
 	tst.b	chibi_flag
 	beq.s	loc_204948
-	move.b	#chibiheight,sprvsize(a0)
-	move.b	#chibiwidth,sprhs(a0)
+	move.b	#chibi_v,sprvsize(a0)
+	move.b	#chibi_h,sprhs(a0)
 	bra.s	loc_204958
 
 loc_204948:
-	move.b	#rollheight,sprvsize(a0)
-	move.b	#rollwidth,sprhs(a0)
-	addq.w	#walkheight-rollheight,yposi(a0)
+	move.b	#roll_v,sprvsize(a0)
+	move.b	#roll_h,sprhs(a0)
+	addq.w	#walk_v-roll_v,yposi(a0)
 
 loc_204958:
 	bset	#cd_ball,cddat(a0)
@@ -2269,14 +2269,14 @@ loc_204C9A:
 	bclr	#cd_ball,cddat(a0)
 	tst.b	chibi_flag
 	beq.s	loc_204CCE
-	move.b	#chibiheight,sprvsize(a0)
-	move.b	#chibiwidth,sprhs(a0)
+	move.b	#chibi_v,sprvsize(a0)
+	move.b	#chibi_h,sprhs(a0)
 	bra.s	loc_204CDE
 
 loc_204CCE:
-	move.b	#walkheight,sprvsize(a0)
-	move.b	#walkwidth,sprhs(a0)
-	subq.w	#walkheight-rollheight,yposi(a0)
+	move.b	#walk_v,sprvsize(a0)
+	move.b	#walk_h,sprhs(a0)
+	subq.w	#walk_v-roll_v,yposi(a0)
 
 loc_204CDE:
 	move.b	#0,mstno(a0)
@@ -2664,8 +2664,8 @@ loc_2050D6:
 	cmpi.b	#$60,d0
 	blo.s	loc_205104
 	bset	#cd_ball,cddat(a0)
-	move.b	#chibiheight,sprvsize(a0)
-	move.b	#chibiwidth,sprhs(a0)
+	move.b	#chibi_v,sprvsize(a0)
+	move.b	#chibi_h,sprhs(a0)
 	move.b	#$FF,d0
 	bra.w	playrunchg2
 

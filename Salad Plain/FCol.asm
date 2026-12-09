@@ -418,13 +418,13 @@ loc_200EAA:
 	move.b	(a2,d0.w),(a4)
 	lsl.w	#4,d0
 	move.w	d3,d1
-	btst	#11,d4
+	btst	#lrrevers,d4
 	beq.s	loc_200ED0
 	not.w	d1
 	neg.b	(a4)
 
 loc_200ED0:
-	btst	#12,d4
+	btst	#udrevers,d4
 	beq.s	loc_200EE0
 	addi.b	#$40,(a4)
 	neg.b	(a4)
@@ -437,7 +437,7 @@ loc_200EE0:
 	move.b	(a2,d1.w),d0
 	ext.w	d0
 	eor.w	d6,d4
-	btst	#12,d4
+	btst	#udrevers,d4
 	beq.s	loc_200EFC
 	neg.w	d0
 
@@ -503,13 +503,13 @@ loc_200F6A:
 	move.b	(a2,d0.w),(a4)
 	lsl.w	#4,d0
 	move.w	d3,d1
-	btst	#11,d4
+	btst	#lrrevers,d4
 	beq.s	loc_200F90
 	not.w	d1
 	neg.b	(a4)
 
 loc_200F90:
-	btst	#12,d4
+	btst	#udrevers,d4
 	beq.s	loc_200FA0
 	addi.b	#$40,(a4)
 	neg.b	(a4)
@@ -522,7 +522,7 @@ loc_200FA0:
 	move.b	(a2,d1.w),d0
 	ext.w	d0
 	eor.w	d6,d4
-	btst	#12,d4
+	btst	#udrevers,d4
 	beq.s	loc_200FBC
 	neg.w	d0
 
@@ -581,7 +581,7 @@ loc_20101A:
 	move.b	(a2,d0.w),(a4)
 	lsl.w	#4,d0
 	move.w	d2,d1
-	btst	#12,d4
+	btst	#udrevers,d4
 	beq.s	loc_201048
 	not.w	d1
 	addi.b	#$40,(a4)
@@ -589,7 +589,7 @@ loc_20101A:
 	subi.b	#$40,(a4)
 
 loc_201048:
-	btst	#11,d4
+	btst	#lrrevers,d4
 	beq.s	loc_201050
 	neg.b	(a4)
 
@@ -600,7 +600,7 @@ loc_201050:
 	move.b	(a2,d1.w),d0
 	ext.w	d0
 	eor.w	d6,d4
-	btst	#11,d4
+	btst	#lrrevers,d4
 	beq.s	loc_20106C
 	neg.w	d0
 
@@ -657,7 +657,7 @@ loc_2010CA:
 	move.b	(a2,d0.w),(a4)
 	lsl.w	#4,d0
 	move.w	d2,d1
-	btst	#12,d4
+	btst	#udrevers,d4
 	beq.s	loc_2010F8
 	not.w	d1
 	addi.b	#$40,(a4)
@@ -665,7 +665,7 @@ loc_2010CA:
 	subi.b	#$40,(a4)
 
 loc_2010F8:
-	btst	#11,d4
+	btst	#lrrevers,d4
 	beq.s	loc_201100
 	neg.b	(a4)
 
@@ -676,7 +676,7 @@ loc_201100:
 	move.b	(a2,d1.w),d0
 	ext.w	d0
 	eor.w	d6,d4
-	btst	#11,d4
+	btst	#lrrevers,d4
 	beq.s	loc_20111C
 	neg.w	d0
 

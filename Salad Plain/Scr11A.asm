@@ -397,7 +397,7 @@ scroll_v:
 	sub.w	scra_v_posit,d0
 	btst	#cd_ball,cddat(a6)
 	beq.s	loc_2027CC
-	subq.w	#walkheight-rollheight,d0
+	subq.w	#walk_v-roll_v,d0
 
 loc_2027CC:
 	btst	#cd_jump,cddat(a6)

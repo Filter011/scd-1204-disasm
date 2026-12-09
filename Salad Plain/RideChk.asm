@@ -24,9 +24,9 @@ ride_on_set:
 	bne.s	loc_207F0A
 	bclr	#cd_ball,cddat(a1)
 	beq.s	loc_207F0A
-	move.b	#walkheight,sprvsize(a1)
-	move.b	#walkwidth,sprhs(a1)
-	subq.w	#walkheight-rollheight,yposi(a1)
+	move.b	#walk_v,sprvsize(a1)
+	move.b	#walk_h,sprhs(a1)
+	subq.w	#walk_v-roll_v,yposi(a1)
 	move.b	#0,mstno(a1)
 
 loc_207F0A:
