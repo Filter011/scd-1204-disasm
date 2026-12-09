@@ -39,7 +39,7 @@ edit:
 	add.w	d0,d2
 	move.w	xposi(a0),d3
 	jsr	scramapad.l
-	move.w	(a1),word_FF1884
+	move.w	(a1),editblkno
 	lea	edit_tbl.l,a2
 	btst	#6,swdata1+1
 	beq.s	.jump77

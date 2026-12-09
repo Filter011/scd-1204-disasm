@@ -133,7 +133,7 @@ flagwork_end
 flowwk			ds.b	$300
 flowercnt		ds.b	3
 tv_flag			ds.b	1
-word_FF1884		ds.w	1
+editblkno		ds.w	1
 byte_FF1886		ds.b	1
 	ds.b	3
 byte_FF188A		ds.b	1
