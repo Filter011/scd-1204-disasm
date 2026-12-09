@@ -1,9 +1,9 @@
-dai_r_no:	equ off2B
-dai_mcnt:	equ off2D
-dai_tim:	equ off2E
-dai_yposi2:	equ off36	; unused
-dai_xposi:	equ off38
-dai_yposi:	equ off3A
+dai_r_no	equ off2B
+dai_mcnt	equ off2D
+dai_tim		equ off2E
+dai_yposi2	equ off36	; unused
+dai_xposi	equ off38
+dai_yposi	equ off3A
 
 dodai:
 	moveq	#0,d0

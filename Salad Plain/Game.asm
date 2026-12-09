@@ -57,9 +57,9 @@ loc_20126C:
 	clr.b	plsubchg_flag
 	clr.l	flowercnt
 
-	memclr	actwk,(actwk_end-actwk)/4
-	memclr	intcnt,(divdevwk-intcnt)/4
-	memclr	scra_h_posit,(sprdat-scra_h_posit)/4
+	memclr	actwk,(actwk_end-actwk)/4-1
+	memclr	intcnt,(divdevwk-intcnt)/4-1
+	memclr	scra_h_posit,(sprdat-scra_h_posit)/4-1
 
 	move.w	#$2700,sr
 	bsr.w	scrinit

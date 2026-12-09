@@ -93,20 +93,7 @@ scrinit:
 	clr.l	vscroll
 	clr.l	hscroll
 
-	lea	sprdat,a1
-	moveq	#0,d0
-	move.w	#(sprdat_end-sprdat)/4,d1
-
-.loop:
-	move.l	d0,(a1)+
-	dbf	d1,.loop
-
-	lea	hscrollwork,a1
-	moveq	#0,d0
-	move.w	#(hscrollwork_end_padded-hscrollwork)/4,d1
-
-.loop1:
-	move.l	d0,(a1)+
-	dbf	d1,.loop1
+	memclr	sprdat,(sprdat_end-sprdat)/4
+	memclr	hscrollwork,(hscrollwork_end_padded-hscrollwork)/4
 
 	rts

@@ -21,7 +21,7 @@ tv_off	macro
 memclr	macro	xx,yy
 	lea	xx,a1
 	moveq	#0,d0
-	move.w	#yy-1,d1
+	move.w	#yy,d1
 .loop
 	move.l	d0,(a1)+
 	dbra	d1,.loop

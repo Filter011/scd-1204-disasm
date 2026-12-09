@@ -1,4 +1,4 @@
-sub_2080EA:
+ride_on_chk_dai_k:
 	move.w	xposi(a0),d3
 	move.w	yposi(a0),d4
 	jmp	ride_on_chk.l
@@ -35,7 +35,7 @@ dai_k_move:
 	tst.b	actflg(a0)
 	bpl.w	locret_2081BC
 	lea	playerwk,a1
-	bsr.s	sub_2080EA
+	bsr.s	ride_on_chk_dai_k
 	beq.s	loc_208166
 	bsr.s	sub_208172
 	bra.s	loc_208168
@@ -45,7 +45,7 @@ loc_208166:
 
 loc_208168:
 	lea	player2wk,a1
-	bsr.w	sub_2080EA
+	bsr.w	ride_on_chk_dai_k
 	beq.s	sub_2081A6
 
 sub_208172:

@@ -1,6 +1,6 @@
-friend_xposi:	equ off2A
-friend_yposi:	equ off2E
-friend_sin:	equ off32
+friend_xposi	equ off2A
+friend_yposi	equ off2E
+friend_sin	equ off32
 
 friend:
 	moveq	#0,d0

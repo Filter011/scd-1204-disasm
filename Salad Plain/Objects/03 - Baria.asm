@@ -1,4 +1,4 @@
-mutekino	equ	off30
+mutekino	equ off30
 
 baria:
 	moveq	#0,d0

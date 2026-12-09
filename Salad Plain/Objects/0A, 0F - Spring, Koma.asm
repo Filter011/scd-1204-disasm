@@ -1,6 +1,6 @@
-sjump_speed:	equ off30
-koma_yposi:	equ off32
-sjump_xposi:	equ off36
+sjump_speed	equ off30
+koma_yposi	equ off32
+sjump_xposi	equ off36
 
 koma:
 	moveq	#0,d0

@@ -1,4 +1,4 @@
-t_itemtim:	equ off2A
+t_itemtim	equ off2A
 
 t_item:
 	tst.b	ta_flag

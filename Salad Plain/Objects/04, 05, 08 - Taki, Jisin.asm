@@ -1,4 +1,4 @@
-taki_yposi:	equ off2A
+taki_yposi	equ off2A
 
 taki:
 	moveq	#0,d0
@@ -52,7 +52,7 @@ taki_move:
 .end:
 	rts
 
-jinsin_tim:	equ off2E
+jinsin_tim	equ off2E
 
 jisin_set:
 	moveq	#0,d0

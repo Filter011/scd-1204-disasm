@@ -1,5 +1,5 @@
-ring_xposi:	equ off32
-ringflag:	equ off34
+ring_xposi	equ off32
+ringflag	equ off34
 
 ring:
 	moveq	#0,d0
