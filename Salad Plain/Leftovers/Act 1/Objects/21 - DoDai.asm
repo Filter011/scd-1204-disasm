@@ -16,7 +16,7 @@ sub_20F362:
 	jmp	$209E14.l
 
 loc_20F374:
-	ori.b	#%00000100,actflg(a0)
+	ori.b	#af_scra,actflg(a0)
 	move.w	#$000|tile_col3,sproffset(a0)
 	move.b	#3,sprpri(a0)
 	move.w	xposi(a0),off38(a0)

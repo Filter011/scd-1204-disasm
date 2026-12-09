@@ -22,7 +22,7 @@ off_20F94A:
 
 loc_20F950:
 	addq.b	#word,r_no0(a0)
-	move.b	#%00000100,actflg(a0)
+	move.b	#af_scra,actflg(a0)
 	move.b	#1,sprpri(a0)
 	move.b	#16/2,sprhs(a0)
 	move.b	#16/2,sprvsize(a0)
@@ -112,7 +112,7 @@ off_20FA44:
 
 loc_20FA4A:
 	addq.b	#word,r_no0(a0)
-	move.b	#%00000100,actflg(a0)
+	move.b	#af_scra,actflg(a0)
 	move.b	#1,sprpri(a0)
 	move.b	#16/2,sprhs(a0)
 	move.b	#16/2,sprvsize(a0)

@@ -13,7 +13,7 @@ off_20E0F2:
 
 loc_20E0FC:
 	addq.b	#word,r_no0(a0)
-	ori.b	#%00000100,actflg(a0)
+	ori.b	#af_scra,actflg(a0)
 	move.b	#4,sprpri(a0)
 	move.w	#$503,sproffset(a0)
 	move.l	#off_20E1DA,patbase(a0)

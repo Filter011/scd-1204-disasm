@@ -12,7 +12,7 @@ off_20EE7E:
 
 loc_20EE86:
 	addq.b	#word,r_no0(a0)
-	ori.b	#%00000100,actflg(a0)
+	ori.b	#af_scra,actflg(a0)
 	move.b	#3,sprpri(a0)
 	move.w	#$000|tile_col3,sproffset(a0)
 	lea	off_20F19A(pc),a1
@@ -26,8 +26,8 @@ loc_20EEB4:
 	move.l	a1,patbase(a0)
 	btst	#4,d0
 	beq.w	loc_20EECC
-	bset	#0,actflg(a0)
-	bset	#0,cddat(a0)
+	bset	#af_lrrev,actflg(a0)
+	bset	#cd_left,cddat(a0)
 
 loc_20EECC:
 	andi.w	#$F,d0
@@ -165,7 +165,7 @@ loc_20F022:
 	move.b	(a6)+,d0
 	bmi.w	loc_20F09A
 	move.b	d0,patno(a1)
-	ori.b	#%00000100,actflg(a1)
+	ori.b	#af_scra,actflg(a1)
 	move.b	#3,sprpri(a1)
 	move.w	#$000|tile_col3,sproffset(a1)
 	move.l	#off_20F228,patbase(a1)
@@ -174,8 +174,8 @@ loc_20F022:
 	move.b	r_no0(a0),r_no0(a1)
 	cmpa.w	#0,a4
 	beq.w	loc_20F078
-	bset	#0,actflg(a1)
-	bset	#0,cddat(a1)
+	bset	#af_lrrev,actflg(a1)
+	bset	#cd_left,cddat(a1)
 
 loc_20F078:
 	tst.w	d6
@@ -258,7 +258,7 @@ loc_20F132:
 	bne.w	locret_20F198
 	move.b	#3,sprpri(a1)
 	move.w	#$000|tile_col3,sproffset(a1)
-	ori.b	#%00000100,actflg(a1)
+	ori.b	#af_scra,actflg(a1)
 	move.l	#off_20F336,patbase(a1)
 	move.l	#$20000,off2C(a1)
 	_move.b	off3F(a0),actno(a1)

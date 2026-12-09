@@ -13,7 +13,7 @@ off_20FF1C:
 
 loc_20FF26:
 	addq.b	#word,r_no0(a0)
-	ori.b	#%00000100,actflg(a0)
+	ori.b	#af_scra,actflg(a0)
 	move.b	#4,sprpri(a0)
 
 loc_20FF36:
@@ -23,8 +23,8 @@ loc_20FF36:
 	bhs.s	locret_20FF62
 	move.w	scralim_right,scralim_left
 	move.b	#60,off2A(a0)
-	move.b	#180,off2B(a0)
-	move.b	#240,off2B(a0)
+	move.b	#60*3,off2B(a0)
+	move.b	#60*4,off2B(a0)
 	addq.b	#word,r_no0(a0)
 
 locret_20FF62:

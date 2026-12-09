@@ -12,7 +12,7 @@ off_20E712:
 loc_20E71A:
 	addq.b	#word,r_no0(a0)
 	move.l	#off_20EE4C,patbase(a0)
-	move.b	#%00000100,actflg(a0)
+	move.b	#af_scra,actflg(a0)
 	move.b	#1,sprpri(a0)
 	move.b	#32/2,sprhsize(a0)
 	move.w	#$3FE,sproffset(a0)
