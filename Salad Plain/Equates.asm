@@ -313,6 +313,10 @@ af_scrb		equ	8
 af_scrz		equ	12
 af_onespr_d	equ	32
 
+; Foot Collision Equates
+updotmax	equ	-14
+downdotmax	equ	14
+
 ; Tile Flag Equates
 tile_pri	equ	1<<15
 tile_xflip	equ	1<<11

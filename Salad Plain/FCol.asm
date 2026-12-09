@@ -74,15 +74,15 @@ fcol_d:
 	tst.w	d1
 	beq.s	locret_200B6E
 	bpl.s	loc_200B70
-	cmpi.w	#-$E,d1
-	blt.s	locret_200B96
+	cmpi.w	#updotmax,d1
+	blt.s	nomoveh
 	add.w	d1,yposi(a0)
 
 locret_200B6E:
 	rts
 
 loc_200B70:
-	cmpi.w	#$E,d1
+	cmpi.w	#downdotmax,d1
 	bgt.s	loc_200B7C
 
 loc_200B76:
@@ -97,9 +97,8 @@ loc_200B7C:
 	move.b	#1,mstno+1(a0)
 	rts
 
-locret_200B96:
+nomoveh:
 	rts
-
 	move.l	xposi(a0),d2
 	move.w	xspeed(a0),d0
 	ext.l	d0
@@ -113,9 +112,8 @@ locret_200B96:
 	move.l	d3,yposi(a0)
 	rts
 
-locret_200BBA:
+nomovev:
 	rts
-
 	move.l	yposi(a0),d3
 	move.w	yspeed(a0),d0
 	subi.w	#$38,d0
@@ -127,7 +125,6 @@ locret_200BBA:
 	rts
 
 	rts
-
 	move.l	xposi(a0),d2
 	move.l	yposi(a0),d3
 	move.w	xspeed(a0),d0
@@ -198,15 +195,15 @@ fcol_r:
 	tst.w	d1
 	beq.s	locret_200CA0
 	bpl.s	loc_200CA2
-	cmpi.w	#-$E,d1
-	blt.w	locret_200BBA
+	cmpi.w	#updotmax,d1
+	blt.w	nomovev
 	add.w	d1,xposi(a0)
 
 locret_200CA0:
 	rts
 
 loc_200CA2:
-	cmpi.w	#$E,d1
+	cmpi.w	#downdotmax,d1
 	bgt.s	loc_200CAE
 
 loc_200CA8:
@@ -258,15 +255,15 @@ fcol_u:
 	tst.w	d1
 	beq.s	locret_200D42
 	bpl.s	loc_200D44
-	cmpi.w	#-$E,d1
-	blt.w	locret_200B96
+	cmpi.w	#updotmax,d1
+	blt.w	nomoveh
 	sub.w	d1,yposi(a0)
 
 locret_200D42:
 	rts
 
 loc_200D44:
-	cmpi.w	#$E,d1
+	cmpi.w	#downdotmax,d1
 	bgt.s	loc_200D50
 
 loc_200D4A:
@@ -318,15 +315,15 @@ fcol_l:
 	tst.w	d1
 	beq.s	locret_200DE4
 	bpl.s	loc_200DE6
-	cmpi.w	#-$E,d1
-	blt.w	locret_200BBA
+	cmpi.w	#updotmax,d1
+	blt.w	nomovev
 	sub.w	d1,xposi(a0)
 
 locret_200DE4:
 	rts
 
 loc_200DE6:
-	cmpi.w	#$E,d1
+	cmpi.w	#downdotmax,d1
 	bgt.s	loc_200DF2
 
 loc_200DEC:
@@ -372,7 +369,7 @@ loc_200E4A:
 
 loc_200E4E:
 	andi.w	#$7F,d1
-	btst	#6,actflg(a0)
+	btst	#af_loop,actflg(a0)
 	beq.s	loc_200E66
 	addq.w	#1,d1
 	cmpi.w	#$29,d1
@@ -731,52 +728,52 @@ scdcnv:
 
 	lea	scdtblwk.l,a1
 	lea	scdtblwk2.l,a2
-	bsr.s	.jump
+	bsr.s	scdcnv2
 	lea	scdtblwk.l,a1
 	lea	scdtblwk.l,a2
 
-.jump:
+scdcnv2:
 	move.w	#4096-1,d3
 
-.loop3:
+.loop:
 	moveq	#0,d2
 	move.w	#16-1,d1
 	move.w	(a1)+,d0
-	beq.s	.jump5
-	bmi.s	.jump2
+	beq.s	.jump4
+	bmi.s	.jump1
 
-.loop4:
+.loop1:
 	lsr.w	#1,d0
-	bhs.s	.jump1
+	bhs.s	.jump
 	addq.b	#1,d2
 
+.jump:
+	dbf	d1,.loop1
+
+	bra.s	.jump5
+
 .jump1:
-	dbf	d1,.loop4
-
-	bra.s	.jump6
-
-.jump2:
 	cmpi.w	#-1,d0
-	beq.s	.jump4
+	beq.s	.jump3
 
-.loop5:
+.loop2:
 	lsl.w	#1,d0
-	bhs.s	.jump3
+	bhs.s	.jump2
 	subq.b	#1,d2
 
+.jump2:
+	dbf	d1,.loop2
+
+	bra.s	.jump5
+
 .jump3:
-	dbf	d1,.loop5
-
-	bra.s	.jump6
-
-.jump4:
 	move.w	#16,d0
 
-.jump5:
+.jump4:
 	move.w	d0,d2
 
-.jump6:
+.jump5:
 	move.b	d2,(a2)+
-	dbf	d3,.loop3
+	dbf	d3,.loop
 
 	rts
