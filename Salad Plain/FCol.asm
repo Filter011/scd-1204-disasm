@@ -124,6 +124,7 @@ nomovev:
 	move.l	d3,yposi(a0)
 	rts
 
+nomove:
 	rts
 	move.l	xposi(a0),d2
 	move.l	yposi(a0),d3
