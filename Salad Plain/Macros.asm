@@ -12,6 +12,12 @@ tv_on	macro
 	move.w	d0,vdp_cmd
 	endm
 
+tv_off	macro
+	move.w	reg1,d0
+	ori.b	#%10111111,d0
+	move.w	d0,vdp_cmd
+	endm
+
 memclr	macro	xx,yy
 	lea	xx,a1
 	moveq	#0,d0
