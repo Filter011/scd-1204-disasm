@@ -16,10 +16,10 @@ v_int:
 	move.b	#int_00,int_flg
 	move.w	#1,hintflag
 	andi.w	#$3E,d0
-	move.w	int_tbl(pc,d0.w),d0
-	jsr	int_tbl(pc,d0.w)
+	move.w	inttbl(pc,d0.w),d0
+	jsr	inttbl(pc,d0.w)
 
-loc_2016A4:
+intsound:
 	jsr	sound.l
 
 inte:
@@ -29,11 +29,11 @@ inte:
 	movem.l	(sp)+,d0-a6
 	rte
 
-int_tbl:
+inttbl:
 
 int_ptr	macro	ptr,{INTLABEL}
-__LABEL__:	label	*-int_tbl
-	dc.w	ptr-int_tbl
+__LABEL__:	label	*-inttbl
+	dc.w	ptr-inttbl
 	endm
 
 int_00:		int_ptr	int00
@@ -54,11 +54,11 @@ int00:
 	cmpi.b	#gamemd_s1+$80,gmmode
 	beq.s	loc_2016EA
 	cmpi.b	#gamemd_s1,gmmode
-	bne.w	loc_2016A4
+	bne.w	intsound
 
 loc_2016EA:
 	cmpi.b	#stage_lz,stageno
-	bne.w	loc_2016A4
+	bne.w	intsound
 	move.w	vdp_cmd,d0
 	btst	#6,mdstatus
 	beq.s	loc_20170E
@@ -79,7 +79,7 @@ loc_201746:
 loc_20176A:
 	move.w	hintposi,(a5)
 	jsr	z80bus_off.l
-	bra.w	loc_2016A4
+	bra.w	intsound
 
 logoint:
 	bsr.w	sub_201B1A
