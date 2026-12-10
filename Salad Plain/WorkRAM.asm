@@ -138,8 +138,8 @@ byte_FF1886		ds.b	1
 	ds.b	3
 edituserflag2		ds.b	1
 	ds.b	$75
-bariawrtwk		ds.b	tile_size*$24
-bariawrtwk_end
+bariacgwk		ds.b	tile_size*$24
+bariacgwk_end
 	ds.b	$6280
 	dephase
 	phase	$FFFF8000
@@ -147,19 +147,19 @@ bariawrtwk_end
 mapwka			ds.b	$400
 mapwkb			equ	mapwka+$40
 mapwka_end
-linework		ds.b	$200
+hscrollwork		ds.b	$200
 bitdevwk		ds.b	$200
 pbuffer			ds.b	$400
 pbuffer_end
 blockwk			ds.b	$300*8
-playwrtwk		ds.b	tile_size*$17
-playwrtwk_end
+playcgwk		ds.b	tile_size*$17
+playcgwk_end
 	ds.b	$20
 playposiwk		ds.b	$100
-hscrollwork		ds.b	$380
-hscrollwork_end
+hscrollbuff		ds.b	$380
+hscrollbuff_end
 	ds.b	$80
-hscrollwork_end_padded
+hscrollbuff_end_padded
 actwk
 actwk00
 playerwk		ds.b	actfree

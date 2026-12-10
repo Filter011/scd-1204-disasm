@@ -48,7 +48,7 @@ pauseint_fl:	int_ptr	pauseint
 fadeint_fl:	int_ptr	fadeint
 stopint_fl:	int_ptr	stopint
 contint_fl:	int_ptr	contint
-endingint_fl:	int_ptr	gameint3
+endingint_fl:	int_ptr	endingint
 
 int00:
 	cmpi.b	#gamemd_s1+$80,gmmode
@@ -124,13 +124,13 @@ loc_2017EA:
 
 loc_20180E:
 	move.w	hintposi,(a5)
-	ravdma	hscrollwork,hscrollwork_end-hscrollwork,hscrbase
+	ravdma	hscrollbuff,hscrollbuff_end-hscrollbuff,hscrbase
 	ravdma	sprdat,sprdat_end-sprdat,sprbbase
 	lea	playerwk,a0
 	bsr.w	playwrt
 	tst.b	playwrtflag
 	beq.s	loc_201892
-	ravdma	playwrtwk,playwrtwk_end-playwrtwk,play00_vram*tile_size
+	ravdma	playcgwk,playcgwk_end-playcgwk,play00_vram*tile_size
 	move.b	#0,playwrtflag
 
 loc_201892:
@@ -138,7 +138,7 @@ loc_201892:
 	bsr.w	playwrt
 	tst.b	playwrtflag
 	beq.s	loc_2018CA
-	ravdma	playwrtwk,playwrtwk_end-playwrtwk,play01_vram*tile_size
+	ravdma	playcgwk,playcgwk_end-playcgwk,play01_vram*tile_size
 	move.b	#0,playwrtflag
 
 loc_2018CA:
@@ -173,6 +173,7 @@ gameint2:
 	rts
 
 gameint3:
+endingint:
 	jsr	z80bus_on.l
 	bsr.w	swread
 	tst.b	waterflag
@@ -185,13 +186,13 @@ loc_201962:
 
 loc_201986:
 	move.w	hintposi,(a5)
-	ravdma	hscrollwork,hscrollwork_end-hscrollwork,hscrbase
+	ravdma	hscrollbuff,hscrollbuff_end-hscrollbuff,hscrbase
 	ravdma	sprdat,sprdat_end-sprdat,sprbbase
 	lea	playerwk,a0
 	bsr.w	playwrt
 	tst.b	playwrtflag
 	beq.s	loc_201A0A
-	ravdma	playwrtwk,playwrtwk_end-playwrtwk,play00_vram*tile_size
+	ravdma	playcgwk,playcgwk_end-playcgwk,play00_vram*tile_size
 	move.b	#0,playwrtflag
 
 loc_201A0A:
@@ -221,13 +222,13 @@ contint:
 	bsr.w	swread
 	racdma	colorwk
 	ravdma	sprdat,sprdat_end-sprdat,sprbbase
-	ravdma	hscrollwork,hscrollwork_end-hscrollwork,hscrbase
+	ravdma	hscrollbuff,hscrollbuff_end-hscrollbuff,hscrbase
 	jsr	z80bus_off.l
 	lea	playerwk,a0
 	bsr.w	playwrt
 	tst.b	playwrtflag
 	beq.s	loc_201B0C
-	ravdma	playwrtwk,playwrtwk_end-playwrtwk,play00_vram*tile_size
+	ravdma	playcgwk,playcgwk_end-playcgwk,play00_vram*tile_size
 	move.b	#0,playwrtflag
 
 loc_201B0C:
@@ -251,7 +252,7 @@ sub_201B1A:
 
 .jump1:
 	ravdma	sprdat,sprdat_end-sprdat,sprbbase
-	ravdma	hscrollwork,hscrollwork_end-hscrollwork,hscrbase
+	ravdma	hscrollbuff,hscrollbuff_end-hscrollbuff,hscrbase
 	jmp	z80bus_off.l
 
 h_int:

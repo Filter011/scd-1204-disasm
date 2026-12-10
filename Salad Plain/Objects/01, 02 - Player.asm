@@ -3184,7 +3184,7 @@ playwrt:
 	move.b	(a2)+,d1
 	subq.b	#1,d1
 	bmi.s	playwrtend
-	lea	playwrtwk,a3
+	lea	playcgwk,a3
 	move.b	#1,playwrtflag
 
 .loop:

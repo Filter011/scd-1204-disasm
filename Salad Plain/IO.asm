@@ -94,6 +94,6 @@ scrinit:
 	clr.l	hscroll
 
 	memclr	sprdat,(sprdat_end-sprdat)/4
-	memclr	hscrollwork,(hscrollwork_end_padded-hscrollwork)/4
+	memclr	hscrollbuff,(hscrollbuff_end_padded-hscrollbuff)/4
 
 	rts

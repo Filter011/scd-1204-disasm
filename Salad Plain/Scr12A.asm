@@ -138,7 +138,7 @@ scrbinit:
 	add.w	d2,d2
 	add.w	d2,d1
 	move.w	d1,scrc_h_posit
-	lea	linework,a2
+	lea	hscrollwork,a2
 	clr.l	(a2)+
 	clr.l	(a2)+
 	clr.l	(a2)+
@@ -174,7 +174,7 @@ loc_20255C:
 	add.l	d3,d4
 	moveq	#4,d6
 	bsr.w	scrollc_h
-	lea	linework+16,a1
+	lea	hscrollwork+16,a1
 	move.w	scra_hz,d4
 	ext.l	d4
 	asl.l	#7,d4
@@ -193,7 +193,7 @@ loc_20255C:
 	or.b	d0,scrflagb
 	clr.b	scrflagz
 	clr.b	scrflagc
-	lea	linework,a2
+	lea	hscrollwork,a2
 	addi.l	#$10000,(a2)+
 	addi.l	#$C000,(a2)+
 	addi.l	#$8000,(a2)+
@@ -201,7 +201,7 @@ loc_20255C:
 	move.w	scra_h_posit,d0
 	neg.w	d0
 	swap	d0
-	move.w	linework,d0
+	move.w	hscrollwork,d0
 	add.w	scrz_h_posit,d0
 	neg.w	d0
 	move.w	#4-1,d1
@@ -210,7 +210,7 @@ loc_20255C:
 	move.w	d0,(a1)+
 	dbf	d1,.cloudloop1
 
-	move.w	linework+4,d0
+	move.w	hscrollwork+4,d0
 	add.w	scrz_h_posit,d0
 	neg.w	d0
 	move.w	#4-1,d1
@@ -219,7 +219,7 @@ loc_20255C:
 	move.w	d0,(a1)+
 	dbf	d1,.cloudloop2
 
-	move.w	linework+8,d0
+	move.w	hscrollwork+8,d0
 	add.w	scrz_h_posit,d0
 	neg.w	d0
 	move.w	#3-1,d1
@@ -228,7 +228,7 @@ loc_20255C:
 	move.w	d0,(a1)+
 	dbf	d1,.cloudloop3
 
-	move.w	linework+12,d0
+	move.w	hscrollwork+12,d0
 	add.w	scrz_h_posit,d0
 	neg.w	d0
 	move.w	#3-1,d1
@@ -253,8 +253,8 @@ loc_20255C:
 	move.w	d0,(a1)+
 	dbf	d1,.waterfallloop
 
-	lea	hscrollwork,a1
-	lea	linework+16,a2
+	lea	hscrollbuff,a1
+	lea	hscrollwork+16,a2
 	move.w	scrb_v_posit,d0
 	move.w	d0,d2
 	andi.w	#$1F8,d0
