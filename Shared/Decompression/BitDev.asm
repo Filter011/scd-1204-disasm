@@ -1,19 +1,19 @@
+bitdev:
+	movem.l	d0-a1/a3-a5,-(sp)
+	lea	bitdevvdp.l,a3
+	lea	vdp_data,a4
+	bra.s	bitdev_sub
+
 bitdevr:
 	movem.l	d0-a1/a3-a5,-(sp)
-	lea	write_pixels.l,a3
-	lea	vdp_dat,a4
-	bra.s	bitdevr_sub
+	lea	bitdevram.l,a3
 
-bitdevr_work:
-	movem.l	d0-a1/a3-a5,-(sp)
-	lea	loc_201FC6.l,a3
-
-bitdevr_sub:
+bitdev_sub:
 	lea	bitdevwk,a1
 	move.w	(a0)+,d2
 	lsl.w	#1,d2
 	bhs.s	loc_201F18
-	adda.w	#write_xor_pixels-write_pixels,a3
+	adda.w	#bitdeveorvdp-bitdevvdp,a3
 
 loc_201F18:
 	lsl.w	#2,d2
@@ -37,7 +37,7 @@ sub_201F38:
 	lsr.w	d7,d1
 	cmpi.b	#%11111100,d1
 	bhs.s	process_inline_data
-	andi.w	#$FF,d1
+	andi.w	#%11111111,d1
 	add.w	d1,d1
 	move.b	(a1,d1.w),d0
 	ext.w	d0
@@ -69,8 +69,7 @@ sub_201F7A:
 	moveq	#8,d3
 
 loc_201F7E:
-	dbf	d0,loc_201F70
-
+	dbra	d0,loc_201F70
 	bra.s	sub_201F38
 
 process_inline_data:
@@ -95,14 +94,14 @@ loc_201F92:
 	move.b	(a0)+,d5
 	bra.s	loc_201F6E
 
-write_pixels:
+bitdevvdp:
 	move.l	d4,(a4)
 	subq.w	#1,a5
 	move.w	a5,d4
 	bne.s	sub_201F7A
 	rts
 
-write_xor_pixels:
+bitdeveorvdp:
 	eor.l	d4,d2
 	move.l	d2,(a4)
 	subq.w	#1,a5
@@ -110,7 +109,7 @@ write_xor_pixels:
 	bne.s	sub_201F7A
 	rts
 
-loc_201FC6:
+bitdevram:
 	move.l	d4,(a4)+
 	subq.w	#1,a5
 	move.w	a5,d4
@@ -167,6 +166,5 @@ loc_202016:
 .loop:
 	move.w	d7,(a1,d0.w)
 	addq.w	#2,d0
-	dbf	d5,.loop
-
+	dbra	d5,.loop
 	bra.s	loc_201FE8

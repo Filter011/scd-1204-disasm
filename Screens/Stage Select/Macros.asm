@@ -1,15 +1,37 @@
-dma68k:	macro	src,ram,type=0
+ravdma	macro	xx,yy,zz,nn
 	lea	vdp_cmd,a6
-	move.l	#($9300|((src_end-src)/2)&$FF)<<16|$9400|(((src_end-src)/2)>>8)&$FF,(a6)
-	move.l	#($9500|((src/2)&$FF))<<16|$9600|((src/2)>>8)&$FF,(a6)
-	move.w	#$9700|((src/2)&$7F0000)>>16,(a6)
-	move.w	#ram<<12|((type)&$3FFF),(a6)
-	move.w	#$80|(((type)&$C000)>>14),-(sp)
+	move.l	#($9300|(yy/2)&$FF)<<16|$9400|(((yy)/2)>>8)&$FF,(a6)
+	move.l	#($9500|(xx/2)&$FF)<<16|$9600|((xx/2)>>8)&$FF,(a6)
+	move.w	#$9700|((xx/2)&$7F0000)>>16,(a6)
+	move.w	#$4000|((zz)&$3FFF),(a6)
+	move.w	#$80|(((zz)&$C000)>>14),-(sp)
 	move.w	(sp)+,(a6)
 	endm
 
-dmawrt:	macro	ram,type,adr=vdp_cmd
-	move.l	#(type<<28)|(((ram)&$3FFF)<<16)|(((ram)&$C000)>>14),adr
+racdma	macro	xx
+	lea	vdp_cmd,a6
+	move.l	#($9300|($80/2)&$FF)<<16|$9400|(($80/2)>>8)&$FF,(a6)
+	move.l	#($9500|(xx/2)&$FF)<<16|$9600|((xx/2)>>8)&$FF,(a6)
+	move.w	#$9700|((xx/2)&$7F0000)>>16,(a6)
+	move.w	#$c000,(a6)
+	move.w	#$80,-(sp)
+	move.w	(sp)+,(a6)
+	endm
+
+svram	macro	xx
+	move.l	#($4000+(xx)&$3FFF)<<16+((xx)&$C000)>>14,vdp_cmd
+	endm
+
+svreg	macro	xx,yy
+	move.l	#($4000+(xx)&$3FFF)<<16+((xx)&$C000)>>14,yy
+	endm
+
+scram	macro	xx
+	move.l	#($c000+xx)<<16,vdp_cmd
+	endm
+
+screg	macro	xx,yy
+	move.l	#($c000+xx)<<16,yy
 	endm
 
 ; ---------------------------------------------------------------------------

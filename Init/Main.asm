@@ -6,13 +6,13 @@ ZeroOffsetOptimization = 0
 	include	"Equates.asm"
 	include	"WorkRAM.asm"
 
-	phase	$FF0000
+	phase	workram
 
 byte_FF0000:
 	dc.b	0
 	dc.b	0
 	dc.l	byte_FF0000
-	dc.w	$3FF
+	dc.w	$400-1
 	dc.l	byte_FF0000
 
 	align	$100
@@ -182,31 +182,31 @@ word_FF0282:
 sub_FF0286:
 	move.l	a0,-(sp)
 	bsr.w	sub_sync
-	move.l	wkram+8,d0
+	move.l	wordram+8,d0
 	beq.s	loc_FF030E
 	movea.l	d0,a0
-	move.l	wkram+2,d0
+	move.l	wordram+2,d0
 	beq.s	loc_FF02B2
 	movea.l	d0,a2
-	lea	wkram+$100,a1
-	move.w	wkram+6,d7
+	lea	wordram+$100,a1
+	move.w	wordram+6,d7
 
 loc_FF02AC:
 	move.l	(a1)+,(a2)+
-	dbf	d7,loc_FF02AC
+	dbra	d7,loc_FF02AC
 
 loc_FF02B2:
-	move.l	wkram+$E,d0
+	move.l	wordram+$E,d0
 	beq.s	loc_FF02BE
 	move.l	d0,$FFFFFD0E
 
 loc_FF02BE:
-	move.l	wkram+$10,d0
+	move.l	wordram+$10,d0
 	beq.s	loc_FF02CA
 	move.l	d0,$FFFFFD08
 
 loc_FF02CA:
-	btst	#6,wkram
+	btst	#6,wordram
 	beq.s	loc_FF02DC
 	bset	#1,mcpu_memmd
 

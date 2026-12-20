@@ -25,17 +25,17 @@ mmd_init:
 
 .loop:
 	move.l	#0,(a0)+
-	dbf	d7,.loop
+	dbra	d7,.loop
 
 	lea	vdptbl(pc),a0
 	bsr.w	ioinit
 
-	dmawrt	hscroll_vram,4
-	move.l	#0,vdp_dat
+	svram	hscrbase
+	move.l	#0,vdp_data
 
-	dmawrt	0,4
+	svram	0
 	lea	textcg(pc),a0
-	bsr.w	bitdevr
+	bsr.w	bitdev
 
 	lea	stgitem(pc),a0
 	move.w	#$8000,d0
@@ -47,7 +47,7 @@ mmd_init:
 
 .loop1:
 	move.l	(a0)+,(a1)+
-	dbf	d7,.loop1
+	dbra	d7,.loop1
 
 	bset	#1,$FF0583
 	bsr.w	fadeinit
@@ -100,9 +100,9 @@ vint:
 	move.w	vdp_cmd,d0
 	bclr	#1,$FF0583
 	beq.s	.jump
-	dma68k	colorwk,$C
-	dmawrt	0,$C,(a6)
-	move.w	colorwk,vdp_dat
+	racdma	colorwk
+	screg	0,(a6)
+	move.w	colorwk,vdp_data
 
 .jump:
 	jsr	read_sw(pc)
@@ -142,10 +142,10 @@ loc_FF218E:
 vdptbl:
 	dc.b	%00000100
 	dc.b	%00110100
-	dc.b	scroll_a_vram>>10
-	dc.b	scroll_w_vram>>10
-	dc.b	scroll_b_vram>>13
-	dc.b	sprdat_vram>>9
+	dc.b	scrabase>>10
+	dc.b	windbase>>10
+	dc.b	scrbbase>>13
+	dc.b	sprbbase>>9
 	dc.b	%00000000
 	dc.b	%00000000
 	dc.b	%00000000
@@ -153,7 +153,7 @@ vdptbl:
 	dc.b	%00000000
 	dc.b	%00000000
 	dc.b	%10000001
-	dc.b	hscroll_vram>>10
+	dc.b	hscrbase>>10
 	dc.b	%00000000
 	dc.b	%00000010
 	dc.b	%00000001
@@ -263,7 +263,7 @@ fadeout:
 .loop:
 	bsr.s	fadeout1
 	addq.w	#2,d0
-	dbf	d6,.loop
+	dbra	d6,.loop
 
 	moveq	#8-1,d6
 	moveq	#0,d0
@@ -272,7 +272,7 @@ fadeout:
 .loop1:
 	bsr.s	fadeout1
 	addq.w	#2,d0
-	dbf	d6,.loop1
+	dbra	d6,.loop1
 
 	moveq	#8-1,d6
 	moveq	#0,d0
@@ -281,8 +281,7 @@ fadeout:
 .loop2:
 	bsr.s	fadeout1
 	addq.w	#2,d0
-	dbf	d6,.loop2
-
+	dbra	d6,.loop2
 	rts
 
 fadeout1:
@@ -305,7 +304,7 @@ fadeout1:
 	ror.w	#1,d2
 	rol.w	d1,d2
 	move.w	d2,(a1)+
-	dbf	d7,.loop
+	dbra	d7,.loop
 
 	bset	#1,$FF0583
 	bra.w	sub_FF2D1C
@@ -319,7 +318,7 @@ fadeinit:
 .loop:
 	move.l	(a1),(a2)+
 	move.l	d1,(a1)+
-	dbf	d7,.loop
+	dbra	d7,.loop
 
 	bset	#1,$FF0583
 	rts
@@ -332,7 +331,7 @@ fadein:
 .loop:
 	bsr.w	fadein1
 	addq.w	#2,d0
-	dbf	d6,.loop
+	dbra	d6,.loop
 
 	move.w	#8-1,d6
 	moveq	#0,d0
@@ -341,7 +340,7 @@ fadein:
 .loop1:
 	bsr.w	fadein1
 	addq.w	#2,d0
-	dbf	d6,.loop1
+	dbra	d6,.loop1
 
 	move.w	#8-1,d6
 	moveq	#0,d0
@@ -350,7 +349,7 @@ fadein:
 .loop2:
 	bsr.w	fadein1
 	addq.w	#2,d0
-	dbf	d6,.loop2
+	dbra	d6,.loop2
 
 	move.b	#0,fade_flag
 	rts
@@ -378,7 +377,7 @@ fadein1:
 	rol.w	d1,d2
 	ror.w	#1,d2
 	move.w	d2,(a1)+
-	dbf	d7,.loop
+	dbra	d7,.loop
 
 	bset	#1,$FF0583
 	bra.w	sub_FF2D1C
@@ -426,7 +425,7 @@ loc_FF2412:
 	rts
 
 sub_FF2416:
-	lea	vdp_dat,a2
+	lea	vdp_data,a2
 	move.w	(a0)+,d2
 
 .loop:
@@ -443,8 +442,7 @@ sub_FF2416:
 	bra.s	.loop1
 
 .end:
-	dbf	d2,.loop
-
+	dbra	d2,.loop
 	rts
 
 ioinit:
@@ -455,17 +453,17 @@ ioinit:
 	move.b	(a0)+,d0
 	move.w	d0,vdp_cmd
 	addi.w	#$100,d0
-	dbf	d7,.loop
+	dbra	d7,.loop
 
 	moveq	#$40,d0
-	move.b	d0,cont_1
-	move.b	d0,cont_2
-	move.b	d0,cont_3
-	move.b	#$C0,port_1
+	move.b	d0,cont_a
+	move.b	d0,cont_b
+	move.b	d0,cont_c
+	move.b	#$C0,port_a
 	bsr.w	z80bus_on
 
-	dmawrt	0,4
-	lea	vdp_dat,a0
+	svram	0
+	lea	vdp_data,a0
 	moveq	#0,d0
 	move.w	#$10000/16-1,d7
 
@@ -473,10 +471,10 @@ ioinit:
 	rept	4
 	move.l	d0,(a0)
 	endr
-	dbf	d7,.vramclear
+	dbra	d7,.vramclear
 
 	move.l	#$40000010,vdp_cmd
-	move.l	#0,vdp_dat
+	move.l	#0,vdp_data
 	bsr.w	z80bus_off
 
 	move.w	#$8100|%00110100,$FF0596
@@ -505,7 +503,7 @@ z80bus_off:
 
 read_sw:
 	lea	swdata1,a0
-	lea	port_1,a1
+	lea	port_a,a1
 	move.b	#0,(a1)
 	tst.w	(a0)
 	move.b	(a1),d0
