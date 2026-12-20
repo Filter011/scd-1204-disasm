@@ -48,11 +48,11 @@ racdma	macro	xx
 	endm
 
 svram	macro	xx
-	move.l	#($4000+((xx)*tile_size)&$3FFF)<<16+(((xx)*tile_size)&$C000)>>14,vdp_cmd
+	move.l	#($4000+(xx)&$3FFF)<<16+((xx)&$C000)>>14,vdp_cmd
 	endm
 
 svreg	macro	xx,yy
-	move.l	#($4000+((xx)*tile_size)&$3FFF)<<16+(((xx)*tile_size)&$C000)>>14,yy
+	move.l	#($4000+(xx)&$3FFF)<<16+((xx)&$C000)>>14,yy
 	endm
 
 scram	macro	xx

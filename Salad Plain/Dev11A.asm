@@ -18,7 +18,7 @@ __LABEL__:	label	*
 
 dco:	macro	cg,vram
 	dc.l	cg
-	dc.w	vram*tile_size
+	dc.w	vram<<5
 	endm
 
 divdevtbl:

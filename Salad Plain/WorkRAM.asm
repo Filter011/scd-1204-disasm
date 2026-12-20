@@ -138,7 +138,7 @@ byte_FF1886		ds.b	1
 	ds.b	3
 edituserflag2		ds.b	1
 	ds.b	$75
-bariacgwk		ds.b	tile_size*$24
+bariacgwk		ds.b	$24<<5
 bariacgwk_end
 	ds.b	$6280
 	dephase
@@ -152,7 +152,7 @@ bitdevwk		ds.b	$200
 pbuffer			ds.b	$400
 pbuffer_end
 blockwk			ds.b	$300*8
-playcgwk		ds.b	tile_size*$17
+playcgwk		ds.b	$17<<5
 playcgwk_end
 	ds.b	$20
 playposiwk		ds.b	$100

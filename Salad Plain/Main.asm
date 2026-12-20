@@ -4,7 +4,7 @@
 	cpu	68000
 
 ; Stage Act Setting
-act_number:	equ	0
+act_number	equ	0
 
 ZeroOffsetOptimization = 0
 

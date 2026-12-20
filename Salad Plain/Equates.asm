@@ -18,9 +18,6 @@ cont_a		equ	$A10009
 cont_b		equ	$A1000B
 cont_c		equ	$A1000D
 
-; Tile Equates
-tile_size	equ	8*8/2
-
 ; VDP Equates
 vdp_data	equ	$C00000		;read & write address of vram data
 vdp_cmd		equ	$C00004		;address set,vdp reg.

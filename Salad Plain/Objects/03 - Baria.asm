@@ -118,13 +118,13 @@ plsubchg:
 	add.w	d0,d0
 	movea.l	plsubchg_tbl(pc,d0.w),a1
 	lea	bariacgwk,a2
-	move.w	#((bariacgwk_end-bariacgwk)-tile_size*12)/4-1,d0
+	move.w	#((bariacgwk_end-bariacgwk)-12<<5)/4-1,d0
 
 .loop:
 	move.l	(a1)+,(a2)+
 	dbra	d0,.loop
 
-	ravdma	bariacgwk,bariacgwk_end-bariacgwk,baria_vram*tile_size
+	ravdma	bariacgwk,bariacgwk_end-bariacgwk,baria_vram<<5
 
 .end:
 	rts

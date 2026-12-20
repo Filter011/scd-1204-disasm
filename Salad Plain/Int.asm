@@ -130,7 +130,7 @@ loc_20180E:
 	bsr.w	playwrt
 	tst.b	playwrtflag
 	beq.s	loc_201892
-	ravdma	playcgwk,playcgwk_end-playcgwk,play00_vram*tile_size
+	ravdma	playcgwk,playcgwk_end-playcgwk,play00_vram<<5
 	move.b	#0,playwrtflag
 
 loc_201892:
@@ -138,7 +138,7 @@ loc_201892:
 	bsr.w	playwrt
 	tst.b	playwrtflag
 	beq.s	loc_2018CA
-	ravdma	playcgwk,playcgwk_end-playcgwk,play01_vram*tile_size
+	ravdma	playcgwk,playcgwk_end-playcgwk,play01_vram<<5
 	move.b	#0,playwrtflag
 
 loc_2018CA:
@@ -192,7 +192,7 @@ loc_201986:
 	bsr.w	playwrt
 	tst.b	playwrtflag
 	beq.s	loc_201A0A
-	ravdma	playcgwk,playcgwk_end-playcgwk,play00_vram*tile_size
+	ravdma	playcgwk,playcgwk_end-playcgwk,play00_vram<<5
 	move.b	#0,playwrtflag
 
 loc_201A0A:
@@ -228,7 +228,7 @@ contint:
 	bsr.w	playwrt
 	tst.b	playwrtflag
 	beq.s	loc_201B0C
-	ravdma	playcgwk,playcgwk_end-playcgwk,play00_vram*tile_size
+	ravdma	playcgwk,playcgwk_end-playcgwk,play00_vram<<5
 	move.b	#0,playwrtflag
 
 loc_201B0C:

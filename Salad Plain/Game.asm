@@ -61,7 +61,7 @@ loc_20126C:
 	memclr	intcnt,(divdevwk-intcnt)/4-1
 	memclr	scra_h_posit,(sprdat-scra_h_posit)/4-1
 
-	move.w	#$2700,sr
+	di
 	bsr.w	scrinit
 	lea	vdp_cmd,a6
 	move.w	#$8B00|%00000011,(a6)
@@ -296,7 +296,7 @@ da_tbl:
 	jsr	sub_sync.l
 
 sub_2015E8:
-	svreg	$59F,d0
+	svreg	$59F<<5,d0
 	moveq	#0,d2
 	move.b	time_flag,d2
 	bclr	#7,d2

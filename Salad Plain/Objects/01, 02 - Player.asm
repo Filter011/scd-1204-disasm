@@ -3201,7 +3201,7 @@ playwrt:
 .loop1:
 	movem.l	(a1)+,d2-d6/a4-a6
 	movem.l	d2-d6/a4-a6,(a3)
-	lea	tile_size(a3),a3
+	lea	32(a3),a3
 	dbra	d0,.loop1
 	dbra	d1,.loop
 
