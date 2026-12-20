@@ -15,8 +15,7 @@ action0:
 
 .jump:
 	lea	actfree(a0),a0
-	dbf	d7,action0
-
+	dbra	d7,action0
 	rts
 
 	moveq	#(actwk20-actwk)/actfree-1,d7
@@ -33,8 +32,7 @@ loc_203120:
 
 .jump:
 	lea	actfree(a0),a0
-	dbf	d7,loc_203120
-
+	dbra	d7,loc_203120
 	rts
 
 speedset:
@@ -151,8 +149,7 @@ frameout2:
 
 .loop:
 	move.l	d1,(a1)+
-	dbf	d0,.loop
-
+	dbra	d0,.loop
 	rts
 
 patsettbl:
@@ -232,7 +229,7 @@ loc_2032FA:
 
 loc_203302:
 	lea	$80(a4),a4
-	dbf	d7,loc_20326A
+	dbra	d7,loc_20326A
 
 	move.b	d5,linkdata
 	cmpi.b	#80,d5
@@ -294,7 +291,7 @@ spat:	macro	xflip,yflip
 
 .x:
 	move.w	d0,(a2)+
-	dbf	d1,.loop
+	dbra	d1,.loop
 
 .end:
 	rts

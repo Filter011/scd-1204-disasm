@@ -122,7 +122,7 @@ plsubchg:
 
 .loop:
 	move.l	(a1)+,(a2)+
-	dbf	d0,.loop
+	dbra	d0,.loop
 
 	ravdma	bariacgwk,bariacgwk_end-bariacgwk,baria_vram*tile_size
 

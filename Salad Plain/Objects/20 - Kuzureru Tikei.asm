@@ -193,11 +193,11 @@ loc_20D240:
 loc_20D24C:
 	add.w	a3,d3
 	addi.w	#$C,d1
-	dbf	d5,loc_20D1D4
+	dbra	d5,loc_20D1D4
 
 	addi.w	#-$10,d4
 	addq.w	#5,d2
-	dbf	d6,loc_20D1CE
+	dbra	d6,loc_20D1CE
 
 locret_20D260:
 	rts
@@ -274,7 +274,7 @@ loc_20D2E4:
 	add.w	d3,d4
 	move.w	d2,off2A(a1)
 	addi.w	#$C,d2
-	dbf	d5,loc_20D2E4
+	dbra	d5,loc_20D2E4
 
 locret_20D34A:
 	rts

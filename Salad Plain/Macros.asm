@@ -14,7 +14,7 @@ tv_on	macro
 
 tv_off	macro
 	move.w	reg1,d0
-	ori.b	#%10111111,d0
+	andi.b	#%10111111,d0
 	move.w	d0,vdp_cmd
 	endm
 

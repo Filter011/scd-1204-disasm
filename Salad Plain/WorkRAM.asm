@@ -399,7 +399,7 @@ ringbonus		ds.w	1	; unused
 bonus_f			ds.b	1	; unused
 edplayflag		ds.b	1	; unused
 waterdirec		ds.w	1	; unused
-int_sts			ds.w	1
+int_status		ds.w	1
 hashi_flag		ds.b	1
 	ds.b	$23
 sprdat			ds.b	$280

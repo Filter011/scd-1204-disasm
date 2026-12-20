@@ -212,7 +212,7 @@ flow_act_set:
 	move.w	2(a3,d2.w),yposi(a2)
 	adda.w	#actfree,a2
 	addq.b	#1,d1
-	dbf	d0,.loop
+	dbra	d0,.loop
 
 .end:
 	rts

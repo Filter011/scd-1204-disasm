@@ -47,7 +47,7 @@ taki_move:
 .loop:
 	jsr	block_wrt.l
 	addi.w	#$10,d5
-	dbf	d6,.loop
+	dbra	d6,.loop
 
 .end:
 	rts
@@ -177,11 +177,11 @@ loc_206912:
 	movem.l	(sp)+,d4-d5
 	jsr	block_wrt.l
 	addi.w	#$10,d5
-	dbf	d6,loc_2068FC
+	dbra	d6,loc_2068FC
 
 	movem.l	(sp)+,d0/a0
 	subi.w	#$10,d4
-	dbf	d0,loc_2068EE
+	dbra	d0,loc_2068EE
 
 locret_206930:
 	rts

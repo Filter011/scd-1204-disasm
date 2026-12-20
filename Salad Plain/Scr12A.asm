@@ -208,7 +208,7 @@ loc_20255C:
 
 .cloudloop1:
 	move.w	d0,(a1)+
-	dbf	d1,.cloudloop1
+	dbra	d1,.cloudloop1
 
 	move.w	hscrollwork+4,d0
 	add.w	scrz_h_posit,d0
@@ -217,7 +217,7 @@ loc_20255C:
 
 .cloudloop2:
 	move.w	d0,(a1)+
-	dbf	d1,.cloudloop2
+	dbra	d1,.cloudloop2
 
 	move.w	hscrollwork+8,d0
 	add.w	scrz_h_posit,d0
@@ -226,7 +226,7 @@ loc_20255C:
 
 .cloudloop3:
 	move.w	d0,(a1)+
-	dbf	d1,.cloudloop3
+	dbra	d1,.cloudloop3
 
 	move.w	hscrollwork+12,d0
 	add.w	scrz_h_posit,d0
@@ -235,7 +235,7 @@ loc_20255C:
 
 .cloudloop4:
 	move.w	d0,(a1)+
-	dbf	d1,.cloudloop4
+	dbra	d1,.cloudloop4
 
 	move.w	#8-1,d1
 	move.w	scrz_h_posit,d0
@@ -243,7 +243,7 @@ loc_20255C:
 
 .mountloop:
 	move.w	d0,(a1)+
-	dbf	d1,.mountloop
+	dbra	d1,.mountloop
 
 	move.w	#8-1,d1
 	move.w	scrc_h_posit,d0
@@ -251,7 +251,7 @@ loc_20255C:
 
 .waterfallloop:
 	move.w	d0,(a1)+
-	dbf	d1,.waterfallloop
+	dbra	d1,.waterfallloop
 
 	lea	hscrollbuff,a1
 	lea	hscrollwork+16,a2
@@ -296,8 +296,7 @@ loc_20255C:
 	swap	d3
 	add.l	d2,d3
 	swap	d3
-	dbf	d1,.waterloop
-
+	dbra	d1,.waterloop
 	rts
 
 sub_2026D4:
@@ -313,8 +312,7 @@ sub_2026D4:
 	rept	8
 	move.l	d0,(a1)+
 	endr
-	dbf	d1,.loop
-
+	dbra	d1,.loop
 	rts
 
 	neg.w	d0
@@ -326,8 +324,7 @@ sub_2026D4:
 	rept	8
 	move.l	d0,(a1)+
 	endr
-	dbf	d1,.loop
-
+	dbra	d1,.loop
 	rts
 
 scroll_h:
@@ -865,7 +862,7 @@ loc_202C0E:
 
 loc_202C38:
 	addi.w	#16,d4
-	dbf	d6,loc_202C0E
+	dbra	d6,loc_202C0E
 
 	clr.b	(a2)
 	rts
@@ -892,8 +889,7 @@ loc_202C4A:
 	andi.b	#$7F,d1
 	movem.l	(sp)+,d4-d5
 	addi.w	#16,d5
-	dbf	d6,.loop
-
+	dbra	d6,.loop
 	rts
 
 hblockwrt1:
@@ -909,8 +905,7 @@ hblockwrt1:
 	andi.b	#$7F,d1
 	movem.l	(sp)+,d4-d5
 	addi.w	#16,d5
-	dbf	d6,.loop
-
+	dbra	d6,.loop
 	rts
 
 vblockwrt:
@@ -927,8 +922,7 @@ vblockwrt:
 	andi.w	#$FFF,d1
 	movem.l	(sp)+,d4-d5
 	addi.w	#16,d4
-	dbf	d6,.loop
-
+	dbra	d6,.loop
 	rts
 
 blockwrt:
@@ -1160,8 +1154,7 @@ mapwrt3:
 	bsr.w	loc_202C4A
 	movem.l	(sp)+,d4-d6
 	addi.w	#16,d4
-	dbf	d6,mapwrt3
-
+	dbra	d6,mapwrt3
 	rts
 
 mapwrt_z81a:
@@ -1178,8 +1171,7 @@ mapwrt_z81a:
 	bsr.w	mapwrt_sub
 	movem.l	(sp)+,d4-d6/a0
 	addi.w	#16,d4
-	dbf	d6,.loop
-
+	dbra	d6,.loop
 	rts
 
 z81awrttbl:
@@ -1260,7 +1252,7 @@ mapset:
 
 .loop:
 	move.l	d0,(a3)+
-	dbf	d1,.loop
+	dbra	d1,.loop
 
 	lea	mapwka,a3
 	moveq	#0,d1
@@ -1285,9 +1277,8 @@ mapset_sub:
 
 .loop1:
 	move.b	(a1)+,(a0)+
-	dbf	d0,.loop1
+	dbra	d0,.loop1
 
 	lea	$80(a3),a3
-	dbf	d2,.loop
-
+	dbra	d2,.loop
 	rts

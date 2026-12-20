@@ -39,15 +39,13 @@ loc_202216:
 .loop:
 	move.w	a2,(a1)+
 	addq.w	#1,a2
-	dbf	d2,.loop
-
+	dbra	d2,.loop
 	bra.s	loc_2021EC
 
 loc_202220:
 .loop:
 	move.w	a4,(a1)+
-	dbf	d2,.loop
-
+	dbra	d2,.loop
 	bra.s	loc_2021EC
 
 loc_202228:
@@ -55,8 +53,7 @@ loc_202228:
 
 .loop:
 	move.w	d1,(a1)+
-	dbf	d2,.loop
-
+	dbra	d2,.loop
 	bra.s	loc_2021EC
 
 loc_202234:
@@ -65,8 +62,7 @@ loc_202234:
 .loop:
 	move.w	d1,(a1)+
 	addq.w	#1,d1
-	dbf	d2,.loop
-
+	dbra	d2,.loop
 	bra.s	loc_2021EC
 
 loc_202242:
@@ -75,8 +71,7 @@ loc_202242:
 .loop:
 	move.w	d1,(a1)+
 	subq.w	#1,d1
-	dbf	d2,.loop
-
+	dbra	d2,.loop
 	bra.s	loc_2021EC
 
 loc_202250:
@@ -86,8 +81,7 @@ loc_202250:
 .loop:
 	bsr.w	get_inline_copy
 	move.w	d1,(a1)+
-	dbf	d2,.loop
-
+	dbra	d2,.loop
 	bra.s	loc_2021EC
 
 loc_202262:

@@ -2,20 +2,20 @@ v_int:
 	bset	#0,mcpu_int2
 	movem.l	d0-a6,-(sp)
 	tst.b	int_flg
-	beq.s	int00
+	beq.s	lagint
 	move.w	vdp_cmd,d0
 	move.l	#$40000010,vdp_cmd
 	move.l	vscroll,vdp_data
 	btst	#6,mdstatus
 	beq.s	.jump
 	move.w	#$700,d0
-	dbf	d0,*
+	dbra	d0,*
 
 .jump:
 	move.b	int_flg,d0
-	move.b	#int_00,int_flg
+	move.b	#lagint_fl,int_flg
 	move.w	#1,hintflag
-	andi.w	#$3E,d0
+	andi.w	#$3e,d0
 	move.w	inttbl(pc,d0.w),d0
 	jsr	inttbl(pc,d0.w)
 
@@ -36,7 +36,7 @@ __LABEL__:	label	*-inttbl
 	dc.w	ptr-inttbl
 	endm
 
-int_00:		int_ptr	int00
+lagint_fl:	int_ptr	lagint
 logoint_fl:	int_ptr	logoint
 advaint_fl:	int_ptr	advaint
 demoint_fl:	int_ptr	demoint
@@ -50,7 +50,7 @@ stopint_fl:	int_ptr	stopint
 contint_fl:	int_ptr	contint
 endingint_fl:	int_ptr	endingint
 
-int00:
+lagint:
 	cmpi.b	#gamemd_s1+$80,gmmode
 	beq.s	loc_2016EA
 	cmpi.b	#gamemd_s1,gmmode
@@ -63,7 +63,7 @@ loc_2016EA:
 	btst	#6,mdstatus
 	beq.s	loc_20170E
 	move.w	#$700,d0
-	dbf	d0,*
+	dbra	d0,*
 
 loc_20170E:
 	move.w	#1,hintflag

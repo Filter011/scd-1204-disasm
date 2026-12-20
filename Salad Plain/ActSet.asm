@@ -24,7 +24,7 @@ actsetinit:
 
 .loop:
 	clr.l	(a2)+
-	dbf	d0,.loop
+	dbra	d0,.loop
 
 	lea	flagwork,a2
 	moveq	#0,d2
@@ -227,7 +227,7 @@ actwkchk:
 	tst.b	actno(a1)
 	beq.s	.end
 	lea	actfree(a1),a1
-	dbf	d0,.loop
+	dbra	d0,.loop
 
 .end:
 	rts
@@ -244,7 +244,7 @@ actwkchk2:
 	tst.b	actno(a1)
 	beq.s	.end
 	lea	actfree(a1),a1
-	dbf	d0,.loop
+	dbra	d0,.loop
 
 .end:
 	rts

@@ -39,13 +39,13 @@ block_move:
 	beq.s	loc_208F68
 	cmpi.b	#2,time_flag
 	bne.s	loc_208F4E
-	btst	#3,cddat(a0)
+	btst	#cd_rideon,cddat(a0)
 	bne.s	loc_208F6E
 	bra.s	loc_208F68
 
 loc_208F4E:
 	move.b	#0,patno(a0)
-	btst	#3,cddat(a0)
+	btst	#cd_rideon,cddat(a0)
 	beq.s	loc_208F68
 	move.b	#6,r_no0(a0)
 	move.b	#1,mstno(a0)

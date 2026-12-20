@@ -69,8 +69,7 @@ sub_201F7A:
 	moveq	#8,d3
 
 loc_201F7E:
-	dbf	d0,loc_201F70
-
+	dbra	d0,loc_201F70
 	bra.s	sub_201F38
 
 process_inline_data:
@@ -167,8 +166,7 @@ loc_202016:
 .loop:
 	move.w	d7,(a1,d0.w)
 	addq.w	#2,d0
-	dbf	d5,.loop
-
+	dbra	d5,.loop
 	bra.s	loc_201FE8
 
 divdevset:
@@ -192,7 +190,7 @@ divdevset:
 .loop:
 	move.l	(a1)+,(a2)+
 	move.w	(a1)+,(a2)+
-	dbf	d0,.loop
+	dbra	d0,.loop
 
 .end:
 	movem.l	(sp)+,a1-a2
@@ -212,7 +210,7 @@ divdevset2:
 .loop:
 	move.l	(a1)+,(a2)+
 	move.w	(a1)+,(a2)+
-	dbf	d0,.loop
+	dbra	d0,.loop
 
 .end:
 	movem.l	(sp)+,a1-a2
@@ -224,8 +222,7 @@ divdevwkclr:
 
 .loop:
 	clr.l	(a2)+
-	dbf	d0,.loop
-
+	dbra	d0,.loop
 	rts
 
 divdevcnt:
@@ -321,8 +318,7 @@ loc_20218A:
 
 .loop:
 	move.l	6(a0),(a0)+
-	dbf	d0,.loop
-
+	dbra	d0,.loop
 	rts
 
 alldevset:
@@ -342,6 +338,5 @@ alldevset:
 	swap	d0
 	move.l	d0,vdp_cmd
 	bsr.w	bitdev
-	dbf	d1,.loop
-
+	dbra	d1,.loop
 	rts

@@ -72,7 +72,7 @@ ringinit_:
 	move.b	-(a3),d4
 	lsr.b	d1,d4
 	blo.s	.jump2
-	dbf	d0,.loop
+	dbra	d0,.loop
 
 	bclr	#7,(a2)
 	bra.s	.jump1
@@ -87,7 +87,7 @@ ringinit_:
 	move.b	-(a3),d4
 	lsr.b	d1,d4
 	blo.s	.jump2
-	dbf	d0,.loop2
+	dbra	d0,.loop2
 
 	bclr	#7,(a2)
 	bsr.w	actwkchk
@@ -113,7 +113,7 @@ ringinit_:
 	add.w	d5,d2
 	add.w	d6,d3
 	swap	d1
-	dbf	d1,.loop1
+	dbra	d1,.loop1
 
 .worknai:
 	btst	#0,(a2)
@@ -248,7 +248,7 @@ flyringinit:
 	move.w	d3,yspeed(a1)
 	neg.w	d2
 	neg.w	d4
-	dbf	d5,.loop
+	dbra	d5,.loop
 
 .worknai:
 	move.w	#0,plring

@@ -64,7 +64,7 @@ fadein0:
 
 .loop:
 	move.w	d1,(a0)+
-	dbf	d0,.loop
+	dbra	d0,.loop
 
 	move.w	#22-1,d4
 
@@ -73,8 +73,7 @@ fadein0_new:
 	bsr.w	sync
 	bsr.s	fadein1
 	bsr.w	divdevcnt
-	dbf	d4,fadein0_new
-
+	dbra	d4,fadein0_new
 	rts
 
 fadein1:
@@ -88,7 +87,7 @@ fadein1:
 
 .loop:
 	bsr.s	fadein2
-	dbf	d0,.loop
+	dbra	d0,.loop
 
 	cmpi.b	#stage_lz,stageno
 	bne.s	.jump
@@ -102,7 +101,7 @@ fadein1:
 
 .loop1:
 	bsr.s	fadein2
-	dbf	d0,.loop1
+	dbra	d0,.loop1
 
 .jump:
 	rts
@@ -144,8 +143,7 @@ fadeout_new:
 	bsr.w	sync
 	bsr.s	fadeout1
 	bsr.w	divdevcnt
-	dbf	d4,fadeout_new
-
+	dbra	d4,fadeout_new
 	rts
 
 fadeout1:
@@ -157,7 +155,7 @@ fadeout1:
 
 .loop:
 	bsr.s	fadeout2
-	dbf	d0,.loop
+	dbra	d0,.loop
 
 	moveq	#0,d0
 	lea	colorwk3,a0
@@ -167,8 +165,7 @@ fadeout1:
 
 .loop1:
 	bsr.s	fadeout2
-	dbf	d0,.loop1
-
+	dbra	d0,.loop1
 	rts
 
 fadeout2:
@@ -209,7 +206,7 @@ flashin:
 
 .loop:
 	move.w	d1,(a0)+
-	dbf	d0,.loop
+	dbra	d0,.loop
 
 	move.w	#22-1,d4
 
@@ -218,8 +215,7 @@ flashin_new:
 	bsr.w	sync
 	bsr.s	flashin1
 	bsr.w	divdevcnt
-	dbf	d4,flashin_new
-
+	dbra	d4,flashin_new
 	rts
 
 flashin1:
@@ -233,7 +229,7 @@ flashin1:
 
 .loop:
 	bsr.s	flashin2
-	dbf	d0,.loop
+	dbra	d0,.loop
 
 	cmpi.b	#stage_lz,stageno
 	bne.s	.jump
@@ -247,7 +243,7 @@ flashin1:
 
 .loop1:
 	bsr.s	flashin2
-	dbf	d0,.loop1
+	dbra	d0,.loop1
 
 .jump:
 	rts
@@ -291,8 +287,7 @@ flashout_new:
 	bsr.w	sync
 	bsr.s	flashout1
 	bsr.w	divdevcnt
-	dbf	d4,flashout_new
-
+	dbra	d4,flashout_new
 	rts
 
 flashout1:
@@ -304,7 +299,7 @@ flashout1:
 
 .loop:
 	bsr.s	flashout2
-	dbf	d0,.loop
+	dbra	d0,.loop
 
 	moveq	#0,d0
 	lea	colorwk3,a0
@@ -314,8 +309,7 @@ flashout1:
 
 .loop1:
 	bsr.s	flashout2
-	dbf	d0,.loop1
-
+	dbra	d0,.loop1
 	rts
 
 flashout2:
@@ -360,7 +354,7 @@ colorset:
 
 .loop:
 	move.l	(a2)+,(a3)+
-	dbf	d7,.loop
+	dbra	d7,.loop
 
 	rts
 
@@ -374,7 +368,7 @@ colorset2:
 
 .loop:
 	move.l	(a2)+,(a3)+
-	dbf	d7,.loop
+	dbra	d7,.loop
 
 	rts
 

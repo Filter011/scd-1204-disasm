@@ -382,7 +382,7 @@ loc_203988:
 	cmp.w	(a1,d1.w),d0
 	beq.s	loc_203A0C
 	addq.w	#2,d1
-	dbf	d6,loc_203988
+	dbra	d6,loc_203988
 
 loc_203994:
 	moveq	#0,d0
@@ -3202,9 +3202,8 @@ playwrt:
 	movem.l	(a1)+,d2-d6/a4-a6
 	movem.l	d2-d6/a4-a6,(a3)
 	lea	tile_size(a3),a3
-	dbf	d0,.loop1
-
-	dbf	d1,.loop
+	dbra	d0,.loop1
+	dbra	d1,.loop
 
 playwrtend:
 	rts

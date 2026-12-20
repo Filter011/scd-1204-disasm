@@ -126,18 +126,16 @@ scoreinitsub:
 
 .loop1:
 	move.l	(a3)+,(a6)
-	dbf	d1,.loop1
+	dbra	d1,.loop1
 
 .jump:
-	dbf	d2,.loop
-
+	dbra	d2,.loop
 	rts
 
 .spaceset:
 .loop2:
 	move.l	#0,(a6)
-	dbf	d1,.loop2
-
+	dbra	d1,.loop2
 	bra.s	.jump
 
 scoreinittbl:
@@ -198,8 +196,7 @@ scorewrt2:
 
 .jump5:
 	addi.l	#$400000,d0
-	dbf	d6,.loop
-
+	dbra	d6,.loop
 	rts
 
 contwrt:
@@ -227,8 +224,7 @@ contwrt:
 	rept	16
 	move.l	(a3)+,(a6)
 	endr
-	dbf	d6,.loop
-
+	dbra	d6,.loop
 	rts
 
 subtbl:
@@ -305,6 +301,5 @@ timewrt0:
 	move.l	(a3)+,(a6)
 	endr
 	addi.l	#$400000,d0
-	dbf	d6,.loop
-
+	dbra	d6,.loop
 	rts

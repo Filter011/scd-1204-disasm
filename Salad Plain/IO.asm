@@ -43,7 +43,7 @@ vdpinit:
 
 .loop:
 	move.w	(a2)+,(a0)
-	dbf	d7,.loop
+	dbra	d7,.loop
 
 	move.w	vdptbl+2.l,d0
 	move.w	d0,reg1
@@ -54,7 +54,7 @@ vdpinit:
 
 .loop1:
 	move.w	d0,(a1)
-	dbf	d7,.loop1
+	dbra	d7,.loop1
 
 	clr.l	vscroll
 	clr.l	hscroll
@@ -97,3 +97,98 @@ scrinit:
 	memclr	hscrollbuff,(hscrollbuff_end_padded-hscrollbuff)/4
 
 	rts
+
+z80bus_on:
+	move.w	sr,int_status
+	di
+	move.w	#$100,z80busreq
+
+.wait:
+	btst	#0,z80busreq
+	bne.s	.wait
+	rts
+
+z80bus_off:
+	move.w	#$000,z80busreq
+	move.w	int_status,sr
+	rts
+
+soundinit:
+	move.w	#$100,z80reset
+	jsr	z80bus_on(pc)
+	lea	z80ram,a1
+	lea	soundint.l,a2
+	move.w	#(soundint_end-soundint)-1,d0
+
+.loop:
+	move.b	(a2)+,(a1)+
+	dbra	d0,.loop
+
+	lea	z80ram+SETB,a1
+	lea	soundsetb.l,a2
+	move.w	#(soundsetb_end-soundsetb)-1,d0
+
+.loop1:
+	move.b	(a2)+,(a1)+
+	dbra	d0,.loop1
+
+	lea	z80ram+adrtb_bnk_adr,a1
+	lea	soundadrtb.l,a2
+	move.w	#(soundadrtb_end-soundadrtb)-1,d0
+
+.loop2:
+	move.b	(a2)+,(a1)+
+	dbra	d0,.loop2
+
+	move.w	#$000,z80reset
+	ror.b	#8,d0
+	move.w	#$100,z80reset
+	jmp	z80bus_off(pc)
+
+bgmset:
+;	move.b	d0,sound_ram+buf1
+	rts
+
+soundset:
+	move.b	d0,sound_ram+buf2
+	rts
+
+soundset2:
+	move.b	d0,sound_ram+buf3
+	rts
+
+sound:
+	jsr	z80bus_on.l
+	tst.b	sound_ram+buf2
+	beq.s	.jump
+	move.b	sound_ram+buf2,z80ram+KYFLAG0
+	move.b	#0,sound_ram+buf2
+	bra.s	.jump1
+
+.jump:
+	tst.b	sound_ram+buf3
+	beq.s	.jump1
+	move.b	sound_ram+buf3,z80ram+KYFLAG0
+	move.b	#0,sound_ram+buf3
+
+.jump1:
+	jmp	z80bus_off.l
+
+boxwrt:
+	lea	vdp_data,a6
+	move.l	#$800000,d4
+
+.loop:
+	move.l	d0,vdp_cmd-vdp_data(a6)
+	move.w	d1,d3
+
+.loop1:
+	move.w	(a1)+,(a6)
+	dbra	d3,.loop1
+	add.l	d4,d0
+	dbra	d2,.loop
+	rts
+
+	include	"Decompression/BitDev.asm"
+	include	"Decompression/MapDev.asm"
+	include	"Decompression/UnLZE.asm"

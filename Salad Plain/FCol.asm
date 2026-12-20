@@ -717,15 +717,15 @@ scdcnv:
 	move.w	(a1)+,d0
 	lsr.l	d5,d0
 	addx.w	d4,d4
-	dbf	d1,.loop2
+	dbra	d1,.loop2
 
 	move.w	d4,(a2)+
 	suba.w	#32,a1
 	subq.w	#1,d5
-	dbf	d2,.loop1
+	dbra	d2,.loop1
 
 	adda.w	#32,a1
-	dbf	d3,.loop
+	dbra	d3,.loop
 
 	lea	scdtblwk.l,a1
 	lea	scdtblwk2.l,a2
@@ -749,8 +749,7 @@ scdcnv2:
 	addq.b	#1,d2
 
 .jump:
-	dbf	d1,.loop1
-
+	dbra	d1,.loop1
 	bra.s	.jump5
 
 .jump1:
@@ -763,8 +762,7 @@ scdcnv2:
 	subq.b	#1,d2
 
 .jump2:
-	dbf	d1,.loop2
-
+	dbra	d1,.loop2
 	bra.s	.jump5
 
 .jump3:
@@ -775,6 +773,5 @@ scdcnv2:
 
 .jump5:
 	move.b	d2,(a2)+
-	dbf	d3,.loop
-
+	dbra	d3,.loop
 	rts
