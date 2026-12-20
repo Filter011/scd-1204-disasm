@@ -32,8 +32,8 @@ ravdma	macro	xx,yy,zz,nn
 	move.l	#($9400|(((yy)/2)&$FF00)>>8)<<16|$9300|((yy)/2)&$FF,(a5)
 	move.l	#($9600|((xx/2)&$FF00)>>8)<<16|$9500|(xx/2)&$FF,(a5)
 	move.w	#$9700|((xx/2)&$7F0000)>>16,(a5)
-	move.w	#$4000|((zz)&$3FFF),(a5)
-	move.w	#$80|(((zz)&$C000)>>14),dmastack
+	move.w	#$4000|(zz)&$3FFF,(a5)
+	move.w	#$80|((zz)&$C000)>>14,dmastack
 	move.w	dmastack,(a5)
 	endm
 
