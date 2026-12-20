@@ -39,7 +39,7 @@ ravdma	macro	xx,yy,zz,nn
 
 racdma	macro	xx
 	lea	vdp_cmd,a5
-	move.l	#($9400|((($80)/2)&$FF00)>>8)<<16|$9300|(($80)/2)&$FF,(a5)
+	move.l	#($9400|(($80/2)&$FF00)>>8)<<16|$9300|($80/2)&$FF,(a5)
 	move.l	#($9600|((xx/2)&$FF00)>>8)<<16|$9500|(xx/2)&$FF,(a5)
 	move.w	#$9700|((xx/2)&$7F0000)>>16,(a5)
 	move.w	#$c000,(a5)
