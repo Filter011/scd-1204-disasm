@@ -51,7 +51,7 @@ contint_fl:	int_ptr	contint
 endingint_fl:	int_ptr	endingint
 
 lagint:
-	cmpi.b	#gamemd_s1+$80,gmmode
+	cmpi.b	#gamemd_s1+%10000000,gmmode
 	beq.s	loc_2016EA
 	cmpi.b	#gamemd_s1,gmmode
 	bne.w	intsound
@@ -256,14 +256,14 @@ sub_201B1A:
 	jmp	z80bus_off.l
 
 h_int:
-	move.w	#$2700,sr
+	di
 	tst.w	hintflag
 	beq.s	locret_201C38
 	move.w	#0,hintflag
 	movem.l	a0-a1,-(sp)
 	lea	vdp_data,a1
 	lea	colorwk3,a0
-	move.l	#$C0000000,vdp_cmd-vdp_data(a1)
+	move.l	#$c0000000,vdp_cmd-vdp_data(a1)
 	rept	(64*2)/4
 	move.l	(a0)+,(a1)
 	endr
