@@ -59,6 +59,10 @@ scram	macro	xx
 	move.l	#($c000+xx)<<16,vdp_cmd
 	endm
 
+svsram	macro	xx
+	move.l	#($4000+xx)<<16+$10,vdp_cmd
+	endm
+
 filldma	macro	xx,yy,zz,nn
 	lea	vdp_cmd,a5
 	move.w	#$8F00|%00000001,(a5)

@@ -47,7 +47,7 @@ vdpinit:
 
 	move.w	vdptbl+2.l,d0
 	move.w	d0,reg1
-	move.w	#$8A00|224-1,hintposi
+	move.w	#$8A00+224-1,hintposi
 	moveq	#$000,d0
 	scram	0
 	move.w	#(64*2)/2-1,d7
@@ -65,25 +65,25 @@ vdpinit:
 	rts
 
 vdptbl:
-	dc.w	$8000|%00000100
-	dc.w	$8100|%00110100
-	dc.w	$8200|scrabase>>10
-	dc.w	$8300|windbase>>10
-	dc.w	$8400|scrbbase>>13
-	dc.w	$8500|sprbbase>>9
-	dc.w	$8600|%00000000
-	dc.w	$8700|%00000000
-	dc.w	$8800|%00000000
-	dc.w	$8900|%00000000
-	dc.w	$8A00|%00000000
-	dc.w	$8B00|%00000000
-	dc.w	$8C00|%10000001
-	dc.w	$8D00|hscrbase>>10
-	dc.w	$8E00|%00000000
-	dc.w	$8F00|%00000010
-	dc.w	$9000|%00000001
-	dc.w	$9100|%00000000
-	dc.w	$9200|%00000000
+	dc.w	$8000+%00000100
+	dc.w	$8100+%00110100
+	dc.w	$8200+scrabase>>10
+	dc.w	$8300+windbase>>10
+	dc.w	$8400+scrbbase>>13
+	dc.w	$8500+sprbbase>>9
+	dc.w	$8600+%00000000
+	dc.w	$8700+%00000000
+	dc.w	$8800+%00000000
+	dc.w	$8900+%00000000
+	dc.w	$8A00+%00000000
+	dc.w	$8B00+%00000000
+	dc.w	$8C00+%10000001
+	dc.w	$8D00+hscrbase>>10
+	dc.w	$8E00+%00000000
+	dc.w	$8F00+%00000010
+	dc.w	$9000+%00000001
+	dc.w	$9100+%00000000
+	dc.w	$9200+%00000000
 vdptbl_end:
 
 scrinit:

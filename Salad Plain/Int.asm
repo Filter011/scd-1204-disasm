@@ -4,7 +4,7 @@ v_int:
 	tst.b	int_flg
 	beq.s	lagint
 	move.w	vdp_cmd,d0
-	move.l	#$40000010,vdp_cmd
+	svsram	0
 	move.l	vscroll,vdp_data
 	btst	#6,mdstatus
 	beq.s	.jump
