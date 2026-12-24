@@ -348,7 +348,7 @@ b_chou_init:
 	move.w	#0,off30(a0)
 	move.w	#0,off2A(a0)
 	bclr	#0,cddat(a0)
-	bclr	#0,actflg(a0)
+	bclr	#af_lrrev,actflg(a0)
 	move.l	yposi(a0),d0
 	move.l	d0,off2C(a0)
 	rts
@@ -360,7 +360,7 @@ loc_209FE8:
 	moveq	#1,d0
 	jsr	pa_set.l
 	bclr	#0,cddat(a0)
-	bclr	#0,actflg(a0)
+	bclr	#af_lrrev,actflg(a0)
 	bsr.w	sub_20A0FA
 	move.l	xposi(a0),d0
 	subi.l	#$8000,d0
@@ -400,7 +400,7 @@ loc_20A072:
 	jsr	pa_set.l
 	bsr.w	sub_20A0FA
 	bset	#0,cddat(a0)
-	bset	#0,actflg(a0)
+	bset	#af_lrrev,actflg(a0)
 	move.l	xposi(a0),d0
 	addi.l	#$8000,d0
 	move.l	d0,xposi(a0)
@@ -503,7 +503,7 @@ e_chou_init:
 	move.w	#0,off30(a0)
 	move.w	#0,off2A(a0)
 	bclr	#0,cddat(a0)
-	bclr	#0,actflg(a0)
+	bclr	#af_lrrev,actflg(a0)
 	move.l	yposi(a0),d0
 	move.l	d0,off2C(a0)
 	rts
@@ -516,7 +516,7 @@ loc_20A1FA:
 	jsr	pa_set.l
 	bsr.w	sub_20A30C
 	bclr	#0,cddat(a0)
-	bclr	#0,actflg(a0)
+	bclr	#af_lrrev,actflg(a0)
 	move.l	xposi(a0),d0
 	subi.l	#$8000,d0
 	move.l	d0,xposi(a0)
@@ -555,7 +555,7 @@ loc_20A286:
 	jsr	pa_set.l
 	bsr.w	sub_20A30C
 	bset	#0,cddat(a0)
-	bset	#0,actflg(a0)
+	bset	#af_lrrev,actflg(a0)
 	move.l	xposi(a0),d0
 	addi.l	#$8000,d0
 	move.l	d0,xposi(a0)
@@ -709,7 +709,7 @@ loc_20A484:
 loc_20A498:
 	move.b	#6,r_no0(a0)
 	bset	#0,cddat(a0)
-	bset	#0,actflg(a0)
+	bset	#af_lrrev,actflg(a0)
 	rts
 	rts
 
@@ -743,7 +743,7 @@ loc_20A4F4:
 loc_20A508:
 	move.b	#4,r_no0(a0)
 	bclr	#0,cddat(a0)
-	bclr	#0,actflg(a0)
+	bclr	#af_lrrev,actflg(a0)
 	rts
 	rts
 
@@ -826,7 +826,7 @@ loc_20A60C:
 loc_20A620:
 	move.b	#8,r_no0(a0)
 	bset	#0,cddat(a0)
-	bset	#0,actflg(a0)
+	bset	#af_lrrev,actflg(a0)
 	rts
 
 loc_20A634:
@@ -888,7 +888,7 @@ loc_20A6CC:
 loc_20A6E0:
 	move.b	#4,r_no0(a0)
 	bclr	#0,cddat(a0)
-	bclr	#0,actflg(a0)
+	bclr	#af_lrrev,actflg(a0)
 	rts
 
 loc_20A6F4:
@@ -1133,7 +1133,7 @@ loc_20A9EA:
 	move.w	d0,off3E(a0)
 	cmpi.w	#$120,d0
 	beq.w	loc_20AA5C
-	bclr	#0,actflg(a0)
+	bclr	#af_lrrev,actflg(a0)
 	bclr	#0,cddat(a0)
 	move.b	#1,mstno(a0)
 	move.b	#28/2,sprvsize(a0)
@@ -1175,7 +1175,7 @@ loc_20AA90:
 	move.w	d0,off3E(a0)
 	cmpi.w	#$120,d0
 	beq.w	loc_20AB02
-	bset	#0,actflg(a0)
+	bset	#af_lrrev,actflg(a0)
 	bset	#0,cddat(a0)
 	move.b	#1,mstno(a0)
 	move.b	#28/2,sprvsize(a0)
@@ -1241,7 +1241,7 @@ loc_20AB82:
 
 loc_20AB8A:
 	move.b	#2,mstno(a0)
-	bset	#0,actflg(a0)
+	bset	#af_lrrev,actflg(a0)
 	bset	#0,cddat(a0)
 	bra.s	loc_20AB60
 
@@ -1279,7 +1279,7 @@ loc_20ABF0:
 
 loc_20ABF8:
 	move.b	#2,mstno(a0)
-	bclr	#0,actflg(a0)
+	bclr	#af_lrrev,actflg(a0)
 	bclr	#0,cddat(a0)
 	bra.s	loc_20ABCE
 
@@ -1369,7 +1369,7 @@ loc_20AD1C:
 	move.w	d0,off3E(a0)
 	cmpi.w	#$1B0,d0
 	beq.w	loc_20AD8E
-	bclr	#0,actflg(a0)
+	bclr	#af_lrrev,actflg(a0)
 	bclr	#0,cddat(a0)
 	move.b	#4,mstno(a0)
 	move.b	#28/2,sprvsize(a0)
@@ -1411,7 +1411,7 @@ loc_20ADC2:
 	move.w	d0,off3E(a0)
 	cmpi.w	#$1B0,d0
 	beq.w	loc_20AE34
-	bset	#0,actflg(a0)
+	bset	#af_lrrev,actflg(a0)
 	bset	#0,cddat(a0)
 	move.b	#4,mstno(a0)
 	move.b	#28/2,sprvsize(a0)
@@ -1477,7 +1477,7 @@ loc_20AEB4:
 
 loc_20AEBC:
 	move.b	#2,mstno(a0)
-	bset	#0,actflg(a0)
+	bset	#af_lrrev,actflg(a0)
 	bset	#0,cddat(a0)
 	bra.s	loc_20AE92
 
@@ -1515,7 +1515,7 @@ loc_20AF22:
 
 loc_20AF2A:
 	move.b	#2,mstno(a0)
-	bclr	#0,actflg(a0)
+	bclr	#af_lrrev,actflg(a0)
 	bclr	#0,cddat(a0)
 	bra.s	loc_20AF00
 
