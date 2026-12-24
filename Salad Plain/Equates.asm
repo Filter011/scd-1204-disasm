@@ -284,10 +284,10 @@ cd_ballj	equ	4
 cd_water	equ	6
 
 ; Object Bit Equates
-cd_right	equ	0
-cd_left		equ	0
-cd_down		equ	1
-cd_up		equ	1
+cd_right	equ	0	; unset
+cd_left		equ	0	; set
+cd_down		equ	1	; unset
+cd_up		equ	1	; set
 cd_rideon	equ	3
 cd_push		equ	5
 cd_die		equ	7

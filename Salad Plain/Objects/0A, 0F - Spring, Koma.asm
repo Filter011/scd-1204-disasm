@@ -164,7 +164,7 @@ loc_2085E6:
 	btst	#af_udrev,actflg(a0)
 	beq.s	loc_2085FA
 	move.b	#$E,r_no0(a0)
-	bset	#1,cddat(a0)
+	bset	#cd_up,cddat(a0)
 
 loc_2085FA:
 	btst	#1,d0
@@ -377,9 +377,9 @@ sub_20880E:
 	neg.w	yspeed(a1)
 
 loc_20884C:
-	bclr	#cd_left,cddat(a1)
+	bclr	#cd_right,cddat(a1)
 	subq.w	#8,xposi(a1)
-	btst	#0,cddat(a0)
+	btst	#cd_right,cddat(a0)
 	beq.s	loc_20886E
 	addi.w	#$10,xposi(a1)
 	bset	#cd_left,cddat(a1)

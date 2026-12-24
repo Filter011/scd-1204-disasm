@@ -355,7 +355,6 @@ colorset:
 .loop:
 	move.l	(a2)+,(a3)+
 	dbra	d7,.loop
-
 	rts
 
 colorset2:
@@ -369,7 +368,6 @@ colorset2:
 .loop:
 	move.l	(a2)+,(a3)+
 	dbra	d7,.loop
-
 	rts
 
 colortbl:
